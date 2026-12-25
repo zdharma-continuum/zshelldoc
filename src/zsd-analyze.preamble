@@ -1,0 +1,28 @@
+emulate -R zsh
+# noaliases: with the option set, ${(Q)...} garbles "$(name ...)" when name is an alias
+setopt extended_glob typeset_silent no_aliases
+zmodload zsh/parameter zsh/datetime
+
+# enc() walks characters: a byte locale gives other ids than the documents use
+if [[ ${#${:-∞}} -ne 1 ]]; then
+    for LC_ALL in C.UTF-8 en_US.UTF-8; do
+        [[ ${#${:-∞}} -eq 1 ]] && break
+    done
+fi
+
+zsd-an-usage() {
+    print "ZSD INTERNAL SCRIPT"
+    print "Usage: zsd-analyze [-h/--help] [-v/--verbose] [-q/--quiet] [-r/--really-quiet] [-n/--noansi] {file} [...]"
+    print "All files of one zsd run are parsed with zsh's own parser. Nothing of them is run."
+    print "Data extracted by \`zsd-transform' and \`zsd-detect' is used when it exists."
+    print "The result is written to zsdoc/data/analysis/<file>.rec."
+    print
+    print "Options:"
+    print -- "-h/--help           Usage information"
+    print -- "-v/--verbose        More verbose operation-status output"
+    print -- "-q/--quiet          No status messages"
+    print -- "-r/--really-quiet   No status messages"
+    print -- "-n/--noansi         No colors in terminal output"
+}
+
+# vim: set expandtab filetype=zsh shiftwidth=4 softtabstop=4 tabstop=4:

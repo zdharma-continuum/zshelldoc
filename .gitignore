@@ -1,1 +1,7 @@
-zsd*
+/zsd
+/zsd-analyze
+/zsd-detect
+/zsd-to-adoc
+/zsd-transform
+/zsdoc/
+/test/zsdoc/
