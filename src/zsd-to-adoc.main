@@ -2,10 +2,11 @@
 
 ### Options ###
 
-local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_NOANSI OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_BASH
+local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_RQUIET OPT_NOANSI OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_TITLE
 local -A opthash
+# --bash changes nothing here, the driver still passes it
 zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet \
-           n -noansi -synopsis: -blocka: -blockb: -scomm -bash || \
+           n -noansi -synopsis: -blocka: -blockb: -scomm -bash -title: -selftest || \
                 { echo "Improper options given, see help (-h/--help)"; return 1; }
 
 (( ${+opthash[-h]} + ${+opthash[--help]} ))     && OPT_HELP=-h
@@ -17,141 +18,465 @@ zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet \
 (( ${+opthash[--blocka]} ))                     && OPT_BLOCKA=${opthash[--blocka]}
 (( ${+opthash[--blockb]} ))                     && OPT_BLOCKB=${opthash[--blockb]}
 (( ${+opthash[--scomm]} ))                      && OPT_SCOMM=--scomm
-(( ${+opthash[--bash]} ))                       && OPT_BASH=--bash
+OPT_TITLE=${opthash[--title]:-Code documentation}
 
 [[ -n $OPT_NOANSI ]] && { colors=(); fg=(); bg=(); fg_bold=(); bg_bold=(); reset_color=; }
 
-if [[ -n $OPT_HELP ]]; then
-    usage
-    return 0
-fi
+### Data ###
 
+# analysis records, key = "<file>/<id>"; lists hold one item per line
+local -aU ZFILES
+local -A ZFID ZSTATUS ZREASON ZENT
+local -A ZKIND ZNAME ZLINE ZDEFLINES ZDEFPARENTS ZSIG ZDESC ZROWS ZCALLS ZDYN ZNAMEREF ZDYNREF
+# inverse relations, callers in file and source order
+local -A ZBY ZREFBY ZDYNBY
 
-if [[ $# -le 0 || $* = [[:space:]]## ]]; then
-    print -P -- "%F{red}Error:%f Argument needed, see help (-h/--help)"
-    return 1
-fi
-if [[ ! -f $1 ]]; then
-    [[ -z $OPT_QUIET || -n $OPT_VERBOSE ]] && {
-        print -- "%F{yellow}Warning: File $1 not found, skipping %f"
-        return 1
-    }
-fi
-if [[ ! -r $1 ]]; then
-    [[ -z $OPT_QUIET || -n $OPT_VERBOSE ]] && {
-        print -- "%F{yellow}Warning: File $1 unreadable, skipping %f"
-        return 1
-    }
-fi
+### Functions ###
 
-# ------------------------------
-
-if [[ $# -le 0 || $* = [[:space:]]## ]]; then
-    print -P -- "%F{red}Error:%f Argument needed, see help (-h/--help)"
-    return 1
-fi
-
-if [[ ! -f $1 ]]; then
-    [[ -z $OPT_QUIET || -n $OPT_VERBOSE ]] && {
-        print -- "%F{yellow}Warning: File $1 not found, skipping %f"
-        return 1
-    }
-fi
-
-if [[ ! -r $1 ]]; then
-    [[ -z $OPT_QUIET || -n $OPT_VERBOSE ]] && {
-        print -- "%F{yellow}Warning: File $1 unreadable, skipping %f"
-        return 1
-    }
-fi
-
-[[ -z $OPT_QUIET ]] && {
-    print -P -- "%F{cyan}==>%f zsd-to-adoc processing %B%F{green}${1}%f%b - (3rd pass)"
+# adoc-enc STRING -> REPLY: an id of [A-Za-z0-9.-], any other character becomes .<hex code point>.
+adoc-enc() {
+    local s=$1 c hex
+    integer i
+    REPLY=
+    for (( i = 1; i <= $#s; i++ )); do
+        c=$s[i]
+        if [[ $c = [A-Za-z0-9] || ( $c = - && $s[i-1] = [A-Za-z0-9] && $s[i+1] = [A-Za-z0-9] ) ]]; then
+            REPLY+=$c
+        else
+            printf -v hex %x "'$c"
+            REPLY+=.$hex.
+        fi
+    done
 }
 
-### Code ###
-line_count()
-{
-    local -a list
-    list=( "${(@f)1}" )
-    local count=${#list}
-    [[ $1 = *$'\n' ]] && (( -- count ))
-    print -r -- $count
+# adoc-txt STRING -> REPLY: the string as literal inline text
+adoc-txt() {
+    # the PDF fonts have no glyph for control characters
+    local s=${1//[[:cntrl:]]/ } tail=
+    # pass:c[...\] does not close
+    while [[ $s = *\\ ]]; do
+        s=${s%\\}
+        tail+='{backslash}'
+    done
+    s=${s//\]/\\]}
+    # in a link label "[...]++x++" is a passthrough with attributes
+    s=${s//(#b)\\\]([+\$])/\\]]pass:c[$match[1]}
+    # the parser reads "[[id" and "anchor:id[" as an anchor before the passthrough counts
+    s=${s//(#b)((#s)|\[)\[([[:alpha:]_:])/$match[1][]pass:c[$match[2]}
+    s=${s//anchor:/anchor]pass:c[:}
+    # "::" or ";;" before a blank starts a description list item
+    s=${s//(#b)([:;])([:;] )/$match[1]]pass:c[$match[2]}
+    REPLY=${s:+pass:c[$s]}$tail
 }
 
-local name=${1:t} empty tmp script_body body_comments body nl=$'\n'
-local ofname="${name}.adoc" fun
-integer len env_vars_count=0 empty_env_vars_count=0
-local -a arr
+# adoc-code STRING -> REPLY: the string as literal inline code
+adoc-code() {
+    adoc-txt "$1"
+    # two backticks format next to any character, one backtick needs a word boundary
+    REPLY="\`\`${REPLY:-pass:c[]}\`\`"
+}
 
-command rm -f -- zsdoc/$ofname
+# adoc-link KEY [NAME] -> REPLY: cross-reference to the entry of an entity
+adoc-link() {
+    local f=${1%%/*}
+    if [[ ${ZKIND[$1]} = body ]]; then
+        REPLY='Script body'
+    else
+        adoc-code "${ZNAME[$1]-$2}"
+    fi
+    # shortcut: a file name with a blank, # or [ breaks xref: and include:: paths, upgrade when such a file must be documented
+    REPLY="xref:$f.adoc#fn:${ZFID[$f]}:${1#*/}[$REPLY]"
+}
 
-{
-    # Load body of the script
-    script_body=$(<zsdoc/data/bodies/$name)
+# adoc-read LINE -> reply: the words of one record
+adoc-read() {
+    reply=( "${(@Q)${(z)1}}" )
+}
 
-    # HEADER
-    if [[ ${name[1]} = . ]]; then
-        print "= $name(1)"
+# adoc-load: reads zsdoc/data/analysis/<file>.rec of every file in ZFILES
+adoc-load() {
+    local f id line key
+    local -a w
+    for f in $ZFILES; do
+        adoc-enc $f
+        ZFID[$f]=$REPLY
+        if [[ ! -r zsdoc/data/analysis/$f.rec ]]; then
+            print -u2 -r -- "zsd-to-adoc: no analysis records for $f (zsdoc/data/analysis/$f.rec), run zsd-analyze first"
+            return 1
+        fi
+        for line in "${(@f)$(<zsdoc/data/analysis/$f.rec)}"; do
+            adoc-read $line
+            w=( "${reply[@]}" )
+            key=$f/$w[2]
+            case $w[1] in
+                (file) ZSTATUS[$f]=$w[3] ZREASON[$f]=$w[4] ;;
+                (entity) ZENT[$f]+=$w[2]$'\n' ZKIND[$key]=$w[3] ZNAME[$key]=$w[4] ZLINE[$key]=$w[5] ;;
+                (defsite) ZDEFLINES[$key]+="$w[3] " ZDEFPARENTS[$key]+="${(q)w[5]} " ;;
+                (sig) ZSIG[$key]=$w[3] ;;
+                (desc) ZDESC[$key]+=${w[3]//$'\n'/ }$'\n' ;;
+                (row) ZROWS[$key/$w[3]]+=$line$'\n' ;;
+                (call) ZCALLS[$key]+=$line$'\n' ;;
+                (dynamic) ZDYN[$key]+=$line$'\n' ;;
+                (nameref) ZNAMEREF[$key]+=$line$'\n' ;;
+                (dynref) ZDYNREF[$key]+=$line$'\n' ;;
+            esac
+        done
+    done
+    for f in $ZFILES; do
+        for id in ${(f)ZENT[$f]}; do
+            for line in ${(f)ZCALLS[$f/$id]}; do
+                adoc-read $line
+                ZBY[$reply[3]/$reply[4]]+=$f/$id$'\n'
+            done
+            for line in ${(f)ZNAMEREF[$f/$id]}; do
+                adoc-read $line
+                ZREFBY[$reply[3]/$reply[4]]+=$f/$id$'\n'
+            done
+            for line in ${(f)ZDYNREF[$f/$id]}; do
+                adoc-read $line
+                ZDYNBY[$reply[3]/$reply[4]]+="${(q)reply[6]} ${(q):-$f/$id}"$'\n'
+            done
+        done
+    done
+}
+
+# adoc-summary KEY -> REPLY: summary markup; reply: description lines, an empty one separates paragraphs
+adoc-summary() {
+    local key=$1 raw text t head tail sum= p
+    local -a rest parents
+    # 0 before the summary, 1 inside it, 2 after it
+    integer state=0
+
+    for raw in "${(@f)ZDESC[$key]}"; do
+        raw=${raw##[[:blank:]]##}
+        text=${${raw##[#]##}# }
+        if [[ $text != *[^[:blank:]]* ]]; then
+            (( state )) && { state=2; rest+=( '' ) }
+            continue
+        fi
+        # a numbered item is new text; so is a capital after "etc." or "..." at the line end
+        if (( state == 1 || state == 3 )); then
+            if [[ $text = [[:blank:]]#<->.[[:blank:]]* ]] || { (( state == 3 )) && [[ $text != [[:blank:]]#[[:lower:]]* ]] }; then
+                state=2
+            fi
+        fi
+        if (( state == 2 )); then
+            [[ -n $OPT_SCOMM ]] && rest+=( "$text" ) || rest+=( "$raw" )
+            continue
+        fi
+        state=1
+        head= tail=${${text##[[:blank:]]##}%%[[:blank:]]##}
+        # the sentence ends at the first "." before a blank or the line end
+        while [[ $tail = (#b)([^.]#.)(*) ]]; do
+            head+=$match[1]
+            tail=$match[2]
+            # not after a number or single letters: 1. i.e. e.g.
+            if [[ $tail = (|[[:blank:]]*) && ${${head%.}##*[[:blank:]]} != [^[:alnum:]]#(<->|[[:alpha:]](.[[:alpha:]])##) ]]; then
+                # after "etc." or "..." a lower-case word goes on with the sentence
+                if [[ ${${head%.}##*[[:blank:]]} = (#i)([^[:alnum:]]#etc|*.) ]]; then
+                    [[ $tail = [[:blank:]]##[[:lower:]]* ]] && continue
+                    # 3: the period ends the line, the next line decides
+                    [[ -z $tail ]] && { state=3; break }
+                fi
+                state=2
+                break
+            fi
+        done
+        if (( state == 3 )); then
+            sum+="${sum:+ }$head"
+        elif (( state == 2 )); then
+            sum+="${sum:+ }$head"
+            tail=${tail##[[:blank:]]##}
+            if [[ -n $tail ]]; then
+                [[ -n $OPT_SCOMM ]] && rest+=( "$tail" ) || rest+=( "# $tail" )
+            fi
+        else
+            sum+="${sum:+ }$head$tail"
+        fi
+    done
+    while (( $#rest )) && [[ -z $rest[1] ]]; do shift rest; done
+    while (( $#rest )) && [[ -z $rest[-1] ]]; do rest[-1]=(); done
+
+    if [[ -n $sum ]]; then
+        adoc-txt $sum
+    else
+        for p in "${(@u)${(@Q)${(z)ZDEFPARENTS[$key]}}}"; do
+            if [[ $p = .body. ]]; then
+                parents+=( 'the script body' )
+            elif [[ -n $p ]]; then
+                adoc-code "${ZNAME[${key%%/*}/$p]:-$p}"
+                parents+=( $REPLY )
+            fi
+        done
+        t=${(j:, :)parents}
+        case ${ZKIND[$key]} in
+            (nested)
+                REPLY="Defined inside ${t:-another function}"
+                (( ${#${=ZDEFLINES[$key]}} > 1 )) && REPLY+=" (${#${=ZDEFLINES[$key]}} definitions)"
+                ;;
+            (generated) REPLY="Generated at run time by eval${t:+ inside $t}" ;;
+            (autoload) REPLY='Autoload function' ;;
+            (body) REPLY= ;;
+            (*)
+                # a comment whose every line went into a row leaves no summary
+                REPLY=
+                [[ -s zsdoc/data/descriptions/${key%%/*}/${ZNAME[$key]} ]] || REPLY='No header comment.'
+                ;;
+        esac
+    fi
+    reply=( "${rest[@]}" )
+}
+
+# adoc-rows KEY FIELD: the field with its analysis rows
+adoc-rows() {
+    local line seg out text
+    local -a rows
+    integer none=0
+    for line in ${(f)ZROWS[$1/$2]}; do
+        adoc-read $line
+        (( $#reply == 4 )) && [[ $reply[4] = t:none ]] && none=1
+        out= text=
+        for seg in "${(@)reply[4,-1]}"; do
+            if [[ $seg = c:* ]]; then
+                adoc-txt $text
+                out+=$REPLY
+                text=
+                adoc-code "${seg#c:}"
+                out+=$REPLY
+            else
+                text+=${seg#t:}
+            fi
+        done
+        adoc-txt $text
+        rows+=( $out$REPLY )
+    done
+    if (( $#rows == 0 )); then
+        print -r -- "${2}:: Unknown (no analysis record)"
+    elif (( $#rows == 1 && none )); then
+        print -r -- "${2}:: none"
+    else
+        print -r -- "${2}::"
+        print -r -- "${(pj: +\n:)rows}"
+    fi
+}
+
+# adoc-legacy FILE NAME ENV-NAME: the fields from the data of pass 1 and pass 2
+adoc-legacy() {
+    local f=$1 item out
+    local -a items
+    items=( zsdoc/data/features/$f/$2/*(DN.:t) )
+    if (( $#items )); then
+        out=
+        for item in ${(o)items}; do
+            adoc-code $item
+            out+="${out:+, }$REPLY"
+        done
+        print -r -- "Uses:: $out"
+    fi
+    if [[ -f zsdoc/data/hooks/$f/$2 ]]; then
+        adoc-code "$(<zsdoc/data/hooks/$f/$2)"
+        print -r -- "Hook:: $REPLY"
+    fi
+    items=( zsdoc/data/exports/$f/$2/*(DN.:t) )
+    if (( $#items )); then
+        out=
+        for item in ${(o)items}; do
+            adoc-code $item
+            out+="${out:+, }$REPLY"
+        done
+        print -r -- "Exports:: $out"
+    fi
+    # <file of the export>/<exporting function>/<variable>
+    items=( zsdoc/data/env-use/$f/$3/*/*/*(DN) )
+    if (( $#items )); then
+        out=
+        for item in ${(o)items#zsdoc/data/env-use/$f/$3/}; do
+            adoc-code ${item:t}
+            out+="${out:+, }$REPLY"
+            if [[ ${item%%/*} != $f ]]; then
+                adoc-txt ${item%%/*}
+                out+=" ($REPLY)"
+            fi
+        done
+        print -r -- "Environment:: $out"
+    fi
+}
+
+# adoc-entry FILE ID: one entry
+adoc-entry() {
+    local f=$1 id=$2 key=$1/$2 kind=${ZKIND[$1/$2]} nl=$'\n'
+    local line t cur sig unk out
+    local -a lst words desc
+
+    print -r -- "[[fn:${ZFID[$f]}:$id]]"
+    if [[ $kind = body ]]; then
+        print -r -- "== Script body"
+    else
+        adoc-txt "${ZNAME[$key]}"
+        print -r -- "== $REPLY"
+    fi
+    print -r -- "${nl}[%unbreakable]${nl}--"
+
+    sig=${${ZSIG[$key]//[[:cntrl:]]/ }%%[[:blank:]]##}
+    if [[ -n $sig ]]; then
+        # shortcut: a signature that starts with a backslash and a preprocessor directive loses the backslash, upgrade when such a name is real
+        [[ $sig = ((ifdef|ifndef|ifeval|endif)::[^[:space:]]#|include::[^[:space:]\[]([^\[]#[^[:space:]\[]|))\[*\] ]] && sig=\\$sig
+        # a line "--" ends the block of the entry, a leading blank keeps it text
+        [[ $sig = -- ]] && sig=" $sig"
+        t=....
+        [[ $sig = ....(.)# ]] && t=$sig.
+        # a final <1> is a callout mark unless that substitution is off
+        [[ $sig = *\> ]] && print -r -- "[subs=specialchars]"
+        print -r -- "$t$nl$sig$nl$t$nl"
     fi
 
-    # NAME
-    print
-    print -- "NAME"
-    print
-    print -- "$name - a shell script"
-    print
-    # SYNOPSIS
-    if [[ -n $OPT_SYNOPSIS ]]; then
-        print -- "SYNOPSIS"
+    adoc-summary $key
+    desc=( "${reply[@]}" )
+    [[ -n $REPLY ]] && print -r -- "$REPLY$nl"
+    if (( $#desc )); then
+        print -r -- "[%hardbreaks]"
+        cur=x
+        for line in "${desc[@]}"; do
+            if [[ -n $line ]]; then
+                t=${(M)line##[[:blank:]]##}
+                adoc-txt "${line##[[:blank:]]##}"
+                print -r -- "${t//[[:blank:]]/{nbsp\}}$REPLY"
+            elif [[ -n $cur ]]; then
+                print -r -- "${nl}[%hardbreaks]"
+            fi
+            cur=$line
+        done
         print
-        print -- "$OPT_SYNOPSIS"
-        print
+    fi
+
+    print -r -- "[horizontal]"
+    adoc-rows $key Arguments
+    adoc-rows $key Return
+    adoc-rows $key Options
+
+    for line in ${(f)ZCALLS[$key]}; do
+        adoc-read $line
+        t=$reply[3]/$reply[4]
+        adoc-link $t $reply[5]
+        out=$REPLY
+        if [[ $reply[3] != $f ]]; then
+            adoc-txt $reply[3]
+            out+=" ($REPLY)"
+        fi
+        [[ ${ZKIND[$t]} = autoload ]] && out+=' (autoload)'
+        lst+=( $out )
+    done
+    for line in ${(f)ZDYN[$key]}; do
+        adoc-read $line
+        adoc-code $reply[3]
+        words+=( $REPLY )
+    done
+    unk=
+    if (( $#words == 1 )); then
+        unk="Unknown callee: the command word $words[1] is computed at run time"
+    elif (( $#words )); then
+        unk="Unknown callee: the command words ${(j:, :)words} are computed at run time"
+    fi
+    if (( $#lst == 0 )); then
+        [[ -n $unk ]] && print -r -- "Calls::$nl$unk" || print -r -- "Calls:: none"
+    elif (( $#lst < 13 )); then
+        print -r -- "Calls::"
+        print -rl -- ". "$^lst
+        # the blank line attaches the paragraph to the field, not to the last item
+        [[ -n $unk ]] && print -r -- "$nl+$nl$unk"
     else
-    # Load body of the script
-    {
-        body_comments=$(<zsdoc/data/bodies/$name.comments)
-        body=${(S)body_comments/(#bi)*synopsis*${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}*/${match[1]}};
+        print -r -- "Calls::"
+        print -r -- "${(pj:,\n:)lst}${unk:+ +$nl$unk}"
+    fi
+
+    lst=() cur=
+    for t in ${(f)ZBY[$key]}; do
+        adoc-link $t
+        if [[ ${t%%/*} = $cur ]]; then
+            lst[-1]+=",$nl$REPLY"
+        else
+            cur=${t%%/*}
+            out=$REPLY
+            adoc-txt $cur
+            lst+=( "${REPLY}:$nl$out" )
+        fi
+    done
+    if (( $#lst )); then
+        print -r -- "Called by::"
+        print -r -- "${(pj: +\n:)lst}"
+    else
+        print -r -- "Called by:: none"
+    fi
+
+    lst=()
+    for t in ${(f)ZREFBY[$key]}; do
+        adoc-link $t
+        lst+=( $REPLY )
+    done
+    (( $#lst )) && lst=( "passed by name in: ${(j:, :)lst}" )
+    for line in ${(f)ZDYNBY[$key]}; do
+        adoc-read $line
+        adoc-code $reply[1]
+        out=$REPLY
+        adoc-link $reply[2]
+        lst+=( "matches the run-time command word $out in $REPLY" )
+    done
+    if (( $#lst )); then
+        print -r -- "Referenced by::"
+        print -r -- "${(pj: +\n:)lst}"
+    fi
+
+    case $kind in
+        (body) adoc-legacy $f Script_Body_ zsd_script_body ;;
+        (generated) ;;
+        (*) adoc-legacy $f "${ZNAME[$key]}" "${ZNAME[$key]}" ;;
+    esac
+
+    adoc-txt $f
+    words=( ${=ZDEFLINES[$key]} )
+    if [[ $kind = autoload ]]; then
+        out="autoload function (loaded from \$fpath, not defined in $REPLY)"
+    elif (( ${ZLINE[$key]:-0} > 0 )); then
+        out="${REPLY}:${ZLINE[$key]}"
+        (( $#words > 1 )) && out+=" ($#words definitions, lines ${(j:, :)words})"
+    else
+        out="$REPLY (line Unknown)"
+    fi
+    print -r -- "Source:: ${out}[[end:${ZFID[$f]}:$id]]${nl}--${nl}"
+}
+
+# adoc-line KEY -> REPLY: the line cell of an index table
+adoc-line() {
+    (( ${ZLINE[$1]:-0} > 0 )) && REPLY=${ZLINE[$1]} || REPLY=-
+}
+
+# adoc-file FILE: the document of one source file
+adoc-file() {
+    local name=$1 nl=$'\n' id body_comments body ftxt sum lnk order=' in source order'
+    integer env_vars_count=0 empty_env_vars_count=0
+
+    adoc-txt $name
+    ftxt=$REPLY
+    print -r -- "[[file:${ZFID[$name]}]]${nl}= $ftxt${nl}:table-caption!:${nl}"
+
+    # SYNOPSIS
+    body_comments=$(<zsdoc/data/bodies/$name.comments)
+    if [[ -n $OPT_SYNOPSIS ]]; then
+        print -- "$OPT_SYNOPSIS"
+    else
+        body=${(S)body_comments/(#bi)*synopsis*${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}*/${match[1]}}
         if [[ $body_comments != $body ]]; then
             print -r -- "${match[1]//((#s)|$nl)[[:blank:]]#\#[[:blank:]]#/$nl}"
-            # `
         else
             print "Documentation automatically generated with \`zshelldoc'"
         fi
-    } always {
-        print
-    }
     fi
-    # FUNCTIONS
-    print -- "== FUNCTIONS"
+    print
 
-    local -a funs hooks
-    funs=( zsdoc/data/functions/$name/*(DN) )
-    funs=( "${funs[@]:t}" )
-    hooks=( zsdoc/data/hooks/$name/*(DN) )
-    hooks=( "${hooks[@]:t}" )
-
-    # Not hooks, not autoloads
-    for fun in "${funs[@]}"; do
-        if [[ -n ${hooks[(r)$fun]} ]]; then
-            continue
-        else
-            print -r -- " $fun"
-        fi
-    done
-
-    # Autoloads
-    funs=( zsdoc/data/autoload/$name/*(DN) )
-    funs=( "${funs[@]:t}" )
-
-    for fun in "${funs[@]}"; do
-        print -r -- "AUTOLOAD $fun"
-    done
-
-    # Hooks
-    for fun in "${hooks[@]}"; do
-        print -r -- "${(U)$(<zsdoc/data/hooks/$name/$fun)}-HOOK $fun"
-    done
+    if [[ ${ZSTATUS[$name]} = fallback ]]; then
+        adoc-txt "${ZREASON[$name]}"
+        print -r -- "This file does not parse as zsh${REPLY:+: $REPLY}. Facts that need the parser print Unknown.$nl"
+    fi
 
     # PREPARE ENVIRONMENT VARS DESCRIPTIONS
     local work_comments=$body_comments
@@ -190,174 +515,160 @@ command rm -f -- zsdoc/$ofname
         local -A fixed_env_descs_hash
         local key
         fixed_env_descs_hash=( "${fixed_env_descs[@]}" )
-        print
-        print -- "=== ENVIRONMENT VARIABLES"
-        print
-        print -- "[frame=none]"
-        print -- "|==="
-        print -- "| Name | Description"
+        print -r -- ".Environment variables${nl}[%unbreakable,cols=\"1,3\",options=\"header\"]${nl}|===${nl}|Name |Description"
         for key in "${(kon)fixed_env_descs_hash[@]}"; do
-            print -- "|$key ${fixed_env_descs_hash[$key]}"
+            adoc-txt $key
+            # the description is AsciiDoc of the script author
+            print -r -- "|${REPLY//|/\\|}${nl}|${fixed_env_descs_hash[$key]}"
         done
-        print -- "|==="
+        print -r -- "|===$nl"
     fi
 
-    # DETAILS
-    print
-    print -- '=== DETAILS'
+    # a fallback file has no line numbers: its functions come in name order
+    [[ ${ZSTATUS[$name]} = fallback ]] && order=
+    print -r -- ".Functions of $ftxt$order${nl}[cols=\"5,9,>1\",options=\"header\"]${nl}|===${nl}|Function |Summary |Line"
+    for id in ${(f)ZENT[$name]}; do
+        adoc-summary $name/$id
+        sum=$REPLY
+        adoc-link $name/$id
+        lnk=$REPLY
+        adoc-line $name/$id
+        print -r -- "|${lnk//|/\\|} |${sum//|/\\|} |$REPLY"
+    done
+    print -r -- "|===$nl"
 
-    # SCRIPT BODY
+    for id in ${(f)ZENT[$name]}; do
+        adoc-entry $name $id
+    done
+}
 
-    [[ -f zsdoc/data/bodies/$name ]] && {
-        print
-        print -- "==== Script Body"
-        print
-        [[ -f zsdoc/data/trees/$name/Script_Body_.tree ]] && {
-            print -r -- "Has `line_count $script_body` line(s). Calls functions:"
-            print
-            arr=( "${(@f)"$(<zsdoc/data/trees/$name/Script_Body_.tree)"}" )
-            [[ ${#arr} -ge 3 ]] && arr=( "${(@)arr[1,-3]}" )
-            arr=( "${arr[@]/Script_Body_/Script-Body}" )
-            arr=( "${arr[@]/(#s)/ }" )
-            print -r -- ${(F)arr}
-        } || {
-            if [[ -n $OPT_BASH ]]; then
-                print -r -- "Has `line_count $script_body` line(s). No functions are called (may set up e.g. command_not_found_handle or call a function indirectly in other way)."
-            else
-                print -r -- "Has `line_count $script_body` line(s). No functions are called (may set up e.g. a hook, a Zle widget bound to a key, etc.)."
-            fi
-        }
+# adoc-master: the document that includes every file document
+adoc-master() {
+    local nl=$'\n' f id n key k lnk
+    local -a sorted
+    local -A bysort
+    integer count
 
-        local -a features
-        features=( zsdoc/data/features/$name/Script_Body_/*(DN) )
-        features=( "${(@)features#zsdoc/data/features/$name/Script_Body_/}" )
-
-        if [[ ${#features} -gt 0 ]]; then
-            print
-            print -- "Uses feature(s): _${(oj:_, _:)features}_"
-        fi
-
-        local -a exports
-        exports=( zsdoc/data/exports/$name/Script_Body_/*(DN) )
-        exports=( "${(@)exports#zsdoc/data/exports/$name/Script_Body_/}" )
-
-        if [[ ${#exports} -gt 0 ]]; then
-            print
-            print -- "_Exports (environment):_ ${(oj: [big]*//* :)exports}"
-        fi
+    adoc-txt $OPT_TITLE
+    print -r -- "= $REPLY${nl}:table-caption!:${nl}"
+    print -r -- ".Files${nl}[cols=\"4,>1\",options=\"header\"]${nl}|===${nl}|File |Functions"
+    for f in $ZFILES; do
+        count=0
+        for id in ${(f)ZENT[$f]}; do
+            [[ ${ZKIND[$f/$id]} = body ]] && continue
+            count+=1
+            n=${ZNAME[$f/$id]}
+            # name without its leading punctuation, then name, file, id
+            bysort[${(L)n##[^[:alnum:]]##}$'\t'$n$'\t'$f$'\t'$id]=$f/$id
+        done
+        adoc-txt $f
+        print -r -- "|xref:$f.adoc#file:${ZFID[$f]}[${REPLY//|/\\|}] |$count"
+    done
+    print -r -- "|===${nl}${nl}See also the xref:#index:alphabetical[alphabetical index].$nl"
+    for f in $ZFILES; do
+        print -r -- "include::$f.adoc[leveloffset=+1]$nl"
+    done
+    print -r -- "[[index:alphabetical]]${nl}== Alphabetical index${nl}"
+    print -r -- "[cols=\"5,4,>1\",options=\"header\"]${nl}|===${nl}|Function |File |Line"
+    # byte order, the same on every build machine
+    () {
+        local LC_ALL=C
+        sorted=( "${(@ok)bysort}" )
     }
+    for k in "${sorted[@]}"; do
+        key=${bysort[$k]}
+        adoc-link $key
+        lnk=$REPLY
+        adoc-txt ${key%%/*}
+        n=$REPLY
+        adoc-line $key
+        print -r -- "|${lnk//|/\\|} |${n//|/\\|} |$REPLY"
+    done
+    print -r -- "|==="
+}
 
-    # FUNCTIONS
+# adoc-selftest: the record reader, the id encoding and the text escaping
+adoc-selftest() {
+    local -a words pairs
+    local a b
+    integer bad=0
 
-    funs=( zsdoc/data/functions/$name/*(DN) zsdoc/data/autoload/$name/*(DN) )
-    funs=( "${funs[@]:t}" )
-
-    print
-    for fun in "${funs[@]}"; do
-        print -r -- "==== $fun"
-
-        ## Comment
-
-        [[ -f zsdoc/data/descriptions/$name/$fun ]] && {
-            zsd-trim-indent "$(<zsdoc/data/descriptions/$name/$fun)"
-            [[ -n $OPT_SCOMM ]] && REPLY="${REPLY//((#s)|$nl)[[:blank:]]#\#[[:blank:]]#/$nl}"
-            arr=( "${(@f)REPLY}" )
-            [[ ${arr[-1]} = [[:space:]]#\#[[:space:]]# ]] && arr[-1]=()
-            arr=( "${arr[@]/(#s)/ }" )
-            print
-            print -- ____
-            print -rl -- "${arr[@]}"
-            print
-            print -- ____
-        }
-
-        ## Number of lines information and call tree
-
-        { body=$(<zsdoc/data/functions/$name/$fun); } 2>/dev/null
-        [[ -z $body ]] && body=$(<zsdoc/data/autoload/$name/$fun)
-
-        [[ -f zsdoc/data/trees/$name/$fun.tree ]] && {
-            print
-            arr=( "${(@f)"$(<zsdoc/data/trees/$name/$fun.tree)"}" )
-            [[ ${#arr} -ge 3 ]] && arr=( "${(@)arr[1,-3]}" )
-            arr=( "${arr[@]/Script_Body_/Script-Body}" )
-            arr=( "${arr[@]/(#s)/ }" )
-            if [[ -n ${hooks[(r)$fun]} ]]; then
-                print -r -- "Has `line_count $body` line(s). *Is a $(<zsdoc/data/hooks/$name/$fun) hook*. Calls functions:"
-            else
-                print -r -- "Has `line_count $body` line(s). Calls functions:"
-            fi
-            print
-            print -r -- ${(F)arr}
-        } || {
-            print
-            if [[ -n ${hooks[(r)$fun]} ]]; then
-                print -- "Has `line_count $body` line(s). *Is a $(<zsdoc/data/hooks/$name/$fun) hook*. Doesn't call other functions."
-            else
-                print -- "Has `line_count $body` line(s). Doesn't call other functions."
-            fi
-        }
-
-        ## Features
-
-        local -a features
-        features=( zsdoc/data/features/$name/$fun/*(DN) )
-        features=( "${(@)features#zsdoc/data/features/$name/$fun/}" )
-
-        if [[ ${#features} -gt 0 ]]; then
-            print
-            print -- "Uses feature(s): _${(oj:_, _:)features}_"
-        fi
-
-        ## Reverse call tree
-
-        arr=( zsdoc/data/trees/$name/*/$fun(DN) zsdoc/data/trees/*/*/*_-_$fun(DN) )
-        print
-        if [[ ${#arr} -eq 0 ]]; then
-            if [[ -n $OPT_BASH ]]; then
-                print -r -- "Not called by script or any function (may be e.g. command_not_found_handle or called indirectly in other way)."
-            else
-                print -r -- "Not called by script or any function (may be e.g. a hook, a Zle widget, etc.)."
-            fi
-        else
-            print -- "Called by:"
-            print
-            arr=( "${arr[@]#zsdoc/data/trees/$name/}" )
-            arr=( "${arr[@]#zsdoc/data/trees/}" )
-            arr=( "${arr[@]%/*}" )
-            arr=( "${arr[@]//_-_//}" )
-            arr=( "${arr[@]/Script_Body_/Script-Body}" )
-            arr=( "${(u)arr[@]}" )
-            print -rl -- "${arr[@]/(#s)/ }"
-        fi
-        print
-
-        ## Exports
-
-        local -a exports
-        exports=( zsdoc/data/exports/$name/$fun/*(DN) )
-        exports=( "${exports[@]#zsdoc/data/exports/$name/$fun/}" )
-
-        if [[ ${#exports} -gt 0 ]]; then
-            print
-            print -- "\`_List of exports (to environment):_ ${(oj: [big]*//* :)exports}\`"
-        fi
-
-        ## Use of environment variables
-        local -a env_uses
-        env_uses=( zsdoc/data/env-use/$name/$fun/*/*/*(DN) )
-        env_uses=( "${env_uses[@]#zsdoc/data/env-use/$name/$fun/}" )
-        env_uses=( "${env_uses[@]//(#b)([^\/]##)\/[^\/]##\/(*)/${match[1]} -> ${match[2]}}" )
-        env_uses=( "${env_uses[@]/$name -> /}" )
-
-        if [[ ${#env_uses} -gt 0 ]]; then
-            print
-            print -- "\`_Environment variables used:_ ${(oj: [big]*//* :)env_uses}\`"
+    words=( row '' 'a b' $'x\ny' "q'\"" '$v' 'b\s' '#h' '~t' '∞' '→' 'c:$1' 't: - x' )
+    adoc-read "$(print -r -- "${(@q)words}")"
+    if [[ $#reply -ne $#words || ${(pj:\0:)reply} != ${(pj:\0:)words} ]]; then
+        print -u2 -r -- "zsd-to-adoc: record reader: wrote ${(@q)words}, read ${(@q)reply}"
+        bad+=1
+    fi
+    pairs=(
+        .zinit-load .2e.zinit-load
+        +zi-log .2b.zi-log
+        ∞zinit-atpull-hook .221e.zinit-atpull-hook
+        zinit-side.zsh zinit-side.2e.zsh
+        -zinit_scheduler_add_sh .2d.zinit.5f.scheduler.5f.add.5f.sh
+    )
+    for a b in $pairs; do
+        adoc-enc $a
+        if [[ $REPLY != $b ]]; then
+            print -u2 -r -- "zsd-to-adoc: id of $a is $REPLY, expected $b"
+            bad+=1
         fi
     done
-} >>| zsdoc/$ofname
+    pairs=(
+        'a]b' 'pass:c[a\]b]'
+        'end\' 'pass:c[end]{backslash}'
+        'Note:: x ;; y' 'pass:c[Note:]pass:c[: x ;]pass:c[; y]'
+        $'tab\there' 'pass:c[tab here]'
+    )
+    for a b in $pairs; do
+        adoc-txt $a
+        if [[ $REPLY != $b ]]; then
+            print -u2 -r -- "zsd-to-adoc: literal text of $a is $REPLY, expected $b"
+            bad+=1
+        fi
+    done
+    (( bad )) && return 1
+    print -r -- "zsd-to-adoc: self-test passed"
+}
 
-print -P -- "%F{blue}==>%f created %B%F{green}$ofname%f%b in directory ${PWD}/doc/zsdoc/ "
-return 0
+### Code ###
+
+if [[ -n $OPT_HELP ]]; then
+    zsd::to-adoc-usage
+    return 0
+fi
+
+if (( ${+opthash[--selftest]} )); then
+    adoc-selftest
+    return
+fi
+
+if [[ $# -le 0 || $* = [[:space:]]## ]]; then
+    print -P -- "%F{red}Error:%f Argument needed, see help (-h/--help)"
+    return 1
+fi
+
+local fname
+integer ret=0
+for fname; do
+    if [[ ! -f $fname || ! -r $fname ]]; then
+        [[ -z $OPT_QUIET || -n $OPT_VERBOSE ]] && print -P -- "%F{yellow}Warning: File $fname not found or unreadable, skipping %f"
+        ret=1
+        continue
+    fi
+    ZFILES+=( ${fname:t} )
+done
+(( $#ZFILES )) || return 1
+
+adoc-load || return 1
+
+for fname in $ZFILES; do
+    [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f zsd-to-adoc processing %B%F{green}${fname}%f%b - (3rd pass)"
+    adoc-file $fname >| zsdoc/$fname.adoc
+    print -P -- "%F{blue}==>%f created %B%F{green}$fname.adoc%f%b in directory ${PWD}/zsdoc/ "
+done
+adoc-master >| zsdoc/zsdoc.adoc
+print -P -- "%F{blue}==>%f created %B%F{green}zsdoc.adoc%f%b in directory ${PWD}/zsdoc/ "
+
+return $ret
 
 # vim: set expandtab filetype=zsh shiftwidth=4 softtabstop=4 tabstop=4:

@@ -45,29 +45,30 @@ local -A colors fg bg fg_bold bg_bold
 autoload colors
 colors
 
-(( !${+commands[tree]} )) && {
-    print -Pr -- "%F{red}Error:%f tree command required to run zshelldoc. Please install it."
-    return 1
-}
-
 zsd::usage () {
     local -a usage=(
-        'Usage: zsd [-hnqv] [--cignore pattern] [--noansi] [--verbose] file [...]'
+        'Usage: zsd [-hnqv] [--cignore pattern] [--noansi] [--verbose] [--html] [--pdf] file [...]'
         ' '
         '   The files will be processed and their documentation will be generated'
-        '   in subdirectory zsdoc (with meta-data in subdirectory data).'
+        '   in subdirectory zsdoc (with meta-data in subdirectory data): one'
+        '   <file>.adoc per file and the master document zsdoc.adoc for all files.'
         '   Supported are Bash and Zsh scripts' " " 'Options:'
         '  -f, --fpath      Paths separated by pointing to directories with functions'
         '  -h, --help       Usage information'
         '  -n, --noansi     No colors in terminal output'
         '  -q, --quiet      No status messages'
         '  -v, --verbose    More verbose operation-status output'
-        '      --bash       Output slightly tailored to Bash specifics (instead of Zsh specifics)'
+        '      --bash       Accepted for old command lines, the output no longer differs'
         '      --blocka     String used as block-begin, default: {{{'
         '      --blockb     String used as block-end, default: }}}'
         '      --cignore    Specify which comment lines should be ignored'
+        '      --html       Build HTML pages in zsdoc/html with asciidoctor'
+        '      --pdf        Build zsdoc/zsdoc.pdf with asciidoctor-pdf'
         '      --scomm      Strip comment char # from function comments'
-        '      --synopsis   Text to be used in SYNOPSIS section. Line break \"... +\n\", paragraph \"...\n\n\"' " " 'Example --cignore values:'
+        '      --synopsis   Synopsis text of every file document. Line break \"... +\n\", paragraph \"...\n\n\"'
+        '      --title      Title of the master document, default: Code documentation' " " 'Environment variables:'
+        '  ZSD_ASCIIDOCTOR      Program to run instead of asciidoctor'
+        '  ZSD_ASCIIDOCTOR_PDF  Program to run instead of asciidoctor-pdf' " " 'Example --cignore values:'
         '  --cignore (\\#*FUNCTION:*{{{*|\\#*FUN:*{{{*)  Ignore comments like:# FUN: usage {{{'
         '  --cignore \\#*FUNCTION:*{{{*                   Ignore comments like: # FUNCTION: usage {{{'
         ' '

@@ -31,14 +31,12 @@ zsd-transform: src/zsd-transform.preamble src/zsd-transform.main src/zsd-process
 	@cat src/zsd-transform.main >> zsd-transform
 	@chmod +x zsd-transform
 
-zsd-detect: src/zsd-detect.preamble src/zsd-detect.main src/zsd-process-buffer src/run-tree-convert.mod src/token-types.mod
+zsd-detect: src/zsd-detect.preamble src/zsd-detect.main src/zsd-process-buffer src/token-types.mod
 	@cat src/zsd-detect.preamble > zsd-detect
 	@echo "" >> zsd-detect
 	@echo "zsd-process-buffer() {" >> zsd-detect
 	@cat src/zsd-process-buffer >> zsd-detect
 	@echo "}" >> zsd-detect
-	@echo "" >> zsd-detect
-	@cat src/run-tree-convert.mod >> zsd-detect
 	@echo "" >> zsd-detect
 	@cat src/token-types.mod >> zsd-detect
 	@echo "" >> zsd-detect
@@ -59,12 +57,8 @@ zsd-analyze: src/zsd-analyze.preamble src/zsd-analyze.main FORCE
 
 FORCE:
 
-zsd-to-adoc: src/zsd-to-adoc.preamble src/zsd-to-adoc.main src/zsd-trim-indent
+zsd-to-adoc: src/zsd-to-adoc.preamble src/zsd-to-adoc.main
 	@cat src/zsd-to-adoc.preamble > zsd-to-adoc
-	@echo "" >> zsd-to-adoc
-	@echo "zsd-trim-indent() {" >> zsd-to-adoc
-	@cat src/zsd-trim-indent >> zsd-to-adoc
-	@echo "}" >> zsd-to-adoc
 	@echo "" >> zsd-to-adoc
 	@cat src/zsd-to-adoc.main >> zsd-to-adoc
 	@chmod +x zsd-to-adoc
@@ -78,7 +72,7 @@ test:
 install:
 	mkdir -p $(bindir) $(datadir)/zshelldoc
 	cp $(bin_PROGRAMS) $(bindir)
-	cp zsd.config $(datadir)/zshelldoc/
+	cp zsd.config share/zsd-theme.yml share/docinfo.html $(datadir)/zshelldoc/
 
 uninstall:
 	@list='$(bin_PROGRAMS)'; test -n "$(bindir)" || list=; \

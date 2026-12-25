@@ -13,4 +13,35 @@ local -A colors
 autoload colors
 colors 2>/dev/null
 
+# adoc-enc walks characters: a byte locale gives other ids than zsd-analyze writes
+if [[ ${#${:-∞}} -ne 1 ]]; then
+    for LC_ALL in C.UTF-8 en_US.UTF-8; do
+        [[ ${#${:-∞}} -eq 1 ]] && break
+    done
+fi
+
+zsd::to-adoc-usage() {
+    local -a usage=(
+        'ZSD INTERNAL SCRIPT'
+        'Usage: zsd-to-adoc [options] file [...]'
+        ' '
+        '   Writes zsdoc/<file>.adoc for every file and the master document zsdoc/zsdoc.adoc.'
+        '   Needs the data of zsd-transform, zsd-detect and zsd-analyze for the same files.'
+        '   Give all files in one call: the Called-by lists use the records of every file.'
+        ' '
+        'Options:'
+        '  -h, --help       Usage information'
+        '  -n, --noansi     No colors in terminal output'
+        '  -q, --quiet      No status messages'
+        '  -v, --verbose    More verbose operation-status output'
+        '      --blocka     String used as block-begin, default: {{{'
+        '      --blockb     String used as block-end, default: }}}'
+        '      --scomm      Strip comment char # from function comments'
+        '      --synopsis   Text printed below the title of every file document'
+        '      --title      Title of the master document, default: Code documentation'
+        '      --selftest   Check the record reader, the id encoding and the text escaping'
+    )
+    print -rl -- $usage
+}
+
 # vim: set expandtab filetype=zsh shiftwidth=4 softtabstop=4 tabstop=4:

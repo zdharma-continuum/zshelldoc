@@ -17,7 +17,7 @@ autoload -Uz colors && colors 2> /dev/null
 zsd::detect-usage(){
     print "ZSD INTERNAL SCRIPT"
     print "$fg[green]Usage:$reset_color zsd-detect [-h/--help] [-v/--verbose] [-q/--quiet] [-n/--noansi] [--cignore <pattern>] $fg_bold[magenta]{file}$reset_color"
-    print "The $fg_bold[magenta]file$reset_color will be processed to gather function comments and call trees."
+    print "The $fg_bold[magenta]file$reset_color will be processed to gather function comments, features and calls."
     print "Data extracted by \`zsd-transform' is needed. Supported are Bash and Zsh scripts."
     print
     print "$fg[green]Options:$reset_color"
@@ -30,33 +30,6 @@ zsd::detect-usage(){
     print -- "Example --cignore options:"
     print -- "--cignore '\\#*FUNCTION:*{{{*'                 - ignore comments like: $fg[green]# FUNCTION: usage {{{$reset_color"
     print -- "--cignore '(\\#*FUNCTION:*{{{*|\\#*FUN:*{{{*)'   - also ignore comments like: $fg[green]# FUN: usage {{{$reset_color"
-}
-
-process_node () {
-    local node=$1
-    if [[ $node = ${(q)name}/zsd_script_body ]]; then
-        command mkdir -p -- Script_Body_
-        cd Script_Body_
-    else
-        if [[ ${node#${(q)name}} = ${node} ]]; then
-            local dir=${node/\//_-_}
-        else
-            local dir=${node##*/}
-        fi
-        command mkdir -p -- $dir
-        cd -- $dir
-        PROCESSED+=($node)
-    fi
-    local subfuns=${call_tree[$node]}
-    local -a asubfuns
-    asubfuns=(${(z@)subfuns})
-    local f
-    for f in ${asubfuns[@]}; do
-        [[ -n ${PROCESSED[(r)$f]} ]] && continue
-        process_node $f
-    done
-    cd ..
-    PROCESSED[-1]=()
 }
 
 # vim: set expandtab filetype=zsh shiftwidth=4 softtabstop=4 tabstop=4:
