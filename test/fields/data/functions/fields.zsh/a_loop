@@ -1,0 +1,1 @@
+for x; do print $x; done;

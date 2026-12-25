@@ -1,0 +1,1 @@
+local ret=0; foo || ret=1; return $ret

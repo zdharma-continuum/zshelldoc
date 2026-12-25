@@ -1,0 +1,1 @@
+() { emulate -L zsh; setopt nullglob }; ( setopt rcquotes ); local x=$(unsetopt glob)

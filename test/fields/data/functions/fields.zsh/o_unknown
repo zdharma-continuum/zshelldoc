@@ -1,0 +1,1 @@
+setopt "$k" nosuchoption; setopt -m "hist*"

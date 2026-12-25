@@ -1,0 +1,1 @@
+local a; a=1; if x; then local b; fi; b=2

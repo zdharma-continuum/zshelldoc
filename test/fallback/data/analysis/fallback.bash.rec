@@ -1,0 +1,23 @@
+file fallback.bash fallback fallback.bash:9:\ parse\ error\ near\ \`\&\'
+entity .body. body fallback.bash 1 21
+entity helper function helper 0 0
+entity main function main 0 0
+entity other function other 0 0
+row .body. Arguments t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+row .body. Return t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+row .body. Options t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+call .body. fallback.bash main main
+desc helper \#\ Says\ hello.
+row helper Arguments t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+row helper Return t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+row helper Options t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+desc main \#\ Runs\ the\ cases.
+row main Arguments t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+row main Return t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+row main Options t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+call main fallback.bash helper helper
+call main fallback.bash other other
+row other Arguments t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+row other Return t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+row other Options t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+call other fallback.bash helper helper

@@ -1,0 +1,1 @@
+command mkdir x; $cmd; git status; cd /; eval "$x"; source f; print -u $fd x

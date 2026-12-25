@@ -1,0 +1,24 @@
+= pass:c[Code documentation]
+:table-caption!:
+
+.Files
+[cols="4,>1",options="header"]
+|===
+|File |Functions
+|xref:fallback.bash.adoc#file:fallback.2e.bash[pass:c[fallback.bash]] |3
+|===
+
+See also the xref:#index:alphabetical[alphabetical index].
+
+include::fallback.bash.adoc[leveloffset=+1]
+
+[[index:alphabetical]]
+== Alphabetical index
+
+[cols="5,4,>1",options="header"]
+|===
+|Function |File |Line
+|xref:fallback.bash.adoc#fn:fallback.2e.bash:helper[``pass:c[helper]``] |pass:c[fallback.bash] |-
+|xref:fallback.bash.adoc#fn:fallback.2e.bash:main[``pass:c[main]``] |pass:c[fallback.bash] |-
+|xref:fallback.bash.adoc#fn:fallback.2e.bash:other[``pass:c[other]``] |pass:c[fallback.bash] |-
+|===

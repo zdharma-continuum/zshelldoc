@@ -1,0 +1,5 @@
+eval "h1 a; h2"
+eval h3 b
+builtin eval 'h4 c'
+eval "$x"
+eval "print $(h5)"

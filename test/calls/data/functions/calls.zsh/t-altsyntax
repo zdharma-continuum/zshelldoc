@@ -1,0 +1,4 @@
+if [[ -n $1 ]] { h1 } else { h2 }
+for x ( a b ) h3
+for x ( a b ) { h4 }
+while (( 0 )) { h5 }

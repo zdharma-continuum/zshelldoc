@@ -1,0 +1,1398 @@
+[[file:fields.2e.zsh]]
+= pass:c[fields.zsh]
+:table-caption!:
+
+Documentation automatically generated with `zshelldoc'
+
+.Functions of pass:c[fields.zsh] in source order
+[cols="5,9,>1",options="header"]
+|===
+|Function |Summary |Line
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:.body.[Script body] | |1
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.names[``pass:c[a_names]``] |pass:c[Reads, names and defaults.] |15
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.list[``pass:c[a_list]``] | |20
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.shift[``pass:c[a_shift]``] |No header comment. |21
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.opts[``pass:c[a_opts]``] |No header comment. |22
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.set[``pass:c[a_set]``] |No header comment. |23
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.eval[``pass:c[a_eval]``] |No header comment. |24
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.gen[``pass:c[a_gen]``] |No header comment. |25
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.gen.gen.1[``pass:c[${(q)func}]``] |Generated at run time by eval inside ``pass:c[a_gen]`` |25
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.scope[``pass:c[a_scope]``] |No header comment. |26
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.inner[``pass:c[a_inner]``] |Defined inside ``pass:c[a_scope]`` |26
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.quote[``pass:c[a_quote]``] |No header comment. |27
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.loop[``pass:c[a_loop]``] |No header comment. |31
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.lit[``pass:c[r_lit]``] |No header comment. |33
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.bare[``pass:c[r_bare]``] |No header comment. |34
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.var[``pass:c[r_var]``] |No header comment. |35
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.hold[``pass:c[r_hold]``] |No header comment. |36
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.expr[``pass:c[r_expr]``] |No header comment. |37
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.out[``pass:c[r_out]``] |No header comment. |38
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.err[``pass:c[r_err]``] |No header comment. |39
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.dynopt[``pass:c[r_dynopt]``] |No header comment. |40
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.via[``pass:c[r_via]``] |No header comment. |41
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.unk[``pass:c[r_unk]``] |No header comment. |42
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.unkvia[``pass:c[r_unkvia]``] |No header comment. |43
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.reply[``pass:c[r_reply]``] |No header comment. |44
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.leftset[``pass:c[r_leftset]``] |No header comment. |45
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.leftsub[``pass:c[r_leftsub]``] |No header comment. |46
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.names[``pass:c[r_names]``] |No header comment. |47
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.loc[``pass:c[r_loc]``] |No header comment. |54
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.ind[``pass:c[r_ind]``] |No header comment. |55
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.doc[``pass:c[r_doc]``] |pass:c[Does things.] |60
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.always[``pass:c[r_always]``] |No header comment. |61
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.multi[``pass:c[r_multi]``] |No header comment. |63
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.emulate[``pass:c[o_emulate]``] |No header comment. |68
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.set[``pass:c[o_set]``] |No header comment. |72
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.unknown[``pass:c[o_unknown]``] |No header comment. |73
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.cond[``pass:c[o_cond]``] |No header comment. |74
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.noscope[``pass:c[o_noscope]``] |No header comment. |75
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.ksh[``pass:c[o_ksh]``] |No header comment. |76
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.blocks[``pass:c[o_blocks]``] |No header comment. |77
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.temp[``pass:c[o_temp]``] |No header comment. |78
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.none[``pass:c[o_none]``] |No header comment. |79
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.eval[``pass:c[o_eval]``] |No header comment. |80
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.eval.gen.1[``pass:c[$name]``] |Generated at run time by eval inside ``pass:c[o_eval]`` |80
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.branches[``pass:c[a_branches]``] | |84
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.later[``pass:c[a_later]``] |No header comment. |85
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.quoted[``pass:c[r_quoted]``] |No header comment. |86
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.values[``pass:c[r_values]``] |No header comment. |87
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.append[``pass:c[r_append]``] |No header comment. |88
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.restored[``pass:c[r_restored]``] |No header comment. |89
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.branch[``pass:c[r_branch]``] |No header comment. |90
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.cluster[``pass:c[o_cluster]``] |No header comment. |91
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.quoted[``pass:c[o_quoted]``] |No header comment. |92
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.fork[``pass:c[o_fork]``] |No header comment. |93
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.guess[``pass:c[o_guess]``] |No header comment. |94
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.order[``pass:c[o_order]``] |No header comment. |95
+|===
+
+[[fn:fields.2e.zsh:.body.]]
+== Script body
+
+[%unbreakable]
+--
+....
+fields.zsh $1 "$@"
+....
+
+[horizontal]
+Arguments::
+``pass:c[$1]`` +
+``pass:c[$@]``
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes] +
+pass:c[sets: ]``pass:c[GLOB]``pass:c[ (associative)]
+Options::
+pass:c[set: ]``pass:c[extendedglob]`` +
+pass:c[scope: changes stay in the shell that sources the file]
+Calls:: none
+Called by:: none
+Uses:: ``pass:c[setopt]``
+Source:: pass:c[fields.zsh]:1[[end:fields.2e.zsh:.body.]]
+--
+
+[[fn:fields.2e.zsh:a.5f.names]]
+== pass:c[a_names]
+
+[%unbreakable]
+--
+....
+a_names $1 $2 $3 $4 $5 $6 $7
+....
+
+pass:c[Reads, names and defaults.]
+
+[%hardbreaks]
+pass:c[# Returns 0 on success]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ → ]``pass:c[url]``pass:c[ - the url] +
+``pass:c[$2]``pass:c[ → ]``pass:c[mode]``pass:c[ (default: ]``pass:c[fast]``pass:c[) - mode, one of a, b or c] +
+``pass:c[$3]``pass:c[ → ]``pass:c[n]`` +
+``pass:c[$4]``pass:c[ - never read (the comment names it, the body has no read of ]``pass:c[$4]``pass:c[)] +
+``pass:c[$5]``pass:c[ (default: empty)] +
+``pass:c[$6]``pass:c[ (default: ]``pass:c[x]``pass:c[ or ]``pass:c[y]``pass:c[)] +
+``pass:c[$7]``pass:c[ (name of a parameter that the function assigns)]
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes] +
+pass:c[sets the parameter named by: ]``pass:c[$7]``pass:c[ (scalar)] +
+pass:c[documented: ]``pass:c[$REPLY]``pass:c[ - the result (header comment)]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:15[[end:fields.2e.zsh:a.5f.names]]
+--
+
+[[fn:fields.2e.zsh:a.5f.list]]
+== pass:c[a_list]
+
+[%unbreakable]
+--
+....
+a_list "$@"
+....
+
+[horizontal]
+Arguments::
+``pass:c[$@]``pass:c[ → ]``pass:c[all]``pass:c[ - (variadic: $1, ...) list of things] +
+``pass:c[$*]`` +
+``pass:c[$#]``pass:c[ - the argument count is read]
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:20[[end:fields.2e.zsh:a.5f.list]]
+--
+
+[[fn:fields.2e.zsh:a.5f.shift]]
+== pass:c[a_shift]
+
+[%unbreakable]
+--
+....
+a_shift $1 "$@"
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ → ]``pass:c[opt]``pass:c[ (also read after ]``pass:c[shift]``pass:c[)] +
+``pass:c[$@]``pass:c[ (after ]``pass:c[shift]``pass:c[)]
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:21[[end:fields.2e.zsh:a.5f.shift]]
+--
+
+[[fn:fields.2e.zsh:a.5f.opts]]
+== pass:c[a_opts]
+
+[%unbreakable]
+--
+....
+a_opts ...
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ → ]``pass:c[file]``pass:c[ (after ]``pass:c[zparseopts -D]``pass:c[)] +
+pass:c[options: ]``pass:c[-f]``pass:c[, ]``pass:c[--command]``pass:c[, ]``pass:c[-a]``pass:c[, ]``pass:c[--all]``pass:c[, ]``pass:c[-R]``pass:c[, ]``pass:c[-T]``
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls:: none
+Called by:: none
+Uses:: ``pass:c[zparseopts]``
+Source:: pass:c[fields.zsh]:22[[end:fields.2e.zsh:a.5f.opts]]
+--
+
+[[fn:fields.2e.zsh:a.5f.set]]
+== pass:c[a_set]
+
+[%unbreakable]
+--
+....
+a_set "$@"
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ (after ]``pass:c[set --]``pass:c[)] +
+``pass:c[$@]``
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes]
+Options:: none
+Calls::
+Unknown callee: the command word ``pass:c[$code]`` is computed at run time
+Called by:: none
+Uses:: ``pass:c[eval]``
+Source:: pass:c[fields.zsh]:23[[end:fields.2e.zsh:a.5f.set]]
+--
+
+[[fn:fields.2e.zsh:a.5f.eval]]
+== pass:c[a_eval]
+
+[%unbreakable]
+--
+....
+a_eval $1
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]`` +
+pass:c[Unknown (eval runs a string built at run time)]
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (code read at run time: ]``pass:c[eval]``pass:c[)]
+Options:: none
+Calls::
+Unknown callee: the command word ``pass:c[$1]`` is computed at run time
+Called by:: none
+Uses:: ``pass:c[eval]``
+Source:: pass:c[fields.zsh]:24[[end:fields.2e.zsh:a.5f.eval]]
+--
+
+[[fn:fields.2e.zsh:a.5f.gen]]
+== pass:c[a_gen]
+
+[%unbreakable]
+--
+....
+a_gen
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (code read at run time: ]``pass:c[eval]``pass:c[)]
+Options:: none
+Calls:: none
+Called by:: none
+Uses:: ``pass:c[eval]``
+Source:: pass:c[fields.zsh]:25[[end:fields.2e.zsh:a.5f.gen]]
+--
+
+[[fn:fields.2e.zsh:a.5f.gen.gen.1]]
+== pass:c[${(q)func}]
+
+[%unbreakable]
+--
+....
+${(q)func} $1
+....
+
+Generated at run time by eval inside ``pass:c[a_gen]``
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:25[[end:fields.2e.zsh:a.5f.gen.gen.1]]
+--
+
+[[fn:fields.2e.zsh:a.5f.scope]]
+== pass:c[a_scope]
+
+[%unbreakable]
+--
+....
+a_scope $1 $2 $3 $4
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$3]`` +
+``pass:c[$4]``
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:26[[end:fields.2e.zsh:a.5f.scope]]
+--
+
+[[fn:fields.2e.zsh:a.5f.inner]]
+== pass:c[a_inner]
+
+[%unbreakable]
+--
+....
+a_inner $1 $2
+....
+
+Defined inside ``pass:c[a_scope]``
+
+[horizontal]
+Arguments::
+``pass:c[$2]``
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:26[[end:fields.2e.zsh:a.5f.inner]]
+--
+
+[[fn:fields.2e.zsh:a.5f.quote]]
+== pass:c[a_quote]
+
+[%unbreakable]
+--
+....
+a_quote $1 $2 $3 $4 $5 $6
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$3]`` +
+``pass:c[$5]`` +
+``pass:c[$6]``
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:27[[end:fields.2e.zsh:a.5f.quote]]
+--
+
+[[fn:fields.2e.zsh:a.5f.loop]]
+== pass:c[a_loop]
+
+[%unbreakable]
+--
+....
+a_loop "$@"
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$@]``
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes] +
+pass:c[sets: ]``pass:c[x]``pass:c[ (scalar)]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:31[[end:fields.2e.zsh:a.5f.loop]]
+--
+
+[[fn:fields.2e.zsh:r.5f.lit]]
+== pass:c[r_lit]
+
+[%unbreakable]
+--
+....
+r_lit $1
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+Return::
+pass:c[status: ]``pass:c[0]``pass:c[, ]``pass:c[1]``
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:33[[end:fields.2e.zsh:r.5f.lit]]
+--
+
+[[fn:fields.2e.zsh:r.5f.bare]]
+== pass:c[r_bare]
+
+[%unbreakable]
+--
+....
+r_bare
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: ]``pass:c[0]``pass:c[, non-zero status of the preceding command, status of the preceding command] +
+pass:c[stdout: Unknown (external or undefined command: ]``pass:c[foo]``pass:c[, ]``pass:c[bar]``pass:c[, ]``pass:c[baz]``pass:c[)]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:34[[end:fields.2e.zsh:r.5f.bare]]
+--
+
+[[fn:fields.2e.zsh:r.5f.var]]
+== pass:c[r_var]
+
+[%unbreakable]
+--
+....
+r_var
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: ]``pass:c[ret]``pass:c[ (]``pass:c[0]``pass:c[ or ]``pass:c[1]``pass:c[)] +
+pass:c[stdout: Unknown (external or undefined command: ]``pass:c[foo]``pass:c[)]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:35[[end:fields.2e.zsh:r.5f.var]]
+--
+
+[[fn:fields.2e.zsh:r.5f.hold]]
+== pass:c[r_hold]
+
+[%unbreakable]
+--
+....
+r_hold
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: ]``pass:c[rc]``pass:c[ (holds ]``pass:c[$?]``pass:c[ of the preceding command)] +
+pass:c[stdout: Unknown (external or undefined command: ]``pass:c[foo]``pass:c[)]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:36[[end:fields.2e.zsh:r.5f.hold]]
+--
+
+[[fn:fields.2e.zsh:r.5f.expr]]
+== pass:c[r_expr]
+
+[%unbreakable]
+--
+....
+r_expr
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: ]``pass:c[$(( 1 - x ))]``pass:c[ (expression)]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:37[[end:fields.2e.zsh:r.5f.expr]]
+--
+
+[[fn:fields.2e.zsh:r.5f.out]]
+== pass:c[r_out]
+
+[%unbreakable]
+--
+....
+r_out
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes]
+Options:: none
+Calls:: none
+Called by::
+pass:c[fields.zsh]:
+xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.via[``pass:c[r_via]``]
+Source:: pass:c[fields.zsh]:38[[end:fields.2e.zsh:r.5f.out]]
+--
+
+[[fn:fields.2e.zsh:r.5f.err]]
+== pass:c[r_err]
+
+[%unbreakable]
+--
+....
+r_err
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:39[[end:fields.2e.zsh:r.5f.err]]
+--
+
+[[fn:fields.2e.zsh:r.5f.dynopt]]
+== pass:c[r_dynopt]
+
+[%unbreakable]
+--
+....
+r_dynopt
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes; a run-time option word of ]``pass:c[print]``pass:c[ can move the output]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:40[[end:fields.2e.zsh:r.5f.dynopt]]
+--
+
+[[fn:fields.2e.zsh:r.5f.via]]
+== pass:c[r_via]
+
+[%unbreakable]
+--
+....
+r_via
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes, via ]``pass:c[r_out]``
+Options:: none
+Calls::
+. xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.out[``pass:c[r_out]``]
+Called by:: none
+Source:: pass:c[fields.zsh]:41[[end:fields.2e.zsh:r.5f.via]]
+--
+
+[[fn:fields.2e.zsh:r.5f.unk]]
+== pass:c[r_unk]
+
+[%unbreakable]
+--
+....
+r_unk
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+pass:c[Unknown (eval runs a string built at run time)]
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (external command: ]``pass:c[mkdir]``pass:c[; run-time command word: ]``pass:c[$cmd]``pass:c[; external or undefined command: ]``pass:c[git]``pass:c[; builtin that can print: ]``pass:c[cd]``pass:c[; code read at run time: ]``pass:c[eval]``pass:c[, ]``pass:c[source]``pass:c[; output to a run-time file descriptor)]
+Options:: none
+Calls::
+Unknown callee: the command words ``pass:c[$cmd]``, ``pass:c[$x]`` are computed at run time
+Called by::
+pass:c[fields.zsh]:
+xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.unkvia[``pass:c[r_unkvia]``]
+Uses:: ``pass:c[eval]``, ``pass:c[source]``
+Source:: pass:c[fields.zsh]:42[[end:fields.2e.zsh:r.5f.unk]]
+--
+
+[[fn:fields.2e.zsh:r.5f.unkvia]]
+== pass:c[r_unkvia]
+
+[%unbreakable]
+--
+....
+r_unkvia
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (callee: ]``pass:c[r_unk]``pass:c[)]
+Options:: none
+Calls::
+. xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.unk[``pass:c[r_unk]``]
+Called by:: none
+Source:: pass:c[fields.zsh]:43[[end:fields.2e.zsh:r.5f.unkvia]]
+--
+
+[[fn:fields.2e.zsh:r.5f.reply]]
+== pass:c[r_reply]
+
+[%unbreakable]
+--
+....
+r_reply
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[result: ]``pass:c[REPLY]``pass:c[ (scalar), ]``pass:c[reply]``pass:c[ (array)]
+Options:: none
+Calls:: none
+Called by::
+pass:c[fields.zsh]:
+xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.leftset[``pass:c[r_leftset]``],
+xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.leftsub[``pass:c[r_leftsub]``]
+Source:: pass:c[fields.zsh]:44[[end:fields.2e.zsh:r.5f.reply]]
+--
+
+[[fn:fields.2e.zsh:r.5f.leftset]]
+== pass:c[r_leftset]
+
+[%unbreakable]
+--
+....
+r_leftset
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[left set by callee: ]``pass:c[REPLY]``pass:c[ (]``pass:c[r_reply]``pass:c[), ]``pass:c[reply]``pass:c[ (]``pass:c[r_reply]``pass:c[)]
+Options:: none
+Calls::
+. xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.reply[``pass:c[r_reply]``]
+Called by:: none
+Source:: pass:c[fields.zsh]:45[[end:fields.2e.zsh:r.5f.leftset]]
+--
+
+[[fn:fields.2e.zsh:r.5f.leftsub]]
+== pass:c[r_leftsub]
+
+[%unbreakable]
+--
+....
+r_leftsub
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls::
+. xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.reply[``pass:c[r_reply]``]
+Called by:: none
+Source:: pass:c[fields.zsh]:46[[end:fields.2e.zsh:r.5f.leftsub]]
+--
+
+[[fn:fields.2e.zsh:r.5f.names]]
+== pass:c[r_names]
+
+[%unbreakable]
+--
+....
+r_names
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (external or undefined command: ]``pass:c[cmd]``pass:c[)] +
+pass:c[sets: ]``pass:c[G1]``pass:c[ (scalar), ]``pass:c[G2]``pass:c[ (array), ]``pass:c[GLOB]``pass:c[ (associative), ]``pass:c[G4]``pass:c[ (Unknown (no declaration fixes the kind)), ]``pass:c[n]``pass:c[ (scalar), ]``pass:c[D]``pass:c[ (scalar), ]``pass:c[i]``pass:c[ (scalar), ]``pass:c[TG]``pass:c[ (scalar)]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:47[[end:fields.2e.zsh:r.5f.names]]
+--
+
+[[fn:fields.2e.zsh:r.5f.loc]]
+== pass:c[r_loc]
+
+[%unbreakable]
+--
+....
+r_loc
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (external or undefined command: ]``pass:c[x]``pass:c[)] +
+pass:c[may set: ]``pass:c[b]``pass:c[; Unknown (a local declaration of the name is not on every path)]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:54[[end:fields.2e.zsh:r.5f.loc]]
+--
+
+[[fn:fields.2e.zsh:r.5f.ind]]
+== pass:c[r_ind]
+
+[%unbreakable]
+--
+....
+r_ind $1 $2 [$3]
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ (name of a parameter that the function assigns)] +
+``pass:c[$2]``pass:c[ → ]``pass:c[v]`` +
+``pass:c[$3]``pass:c[ → ]``pass:c[w]``pass:c[ (default: ]``pass:c[DEF]``pass:c[)]
+Return::
+pass:c[status: status of the last command] +
+pass:c[sets the parameter named by: ]``pass:c[$1]``pass:c[ (scalar), ]``pass:c[$2]``pass:c[ (scalar), ]``pass:c[$3]``pass:c[ (array, or associative when the target is one; default name ]``pass:c[DEF]``pass:c[)]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:55[[end:fields.2e.zsh:r.5f.ind]]
+--
+
+[[fn:fields.2e.zsh:r.5f.doc]]
+== pass:c[r_doc]
+
+[%unbreakable]
+--
+....
+r_doc
+....
+
+pass:c[Does things.]
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[result: ]``pass:c[REPLY]``pass:c[ (scalar)] +
+pass:c[documented: ]``pass:c[$REPLY]``pass:c[ - the result continued here (header comment)]
+Options:: none
+Calls:: none
+Called by::
+pass:c[fields.zsh]:
+xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.restored[``pass:c[r_restored]``]
+Source:: pass:c[fields.zsh]:60[[end:fields.2e.zsh:r.5f.doc]]
+--
+
+[[fn:fields.2e.zsh:r.5f.always]]
+== pass:c[r_always]
+
+[%unbreakable]
+--
+....
+r_always
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: ]``pass:c[1]`` +
+pass:c[stdout: yes]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:61[[end:fields.2e.zsh:r.5f.always]]
+--
+
+[[fn:fields.2e.zsh:r.5f.multi]]
+== pass:c[r_multi]
+
+[%unbreakable]
+--
+....
+r_multi
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: ]``pass:c[1]``pass:c[; status of the last command when no return runs] +
+pass:c[stdout: yes] +
+pass:c[sets: ]``pass:c[m1]``pass:c[ (scalar)]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:63 (2 definitions, lines 63, 65)[[end:fields.2e.zsh:r.5f.multi]]
+--
+
+[[fn:fields.2e.zsh:o.5f.emulate]]
+== pass:c[o_emulate]
+
+[%unbreakable]
+--
+....
+o_emulate
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options::
+pass:c[emulate: ]``pass:c[emulate -LR zsh]``pass:c[ (resets all options to that shell's defaults)] +
+pass:c[set: ]``pass:c[xtrace]``pass:c[ (kept if on), ]``pass:c[extendedglob]``pass:c[, ]``pass:c[warncreateglobal]``pass:c[, ]``pass:c[typesetsilent]`` +
+pass:c[scope: local to the function (]``pass:c[emulate -L]``pass:c[)]
+Calls:: none
+Called by:: none
+Uses:: ``pass:c[setopt]``
+Source:: pass:c[fields.zsh]:68[[end:fields.2e.zsh:o.5f.emulate]]
+--
+
+[[fn:fields.2e.zsh:o.5f.set]]
+== pass:c[o_set]
+
+[%unbreakable]
+--
+....
+o_set
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options::
+pass:c[set: ]``pass:c[extendedglob]``pass:c[, ]``pass:c[xtrace]``pass:c[ (restored at return)] +
+pass:c[unset: ]``pass:c[glob]``pass:c[, ]``pass:c[nullglob]`` +
+pass:c[scope: not scoped by this function: changes stay after return unless the caller has ]``pass:c[localoptions]``pass:c[ on]
+Calls:: none
+Called by:: none
+Uses:: ``pass:c[setopt]``
+Source:: pass:c[fields.zsh]:72[[end:fields.2e.zsh:o.5f.set]]
+--
+
+[[fn:fields.2e.zsh:o.5f.unknown]]
+== pass:c[o_unknown]
+
+[%unbreakable]
+--
+....
+o_unknown
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options::
+pass:c[Unknown (computed at run time): ]``pass:c[setopt "$k"]`` +
+pass:c[Unknown (no option name of this zsh): ]``pass:c[setopt nosuchoption]`` +
+pass:c[Unknown (names matched by a pattern): ]``pass:c[setopt -m hist*]`` +
+pass:c[scope: not scoped by this function: changes stay after return unless the caller has ]``pass:c[localoptions]``pass:c[ on]
+Calls:: none
+Called by:: none
+Uses:: ``pass:c[setopt]``
+Source:: pass:c[fields.zsh]:73[[end:fields.2e.zsh:o.5f.unknown]]
+--
+
+[[fn:fields.2e.zsh:o.5f.cond]]
+== pass:c[o_cond]
+
+[%unbreakable]
+--
+....
+o_cond
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (external or undefined command: ]``pass:c[x]``pass:c[)]
+Options::
+pass:c[set: ]``pass:c[localoptions]``pass:c[ (conditional), ]``pass:c[extendedglob]``pass:c[ (conditional)] +
+pass:c[unset: ]``pass:c[glob]``pass:c[ (conditional)] +
+pass:c[scope: not scoped by this function: changes stay after return unless the caller has ]``pass:c[localoptions]``pass:c[ on; a conditional command also changes ]``pass:c[localoptions]``
+Calls:: none
+Called by:: none
+Uses:: ``pass:c[setopt]``
+Source:: pass:c[fields.zsh]:74[[end:fields.2e.zsh:o.5f.cond]]
+--
+
+[[fn:fields.2e.zsh:o.5f.noscope]]
+== pass:c[o_noscope]
+
+[%unbreakable]
+--
+....
+o_noscope
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options::
+pass:c[emulate: ]``pass:c[emulate -R sh]``pass:c[ (resets all options to that shell's defaults)] +
+pass:c[scope: not scoped (]``pass:c[emulate]``pass:c[ without ]``pass:c[-L]``pass:c[): changes stay after return]
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:75[[end:fields.2e.zsh:o.5f.noscope]]
+--
+
+[[fn:fields.2e.zsh:o.5f.ksh]]
+== pass:c[o_ksh]
+
+[%unbreakable]
+--
+....
+o_ksh
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options::
+pass:c[emulate: ]``pass:c[emulate ksh]``pass:c[ (resets only the options that affect portability)] +
+pass:c[scope: local to the function (]``pass:c[emulate ksh]``pass:c[)]
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:76[[end:fields.2e.zsh:o.5f.ksh]]
+--
+
+[[fn:fields.2e.zsh:o.5f.blocks]]
+== pass:c[o_blocks]
+
+[%unbreakable]
+--
+....
+o_blocks
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options::
+pass:c[in anonymous function: ]``pass:c[emulate -L zsh]``pass:c[; set ]``pass:c[nullglob]``pass:c[; local to it] +
+pass:c[in subshell: set ]``pass:c[rcquotes]`` +
+pass:c[in subshell: unset ]``pass:c[glob]``
+Calls:: none
+Called by:: none
+Uses:: ``pass:c[setopt]``
+Source:: pass:c[fields.zsh]:77[[end:fields.2e.zsh:o.5f.blocks]]
+--
+
+[[fn:fields.2e.zsh:o.5f.temp]]
+== pass:c[o_temp]
+
+[%unbreakable]
+--
+....
+o_temp
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (code read at run time: ]``pass:c[emulate]``pass:c[)]
+Options::
+pass:c[emulate: ]``pass:c[emulate zsh -o nullglob -c]``pass:c[ (temporary: only for the code given to -c)]
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:78[[end:fields.2e.zsh:o.5f.temp]]
+--
+
+[[fn:fields.2e.zsh:o.5f.none]]
+== pass:c[o_none]
+
+[%unbreakable]
+--
+....
+o_none
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:79[[end:fields.2e.zsh:o.5f.none]]
+--
+
+[[fn:fields.2e.zsh:o.5f.eval]]
+== pass:c[o_eval]
+
+[%unbreakable]
+--
+....
+o_eval
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (code read at run time: ]``pass:c[eval]``pass:c[)]
+Options::
+pass:c[set: ]``pass:c[extendedglob]`` +
+pass:c[scope: not scoped by this function: changes stay after return unless the caller has ]``pass:c[localoptions]``pass:c[ on]
+Calls:: none
+Called by:: none
+Uses:: ``pass:c[eval]``
+Source:: pass:c[fields.zsh]:80[[end:fields.2e.zsh:o.5f.eval]]
+--
+
+[[fn:fields.2e.zsh:o.5f.eval.gen.1]]
+== pass:c[$name]
+
+[%unbreakable]
+--
+....
+$name
+....
+
+Generated at run time by eval inside ``pass:c[o_eval]``
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options::
+pass:c[set: ]``pass:c[nullglob]`` +
+pass:c[scope: not scoped by this function: changes stay after return unless the caller has ]``pass:c[localoptions]``pass:c[ on]
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:80[[end:fields.2e.zsh:o.5f.eval.gen.1]]
+--
+
+[[fn:fields.2e.zsh:a.5f.branches]]
+== pass:c[a_branches]
+
+[%unbreakable]
+--
+....
+a_branches $1 $2
+....
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ → ]``pass:c[file]``pass:c[ or ]``pass:c[dir]``pass:c[ - the file both] +
+``pass:c[$2]``pass:c[ - both]
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (external or undefined command: ]``pass:c[x]``pass:c[)]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:84[[end:fields.2e.zsh:a.5f.branches]]
+--
+
+[[fn:fields.2e.zsh:a.5f.later]]
+== pass:c[a_later]
+
+[%unbreakable]
+--
+....
+a_later ...
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ (after ]``pass:c[zparseopts -D]``pass:c[)] +
+pass:c[options: ]``pass:c[-v]``
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes]
+Options:: none
+Calls:: none
+Called by:: none
+Uses:: ``pass:c[zparseopts]``
+Source:: pass:c[fields.zsh]:85[[end:fields.2e.zsh:a.5f.later]]
+--
+
+[[fn:fields.2e.zsh:r.5f.quoted]]
+== pass:c[r_quoted]
+
+[%unbreakable]
+--
+....
+r_quoted
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: ]``pass:c[3]``
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:86[[end:fields.2e.zsh:r.5f.quoted]]
+--
+
+[[fn:fields.2e.zsh:r.5f.values]]
+== pass:c[r_values]
+
+[%unbreakable]
+--
+....
+r_values
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: ]``pass:c[ret]``pass:c[ (]``pass:c[0]``pass:c[)]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:87[[end:fields.2e.zsh:r.5f.values]]
+--
+
+[[fn:fields.2e.zsh:r.5f.append]]
+== pass:c[r_append]
+
+[%unbreakable]
+--
+....
+r_append $1
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:88[[end:fields.2e.zsh:r.5f.append]]
+--
+
+[[fn:fields.2e.zsh:r.5f.restored]]
+== pass:c[r_restored]
+
+[%unbreakable]
+--
+....
+r_restored
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls::
+. xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.doc[``pass:c[r_doc]``]
+Called by:: none
+Source:: pass:c[fields.zsh]:89[[end:fields.2e.zsh:r.5f.restored]]
+--
+
+[[fn:fields.2e.zsh:r.5f.branch]]
+== pass:c[r_branch]
+
+[%unbreakable]
+--
+....
+r_branch $1
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+Return::
+pass:c[status: ]``pass:c[1]``pass:c[, ]``pass:c[2]``pass:c[; status of the last command when no return runs] +
+pass:c[stdout: Unknown (external or undefined command: ]``pass:c[x]``pass:c[)]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:90[[end:fields.2e.zsh:r.5f.branch]]
+--
+
+[[fn:fields.2e.zsh:o.5f.cluster]]
+== pass:c[o_cluster]
+
+[%unbreakable]
+--
+....
+o_cluster
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options::
+pass:c[set: ]``pass:c[errexit]``pass:c[, ]``pass:c[pipefail]`` +
+pass:c[unset: ]``pass:c[unset]`` +
+pass:c[scope: not scoped by this function: changes stay after return unless the caller has ]``pass:c[localoptions]``pass:c[ on]
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:91[[end:fields.2e.zsh:o.5f.cluster]]
+--
+
+[[fn:fields.2e.zsh:o.5f.quoted]]
+== pass:c[o_quoted]
+
+[%unbreakable]
+--
+....
+o_quoted
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options::
+pass:c[emulate: ]``pass:c[emulate -L zsh]``pass:c[ (resets only the options that affect portability)] +
+pass:c[set: ]``pass:c[nullglob]`` +
+pass:c[unset: ]``pass:c[localoptions]`` +
+pass:c[scope: local to the function (]``pass:c[emulate -L]``pass:c[)]
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:92[[end:fields.2e.zsh:o.5f.quoted]]
+--
+
+[[fn:fields.2e.zsh:o.5f.fork]]
+== pass:c[o_fork]
+
+[%unbreakable]
+--
+....
+o_fork
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (external or undefined command: ]``pass:c[cat]``pass:c[)]
+Options::
+pass:c[in subshell: set ]``pass:c[nullglob]`` +
+pass:c[in subshell: set ]``pass:c[rcquotes]``
+Calls:: none
+Called by:: none
+Uses:: ``pass:c[setopt]``
+Source:: pass:c[fields.zsh]:93[[end:fields.2e.zsh:o.5f.fork]]
+--
+
+[[fn:fields.2e.zsh:o.5f.guess]]
+== pass:c[o_guess]
+
+[%unbreakable]
+--
+....
+o_guess
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (builtin that can print: ]``pass:c[setopt]``pass:c[)]
+Options::
+pass:c[Unknown (computed at run time): ]``pass:c[setopt ${opt:#no*:+nullglob}]`` +
+pass:c[scope: not scoped by this function: changes stay after return unless the caller has ]``pass:c[localoptions]``pass:c[ on]
+Calls:: none
+Called by:: none
+Uses:: ``pass:c[setopt]``
+Source:: pass:c[fields.zsh]:94[[end:fields.2e.zsh:o.5f.guess]]
+--
+
+[[fn:fields.2e.zsh:o.5f.order]]
+== pass:c[o_order]
+
+[%unbreakable]
+--
+....
+o_order $1
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+Return::
+pass:c[status: status of the last command]
+Options::
+pass:c[emulate: ]``pass:c[emulate -L zsh]``pass:c[ (resets only the options that affect portability)] +
+pass:c[scope: local to the function (]``pass:c[emulate -L]``pass:c[)]
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:95[[end:fields.2e.zsh:o.5f.order]]
+--
+

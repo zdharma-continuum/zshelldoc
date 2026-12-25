@@ -1,0 +1,1 @@
+\setopt nullglob; 'builtin' 'emulate' -L zsh -o nolocaloptions

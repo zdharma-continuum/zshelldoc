@@ -1,41 +1,81 @@
-= cross-calls2.zsh(1)
-
-NAME
-
-cross-calls2.zsh - a shell script
-
-SYNOPSIS
+[[file:cross-calls2.2e.zsh]]
+= pass:c[cross-calls2.zsh]
+:table-caption!:
 
 Documentation automatically generated with `zshelldoc'
 
-== FUNCTIONS
+.Functions of pass:c[cross-calls2.zsh] in source order
+[cols="5,9,>1",options="header"]
+|===
+|Function |Summary |Line
+|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:.body.[Script body] | |1
+|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun1[``pass:c[myfun1]``] |No header comment. |1
+|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun3[``pass:c[myfun3]``] |No header comment. |5
+|===
 
- myfun1
- myfun3
+[[fn:cross-calls2.2e.zsh:.body.]]
+== Script body
 
-=== DETAILS
+[%unbreakable]
+--
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes, via ]``pass:c[myfun1]``pass:c[, ]``pass:c[myfun2]``
+Options:: none
+Calls::
+. xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun1[``pass:c[myfun1]``]
+. xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:myfun2[``pass:c[myfun2]``] (pass:c[cross-calls1.zsh])
+Called by:: none
+Source:: pass:c[cross-calls2.zsh]:1[[end:cross-calls2.2e.zsh:.body.]]
+--
 
-==== Script Body
+[[fn:cross-calls2.2e.zsh:myfun1]]
+== pass:c[myfun1]
 
-Has 4 line(s). Calls functions:
+[%unbreakable]
+--
+....
+myfun1
+....
 
- Script-Body
- |-- cross-calls1.zsh/myfun2
- `-- myfun1
+No header comment.
 
-==== myfun1
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes]
+Options:: none
+Calls:: none
+Called by::
+pass:c[cross-calls2.zsh]:
+xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:.body.[Script body]
+Source:: pass:c[cross-calls2.zsh]:1[[end:cross-calls2.2e.zsh:myfun1]]
+--
 
-Has 1 line(s). Doesn't call other functions.
+[[fn:cross-calls2.2e.zsh:myfun3]]
+== pass:c[myfun3]
 
-Called by:
+[%unbreakable]
+--
+....
+myfun3
+....
 
- Script-Body
+No header comment.
 
-==== myfun3
-
-Has 1 line(s). Doesn't call other functions.
-
-Called by:
-
- cross-calls1.zsh/Script-Body
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes]
+Options:: none
+Calls:: none
+Called by::
+pass:c[cross-calls1.zsh]:
+xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:.body.[Script body]
+Source:: pass:c[cross-calls2.zsh]:5[[end:cross-calls2.2e.zsh:myfun3]]
+--
 

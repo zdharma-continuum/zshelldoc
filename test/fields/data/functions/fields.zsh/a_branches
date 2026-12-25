@@ -1,0 +1,1 @@
+if x; then local file=$1; else local dir=$1; fi; local n=${#2};

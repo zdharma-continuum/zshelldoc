@@ -1,0 +1,2 @@
+local url="$1" mode=${2:-fast} n=$3
+print ${5:-} ${6-x} ${6:-y} : ${(P)7::=val}

@@ -1,0 +1,6 @@
+inner1() { h1 }
+inner1
+h2
+() { h3 }
+function inner2 { h4 }
+inner2

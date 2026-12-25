@@ -1,0 +1,17 @@
+    print "${x:-"it's $(h1)"}"
+    cat <<END
+an odd " quote and it's $(h2), <(h3)
+END
+}
+t-case-subshell() {
+    case $1 in
+        a) ( h1; h2 ) ;;
+        "b)"*) if ( h3 ); then h4; fi ;;
+    esac
+}
+t-eval-anon() {
+    eval "() { h1 }"
+}
+
+h1 top
+() { h2 }

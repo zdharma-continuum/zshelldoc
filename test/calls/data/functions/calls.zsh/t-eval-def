@@ -1,0 +1,2 @@
+eval "function gen_$1 { h1; }"
+eval "gen2() { h2 }"

@@ -1,0 +1,5 @@
+G1=1; G2=( a b ); GLOB[x]=y; G4+=z
+(( n = 1 )); : ${D:=d}
+for i in a b; do :; done
+typeset -g TG=1; integer I=5
+FOO=bar cmd

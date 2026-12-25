@@ -1,0 +1,2 @@
+builtin emulate -LR zsh ${=${options[xtrace]:#off}:+-o xtrace}
+setopt extendedglob warncreateglobal typesetsilent

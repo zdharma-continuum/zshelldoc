@@ -1,0 +1,4 @@
+noglob h1 *
+nocorrect h2
+- h3
+exec h4

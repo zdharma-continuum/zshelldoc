@@ -1,0 +1,8 @@
+if h1; then h2; elif h3; then h4; else h5; fi
+while ! h1; do h2; done
+for x in a; do h3; done
+repeat 2 h4
+case x in
+    (a) h5 ;;
+    b) +h-plus ;;
+esac

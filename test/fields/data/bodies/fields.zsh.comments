@@ -1,0 +1,19 @@
+# Input of the field rows test (Arguments, Return, Options). Never executed: parsed only.
+# The golden output is in fields/.
+
+# Reads, names and defaults.
+#
+# $1 - the url
+# $2 - mode, one of
+#      a, b or c
+# $4 - never read
+# $REPLY - the result
+# Returns 0 on success
+# $1, ... - list of things
+# Does things.
+#
+# $REPLY - the result
+#      continued here
+
+# $1 - the file
+# $1, $2 - both

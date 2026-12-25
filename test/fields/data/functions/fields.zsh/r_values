@@ -1,0 +1,1 @@
+local ret=0; ( ret=5 ); return $ret

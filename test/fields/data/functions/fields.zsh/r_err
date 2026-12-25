@@ -1,0 +1,1 @@
+print -u2 x; echo y >&2; printf z > /dev/null; local V; print -v V x
