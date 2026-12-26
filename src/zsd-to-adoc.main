@@ -424,7 +424,9 @@ adoc-entry() {
     done
     if (( $#lst )); then
         print -r -- "Called by::"
-        print -r -- "${(pj: +\n:)lst}"
+        # one line per file, or running text when that takes too much of the page
+        (( $#lst > 12 )) && out=";$nl" || out=" +$nl"
+        print -r -- "${(pj:$out:)lst}"
     else
         print -r -- "Called by:: none"
     fi
