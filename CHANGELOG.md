@@ -19,6 +19,7 @@
   asciidoctor and asciidoctor-pdf.
 * New GitHub Action. It builds the documents in a workflow.
 * New option --man. It builds one man page for each file with asciidoctor.
+* New completion for zsh, share/_zsd. make install copies it.
 * zsd stops on an unknown option. Before, it took the option for a file.
   --title=T and -- work now.
 * zsd prints one line for each document, and only warnings and errors with
