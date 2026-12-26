@@ -1,12 +1,12 @@
 <style>
 /* zshelldoc additions to the Asciidoctor default stylesheet (use with -a docinfo=shared -a webfonts!) */
-body, h1, h2, h3, h4, #toctitle, .title, #toc a { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+body, h1, h2, h3, h4, #toctitle, .title, table.tableblock > .title, #toc a { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
 code, pre, .literalblock pre { font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; }
 h1, h2, h3, #toctitle { color: #1d2b36; }
 h2 { font-size: 1.45em; border-bottom: 1px solid #d8dde3; padding-bottom: .15em; }
 h3 { font-size: 1.15em; margin-top: 1.4em; }
-:not(pre):not([class^=L]) > code { font-size: .9em; background: none; padding: 0; }  /* same selector as the default sheet */
-a code { white-space: nowrap; }  /* a function name never breaks at its hyphens */
+:not(pre):not([class^=L]) > code { font-size: .9em; background: none; padding: 0; }  /* same selector as default */
+a code { white-space: nowrap; }  /* no break at hyphens */
 .openblock .literalblock pre { background: #f2f4f7; border: 1px solid #d8dde3; padding: .45em .7em; font-size: .9em; }
 .openblock .literalblock, .openblock .paragraph { margin-bottom: .5em; }
 .hdlist td { padding: .15em 0; vertical-align: top; }

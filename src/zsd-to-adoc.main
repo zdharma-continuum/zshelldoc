@@ -20,7 +20,7 @@ zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet \
 (( ${+opthash[--scomm]} ))                      && OPT_SCOMM=--scomm
 OPT_TITLE=${opthash[--title]:-Code documentation}
 
-[[ -n $OPT_NOANSI ]] && { colors=(); fg=(); bg=(); fg_bold=(); bg_bold=(); reset_color=; }
+[[ -n $OPT_NOANSI ]] && { colors=(); fg=(); bg=(); fg_bold=(); bg_bold=(); reset_color=; zsd-noansi; }
 
 ### Data ###
 
@@ -154,9 +154,9 @@ adoc-summary() {
             (( state )) && { state=2; rest+=( '' ) }
             continue
         fi
-        # a numbered item is new text; so is a capital after "etc." or "..." at the line end
+        # an indented line or a list item is new text; so is a capital after "etc." or "..." at the line end
         if (( state == 1 || state == 3 )); then
-            if [[ $text = [[:blank:]]#<->.[[:blank:]]* ]] || { (( state == 3 )) && [[ $text != [[:blank:]]#[[:lower:]]* ]] }; then
+            if [[ $text = ([[:blank:]]|(<->.|[-*])[[:blank:]])* ]] || { (( state == 3 )) && [[ $text != [[:blank:]]#[[:lower:]]* ]] }; then
                 state=2
             fi
         fi
@@ -220,7 +220,7 @@ adoc-summary() {
             (*)
                 # a comment whose every line went into a row leaves no summary
                 REPLY=
-                [[ -s zsdoc/data/descriptions/${key%%/*}/${ZNAME[$key]} ]] || REPLY='No header comment.'
+                [[ -n ${ZDESC[$key]} ]] || REPLY='No header comment.'
                 ;;
         esac
     fi
@@ -260,6 +260,18 @@ adoc-rows() {
     fi
 }
 
+# adoc-hook FILE NAME: the Hook field. The file that registers a function need not define it
+adoc-hook() {
+    local g
+    adoc-enc $2
+    for g in $1 ${ZFILES:#$1}; do
+        [[ -f zsdoc/data/hooks/$g/$2 ]] && { [[ $g = $1 ]] || (( ! ${+ZKIND[$g/$REPLY]} )) } || continue
+        adoc-code "$(<zsdoc/data/hooks/$g/$2)"
+        print -r -- "Hook:: $REPLY"
+        return
+    done
+}
+
 # adoc-legacy FILE NAME ENV-NAME: the fields from the data of pass 1 and pass 2
 adoc-legacy() {
     local f=$1 item out
@@ -273,10 +285,7 @@ adoc-legacy() {
         done
         print -r -- "Uses:: $out"
     fi
-    if [[ -f zsdoc/data/hooks/$f/$2 ]]; then
-        adoc-code "$(<zsdoc/data/hooks/$f/$2)"
-        print -r -- "Hook:: $REPLY"
-    fi
+    adoc-hook $f $2
     items=( zsdoc/data/exports/$f/$2/*(DN.:t) )
     if (( $#items )); then
         out=
@@ -426,9 +435,10 @@ adoc-entry() {
         print -r -- "${(pj: +\n:)lst}"
     fi
 
-    case $kind in
+    # a function name with ".." must not lead out of the data directory
+    [[ /${ZNAME[$key]}/ = */../* ]] || case $kind in
         (body) adoc-legacy $f Script_Body_ zsd_script_body ;;
-        (generated) ;;
+        (generated) adoc-hook $f "${ZNAME[$key]}" ;;
         (*) adoc-legacy $f "${ZNAME[$key]}" "${ZNAME[$key]}" ;;
     esac
 
@@ -452,7 +462,7 @@ adoc-line() {
 
 # adoc-file FILE: the document of one source file
 adoc-file() {
-    local name=$1 nl=$'\n' id body_comments body ftxt sum lnk order=' in source order'
+    local name=$1 nl=$'\n' id body_comments body ftxt sum lnk line order=' in source order'
     integer env_vars_count=0 empty_env_vars_count=0
 
     adoc-txt $name
@@ -476,6 +486,11 @@ adoc-file() {
     if [[ ${ZSTATUS[$name]} = fallback ]]; then
         adoc-txt "${ZREASON[$name]}"
         print -r -- "This file does not parse as zsh${REPLY:+: $REPLY}. Facts that need the parser print Unknown.$nl"
+    fi
+
+    IFS= read -r line < zsdoc/data/extended/$name
+    if [[ $name = *.(ba|)sh || $line = \#!*(ba|da|k|/|[[:blank:]])sh(|[[:blank:]]*) ]]; then
+        print -r -- "The fields state what zsh does with this code. Another shell can differ, for example in option scope and pipelines.$nl"
     fi
 
     # PREPARE ENVIRONMENT VARS DESCRIPTIONS
@@ -558,7 +573,7 @@ adoc-master() {
             [[ ${ZKIND[$f/$id]} = body ]] && continue
             count+=1
             n=${ZNAME[$f/$id]}
-            # name without its leading punctuation, then name, file, id
+            # the index lists .zinit-load under z
             bysort[${(L)n##[^[:alnum:]]##}$'\t'$n$'\t'$f$'\t'$id]=$f/$id
         done
         adoc-txt $f
@@ -585,6 +600,16 @@ adoc-master() {
         print -r -- "|${lnk//|/\\|} |${n//|/\\|} |$REPLY"
     done
     print -r -- "|==="
+}
+
+# adoc-utf8 FILE: asciidoctor refuses a document with a byte that is no UTF-8
+adoc-utf8() {
+    local text="$(<$1)" c
+    [[ $text = *[[:INVALID:][:INCOMPLETE:]]* ]] || return 0
+    for c in "${(@s::)text}"; do
+        [[ $c = [[:INVALID:][:INCOMPLETE:]] ]] && c='?'
+        print -rn -- "$c"
+    done >| $1
 }
 
 # adoc-selftest: the record reader, the id encoding and the text escaping
@@ -663,10 +688,10 @@ adoc-load || return 1
 
 for fname in $ZFILES; do
     [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f zsd-to-adoc processing %B%F{green}${fname}%f%b - (3rd pass)"
-    adoc-file $fname >| zsdoc/$fname.adoc
+    adoc-file $fname >| zsdoc/$fname.adoc && adoc-utf8 zsdoc/$fname.adoc || return 1
     print -P -- "%F{blue}==>%f created %B%F{green}$fname.adoc%f%b in directory ${PWD}/zsdoc/ "
 done
-adoc-master >| zsdoc/zsdoc.adoc
+adoc-master >| zsdoc/zsdoc.adoc && adoc-utf8 zsdoc/zsdoc.adoc || return 1
 print -P -- "%F{blue}==>%f created %B%F{green}zsdoc.adoc%f%b in directory ${PWD}/zsdoc/ "
 
 return $ret
