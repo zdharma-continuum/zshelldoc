@@ -13,6 +13,8 @@ ZSD_DIR="${ZERO%/*}"
     ZSD_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/zshelldoc/zsd.config"
   elif [ -f "${ZSD_DIR}/zsd.config" ]; then
     ZSD_CONFIG="${ZSD_DIR}/zsd.config"
+  elif [ -f "${ZSD_DIR}/../share/zshelldoc/zsd.config" ]; then
+    ZSD_CONFIG="${ZSD_DIR}/../share/zshelldoc/zsd.config"
   elif [ -f /usr/local/share/zshelldoc/zsd.config ]; then
     ZSD_CONFIG="/usr/local/share/zshelldoc/zsd.config"
   elif [ -f /usr/share/zshelldoc/zsd.config ]; then
@@ -50,8 +52,8 @@ zsd::usage () {
         'Usage: zsd [-hnqv] [--cignore pattern] [--noansi] [--verbose] [--html] [--pdf] file [...]'
         ' '
         '   The files will be processed and their documentation will be generated'
-        '   in subdirectory zsdoc (with meta-data in subdirectory data): one'
-        '   <file>.adoc per file and the master document zsdoc.adoc for all files.'
+        '   in subdirectory zsdoc (with meta-data in subdirectory data). Each file'
+        '   gets one <file>.adoc. The master document zsdoc.adoc covers all files.'
         '   Supported are Bash and Zsh scripts' " " 'Options:'
         '  -f, --fpath      Paths separated by pointing to directories with functions'
         '  -h, --help       Usage information'

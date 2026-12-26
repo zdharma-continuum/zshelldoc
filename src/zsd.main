@@ -34,6 +34,7 @@ zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noans
     fg_bold=()
     bg_bold=()
     reset_color=""
+    zsd-noansi
 }
 
 local ZERO=${(%):-%N}
@@ -64,7 +65,7 @@ local adoc=${ZSD_ASCIIDOCTOR:-asciidoctor} adocpdf=${ZSD_ASCIIDOCTOR_PDF:-asciid
 local tool var file dir
 local -a tools sharedirs
 local -A sharedir
-sharedirs=( ${ZERO:h}/share ${ZERO:h}/../share/zshelldoc /usr/local/share/zshelldoc /usr/share/zshelldoc /opt/share/zshelldoc )
+sharedirs=( ${ZERO:h}/share ${ZERO:h}/../share/zshelldoc @datadir@/zshelldoc /usr/local/share/zshelldoc /usr/share/zshelldoc /opt/share/zshelldoc )
 [[ -n $OPT_HTML ]] && tools+=( "$adoc" ZSD_ASCIIDOCTOR docinfo.html )
 [[ -n $OPT_PDF ]] && tools+=( "$adocpdf" ZSD_ASCIIDOCTOR_PDF zsd-theme.yml )
 for tool var file in "${tools[@]}"; do
@@ -86,9 +87,8 @@ for tool var file in "${tools[@]}"; do
     fi
 done
 
-if [[ -n $OPT_FPATH ]]; then
-    export FPATH=$OPT_FPATH:$FPATH
-fi
+# not in FPATH: the programs would run a function "colors" of these directories
+export ZSD_FPATH=$OPT_FPATH
 
 # the ids in the documents are built from characters, not bytes
 if [[ ${#${:-∞}} -ne 1 ]]; then
@@ -99,6 +99,12 @@ if [[ ${#${:-∞}} -ne 1 ]]; then
     done
     export LC_ALL
 fi
+# byte order in every sorted list, the same on every build machine; LC_ALL would hide LC_COLLATE
+[[ -n $LC_ALL ]] && {
+    export LC_CTYPE=$LC_ALL
+    unset LC_ALL
+}
+export LC_COLLATE=C
 
 [[ -n $OPT_VERBOSE ]] && {
     print -P -- "%F{blue}==>%f Using Zsh binary %F{green}${zsh_control_bin}%f"
@@ -111,6 +117,16 @@ fi
 }
 
 local fname why
+# AsciiDoc or a browser changes these names in the target of a link
+local -a nolink=(
+    zsdoc # master document
+    '[^[:alnum:]_.]*' # starts no xref
+    '*[][:cntrl:]"#$%&'\''*:<>?\[\\^`{|}~]*' # markup or url syntax
+    '*([[:alnum:]_]--[[:alnum:]_]| -- |...|\(\(|\((C|R|TM)\))*' # typographic replacements
+    '*..' # "..." with ".adoc"
+    '*(__|++|[^[:alnum:]_][_+])*' # text formatting
+    '(.*|*[^[:alnum:]_.+-]*)@*' # mail address
+)
 local -a valid
 integer ret=0 count=0
 for fname; do
@@ -124,8 +140,7 @@ for fname; do
         why=unreadable
     elif (( ${${(@)valid:t}[(Ie)${fname:t}]} )); then
         why='is named like an earlier file'
-    elif [[ ${fname:t} == (zsdoc|*[\#\|\[]*) ]]; then
-        # zsdoc.adoc is the master document, and links to the other names do not work
+    elif [[ ${fname:t} == (${~${(j:|:)nolink}}) ]]; then
         why='has a name that the documents cannot link to'
     fi
     if [[ -n $why ]]; then
@@ -166,7 +181,7 @@ done
     print -lP -- "" "%F{cyan}==>%f zshelldoc analysis pass - parse the files with zsh"
 }
 # one run for all files: a call is resolved across files
-$zsh_control_bin $ANALYZE $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $valid || {
+$zsh_control_bin $ANALYZE $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $cignore $ciarg $valid || {
     print -u2 -P -- "%F{red}Error:%f zsd-analyze failed with status $?. No documents were written."
     return 1
 }
@@ -184,11 +199,14 @@ $zsh_control_bin $TOADOC $OPT_BASH $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOAN
 print
 
 # -v --failure-level INFO: an unresolved link (INFO) or a missing glyph (WARN) fails the build
+# -S safe: an include:: in a comment block of a script cannot read files outside zsdoc
 local -a strict html
-strict=( -v --failure-level INFO )
+strict=( -v --failure-level INFO -S safe )
 if [[ -n $OPT_HTML ]]; then
     [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f asciidoctor builds the HTML pages in zsdoc/html"
-    html=( -a webfonts! -a toc=left -a sectanchors -a docinfo=shared -a docinfodir=${sharedir[docinfo.html]} -D zsdoc/html )
+    # safe mode reads the docinfo file only below zsdoc
+    command cp ${sharedir[docinfo.html]}/docinfo.html zsdoc/data/ || return 1
+    html=( -a webfonts! -a toc=left -a sectanchors -a docinfo=shared -a docinfodir=data -D zsdoc/html )
     $adoc $strict $html -a toclevels=2 zsdoc/zsdoc.adoc && $adoc $strict $html -a toclevels=1 zsdoc/${^valid:t}.adoc || {
         print -u2 -P -- "%F{red}Error:%f asciidoctor reported a problem with the HTML pages, see its messages above."
         return 1
