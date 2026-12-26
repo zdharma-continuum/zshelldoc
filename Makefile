@@ -2,7 +2,6 @@ SHELL = /bin/sh
 prefix = /usr/local
 bindir = $(prefix)/bin
 datadir = $(prefix)/share
-srcdir = .
 
 VERSION = 0.1.0
 bin_PROGRAMS = zsd zsd-transform zsd-detect zsd-analyze zsd-to-adoc
@@ -40,11 +39,7 @@ install:
 	cp zsd.config share/zsd-theme.yml share/docinfo.html $(datadir)/zshelldoc/
 
 uninstall:
-	@list='$(bin_PROGRAMS)'; test -n "$(bindir)" || list=; \
-		files=`for p in $$list; do echo "$$p"; done`; \
-		test -n "$$list" || exit 0; \
-		echo " ( cd '$(bindir)' && rm -f" $$files ")"; \
-		cd "$(bindir)" && rm -f $$files
+	test -z "$(bindir)" || (cd "$(bindir)" && rm -f $(bin_PROGRAMS))
 	rm -rf $(datadir)/zshelldoc
 
 .PHONY: all install uninstall test clean
