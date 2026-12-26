@@ -416,9 +416,11 @@ pass:c[stdout: Unknown]
 Calls::
 . xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.enable[``pass:c[_zsh_autosuggest_enable]``]
 . xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.disable[``pass:c[_zsh_autosuggest_disable]``]
+Referenced by::
+matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``]
 Notes::
 pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_autosuggest_enable]``pass:c[, ]``pass:c[_zsh_autosuggest_disable]``
-None:: arguments, explicit status, options, callers
+None:: arguments, explicit status, options, direct callers
 Source:: pass:c[zsh-autosuggestions.zsh]:299[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.toggle]]
 --
 
@@ -469,10 +471,12 @@ pass:c[status: ]``pass:c[retval]``pass:c[, status of the preceding command]
 Calls::
 . xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``]
 . xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.fetch[``pass:c[_zsh_autosuggest_fetch]``]
+Referenced by::
+matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``]
 Notes::
 pass:c[sets: ]``pass:c[POSTDISPLAY]``pass:c[ (scalar)] +
 pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_autosuggest_invoke_original_widget]``pass:c[, ]``pass:c[_zsh_autosuggest_fetch]``
-None:: options, callers
+None:: options, direct callers
 Source:: pass:c[zsh-autosuggestions.zsh]:316[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.modify]]
 --
 
@@ -548,10 +552,12 @@ Return::
 pass:c[stdout: Unknown]
 Calls::
 . xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``]
+Referenced by::
+matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``]
 Notes::
 pass:c[sets: ]``pass:c[BUFFER]``pass:c[ (scalar), ]``pass:c[CURSOR]``pass:c[ (integer)] +
 pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_autosuggest_invoke_original_widget]``
-None:: explicit status, options, callers
+None:: explicit status, options, direct callers
 Source:: pass:c[zsh-autosuggestions.zsh]:393[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.accept]]
 --
 
@@ -571,10 +577,12 @@ Return::
 pass:c[stdout: Unknown]
 Calls::
 . xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``]
+Referenced by::
+matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``]
 Notes::
 pass:c[sets: ]``pass:c[BUFFER]``pass:c[ (scalar)] +
 pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_autosuggest_invoke_original_widget]``
-None:: arguments, explicit status, options, callers
+None:: arguments, explicit status, options, direct callers
 Source:: pass:c[zsh-autosuggestions.zsh]:418[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.execute]]
 --
 
@@ -597,10 +605,12 @@ pass:c[stdout: Unknown] +
 pass:c[status: ]``pass:c[retval]``
 Calls::
 . xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``]
+Referenced by::
+matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``]
 Notes::
 pass:c[sets: ]``pass:c[BUFFER]``pass:c[ (scalar), ]``pass:c[POSTDISPLAY]``pass:c[ (scalar)] +
 pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_autosuggest_invoke_original_widget]``
-None:: options, callers
+None:: options, direct callers
 Source:: pass:c[zsh-autosuggestions.zsh]:431[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.partial.5f.accept]]
 --
 
@@ -653,11 +663,12 @@ pass:c[set: ]``pass:c[extendedglob]`` +
 pass:c[scope: local to the function (]``pass:c[emulate -L]``pass:c[)]
 Referenced by::
 matches the run-time command word ``pass:c[_zsh_autosuggest_strategy_$ZSH_AUTOSUGGEST_STRATEGY]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.fetch[``pass:c[_zsh_autosuggest_fetch]``] +
+matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``] +
 matches the run-time command word ``pass:c[_zsh_autosuggest_strategy_$ZSH_AUTOSUGGEST_STRATEGY]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.server[``pass:c[_zsh_autosuggest_async_server]``]
 Uses:: ``pass:c[setopt]``
 Notes::
 pass:c[sets: ]``pass:c[suggestion]``pass:c[ (scalar)]
-None:: explicit status, calls, callers
+None:: explicit status, calls, direct callers
 Source:: pass:c[zsh-autosuggestions.zsh]:492[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.strategy.5f.default]]
 --
 
@@ -696,10 +707,11 @@ Calls::
 . xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.escape.5f.command[``pass:c[_zsh_autosuggest_escape_command]``]
 Referenced by::
 matches the run-time command word ``pass:c[_zsh_autosuggest_strategy_$ZSH_AUTOSUGGEST_STRATEGY]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.fetch[``pass:c[_zsh_autosuggest_fetch]``] +
+matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``] +
 matches the run-time command word ``pass:c[_zsh_autosuggest_strategy_$ZSH_AUTOSUGGEST_STRATEGY]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.server[``pass:c[_zsh_autosuggest_async_server]``]
 Notes::
 pass:c[sets: ]``pass:c[key]``pass:c[ (scalar), ]``pass:c[suggestion]``pass:c[ (scalar)]
-None:: explicit status, options, callers
+None:: explicit status, options, direct callers
 Source:: pass:c[zsh-autosuggestions.zsh]:531[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.strategy.5f.match.5f.prev.5f.cmd]]
 --
 
@@ -724,10 +736,12 @@ pass:c[emulate: ]``pass:c[emulate -R zsh]``pass:c[ (resets all options to that s
 pass:c[scope: not scoped (]``pass:c[emulate]``pass:c[ without ]``pass:c[-L]``pass:c[): changes stay after return]
 Calls::
 Unknown callee: the command word ``pass:c[_zsh_autosuggest_strategy_$ZSH_AUTOSUGGEST_STRATEGY]`` is computed at run time
-Uses:: ``pass:c[kill]``
+Referenced by::
+matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``]
+Uses:: ``pass:c[kill]``, ``pass:c[read]``
 Notes::
 pass:c[sets: ]``pass:c[query]``pass:c[ (scalar)]
-None:: explicit status, callers
+None:: explicit status, direct callers
 Source:: pass:c[zsh-autosuggestions.zsh]:567[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.server]]
 --
 
@@ -800,11 +814,12 @@ Options::
 pass:c[set: ]``pass:c[localoptions]``pass:c[, ]``pass:c[extendedglob]`` +
 pass:c[scope: local to the function (]``pass:c[setopt localoptions]``pass:c[)]
 Referenced by::
-passed by name in: xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.create[``pass:c[_zsh_autosuggest_async_pty_create]``]
+passed by name in: xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.create[``pass:c[_zsh_autosuggest_async_pty_create]``] +
+matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``]
 Uses:: ``pass:c[setopt]``, ``pass:c[zle]``, ``pass:c[zpty]``
 Notes::
 pass:c[why stdout is Unknown: builtin that can print: ]``pass:c[zpty]``pass:c[, ]``pass:c[zle]``
-None:: arguments, explicit status, calls, callers
+None:: arguments, explicit status, calls, direct callers
 Source:: pass:c[zsh-autosuggestions.zsh]:612[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.response]]
 --
 
@@ -930,12 +945,13 @@ Calls::
 . xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.bind.5f.widgets[``pass:c[_zsh_autosuggest_bind_widgets]``]
 . xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.start[``pass:c[_zsh_autosuggest_async_start]``]
 Referenced by::
-passed by name in: xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body.[Script body], xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.start[``pass:c[_zsh_autosuggest_start]``]
+passed by name in: xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body.[Script body], xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.start[``pass:c[_zsh_autosuggest_start]``] +
+matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``]
 Uses:: ``pass:c[add-zsh-hook]``
 Hook:: ``pass:c[precmd]``
 Notes::
 pass:c[why stdout is Unknown: callee: ]``pass:c[add-zsh-hook]``pass:c[, ]``pass:c[_zsh_autosuggest_bind_widgets]``pass:c[, ]``pass:c[_zsh_autosuggest_async_start]``
-None:: arguments, explicit status, options, callers
+None:: arguments, explicit status, options, direct callers
 Source:: pass:c[zsh-autosuggestions.zsh]:676[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.start]]
 --
 

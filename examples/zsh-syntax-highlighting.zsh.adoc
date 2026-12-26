@@ -454,7 +454,7 @@ passed by name in: xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlight
 Hook:: ``pass:c[preexec]``
 Notes::
 pass:c[sets: ]``pass:c[_ZSH_HIGHLIGHT_PRIOR_BUFFER]``pass:c[ (scalar), ]``pass:c[_ZSH_HIGHLIGHT_PRIOR_CURSOR]``pass:c[ (integer)]
-None:: arguments, explicit status, options, calls, callers
+None:: arguments, explicit status, options, calls, direct callers
 Source:: pass:c[zsh-syntax-highlighting.zsh]:398[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.preexec.5f.hook]]
 --
 
