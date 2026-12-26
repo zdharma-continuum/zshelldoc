@@ -976,21 +976,52 @@ zsd-an-main() {
 
 # REPLY = the comment block above line $1 of the array "src" of the caller, without the lines
 # that match --cignore. Empty lines and a guard such as "(( ${+functions[f]} )) ||" may stand
-# between the block and the line
+# between the block and the line. Status 1: the block is the header of the file, which an
+# empty line separates from the code
 zsd-an-comment() {
-    integer i=$1
+    integer i=$1 gap=0
     REPLY=
-    while (( --i > 0 )) && [[ ${src[i]} != [[:blank:]]#\#* && ${src[i]} == ([[:blank:]]#|*(\|\||\&\&)[[:blank:]]#) ]]; do :; done
+    while (( --i > 0 )) && [[ ${src[i]} != [[:blank:]]#\#* && ${src[i]} == ([[:blank:]]#|*(\|\||\&\&)[[:blank:]]#) ]]; do
+        [[ ${src[i]} == [[:blank:]]# ]] && gap=1
+    done
     while (( i > 0 )) && [[ ${src[i]} == [[:blank:]]#\#* && ( $i -gt 1 || ${src[i]} != \#!* ) ]]; do
         [[ -n $ZSD_AN_CIGNORE && ${${src[i]##[[:blank:]]##}%% ##} == ${~ZSD_AN_CIGNORE} ]] || REPLY=${src[i]}$'\n'$REPLY
         (( i-- ))
     done
     REPLY=${${REPLY##[[:blank:]]##}%%$'\n'##}
+    if (( gap )) && [[ -z ${${src[1,i]:#\#!*}//[[:space:]]/} ]]; then
+        REPLY=
+        return 1
+    fi
+}
+
+# REPLY = the first paragraph of the header comment of the file in the array "src" of the
+# caller, or empty. The rest is often a license or a manual, longer than a page
+zsd-an-header() {
+    integer i=1 more=1
+    local text all
+    REPLY=
+    while (( i <= ${#src} )) && [[ ${src[i]} == ([[:blank:]]#|\#(!|compdef|autoload)*) ]]; do (( i++ )); done
+    while (( i <= ${#src} )) && [[ ${src[i]} == [[:blank:]]#\#* ]]; do
+        if [[ -z $ZSD_AN_CIGNORE || ${${src[i]##[[:blank:]]##}%% ##} != ${~ZSD_AN_CIGNORE} ]]; then
+            all+=${src[i]}$'\n'
+            if [[ ${src[i]} != *[[:alnum:]]* ]]; then
+                [[ -n $text ]] && more=0
+            elif (( more )); then
+                text+=${src[i]}$'\n'
+            fi
+        fi
+        (( i++ ))
+    done
+    # without an empty line it belongs to the code below it; pass 3 prints the two blocks itself
+    [[ -n $all && ${src[i]} == [[:blank:]]# && $all != *(synopsis|env-vars)*'{{{'* ]] && REPLY=${text%%$'\n'##}
+    return 0
 }
 
 # Entity order, header comments, module hooks, default rows, output
 zsd-an-finish() {
     local f name key field why line REPLY
+    integer header
     local -a keys src described
     local -A ranked
     # output order: body, then by first definition, then autoload by name
@@ -1005,17 +1036,21 @@ zsd-an-finish() {
             key=${key#* }
             keys+=( $key )
             ZSD_AN_TEXT[$key]=${ZSD_AN_TEXT[$key]%$'\n'}
-            if [[ ${ZSD_AN_KIND[$key]} == (function|nested) ]] && (( ${ZSD_AN_LINE[$key]} )); then
+            if [[ ${ZSD_AN_KIND[$key]} == body && ${ZSD_AN_STATUS[$name]} == parser ]]; then
+                zsd-an-header
+                [[ -n $REPLY ]] && ZSD_AN_DESC[$key]=$REPLY
+            elif [[ ${ZSD_AN_KIND[$key]} == (function|nested) ]] && (( ${ZSD_AN_LINE[$key]} )); then
+                header=0
                 # the last definition that has a comment wins, as in pass 2
                 for line in ${(f)ZSD_AN_SITES[$key]}; do
                     # "f() { g() { ... } }" on one line: the comment is about f
                     [[ ${ZSD_AN_LINE[$name/${(Q)line##* }]} == ${line%% *} ]] && continue
-                    zsd-an-comment ${line%% *}
+                    zsd-an-comment ${line%% *} || header=1
                     [[ -n $REPLY ]] && ZSD_AN_DESC[$key]=$REPLY
                 done
                 # pass 2 also knows a comment elsewhere that names the function: {function:NAME}.
                 # For a name that the file autoloads too, it has the comment of the autoload file
-                [[ -n ${ZSD_AN_DESC[$key]} || -f zsdoc/data/autoload/$name/${ZSD_AN_NAME[$key]} ]] && continue
+                [[ -n ${ZSD_AN_DESC[$key]} || $header -eq 1 || -f zsdoc/data/autoload/$name/${ZSD_AN_NAME[$key]} ]] && continue
             fi
             f=zsdoc/data/descriptions/$name/${ZSD_AN_NAME[$key]}
             # the list has no path with ".." and tells "f" from "F" on every file system
