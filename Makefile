@@ -48,4 +48,6 @@ uninstall:
 	rm -rf $(datadir)/zshelldoc
 
 .PHONY: all install uninstall test clean
+# a program cut off by a failed build would count as up to date
+.DELETE_ON_ERROR:
 .NOEXPORT:
