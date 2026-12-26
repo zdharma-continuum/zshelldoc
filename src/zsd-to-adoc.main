@@ -435,7 +435,8 @@ adoc-entry() {
         (( $#lst > 12 )) && out=";$nl" || out=" +$nl"
         print -r -- "${(pj:$out:)lst}"
     else
-        nones+=( callers )
+        # a reference below can be a call
+        [[ -n ${ZREFBY[$key]}${ZDYNBY[$key]} ]] && nones+=( 'direct callers' ) || nones+=( callers )
     fi
 
     lst=()
