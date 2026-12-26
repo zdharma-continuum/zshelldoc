@@ -1,0 +1,32 @@
+name: Action
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: make docker
+      - uses: ./
+        with:
+          files: |
+            test/nested.zsh
+            test/cross-calls*.zsh
+          html: true
+          pdf: true
+          output: docs/api
+          options: --scomm --title 'My project'
+          image: zsd
+      - name: Check the documents
+        run: |
+          cd docs/api
+          test -s zsdoc.pdf
+          test -s nested.zsh.adoc
+          test -s html/cross-calls2.zsh.html
+          grep -q '<title>My project' html/zsdoc.html
+          test ! -e data
