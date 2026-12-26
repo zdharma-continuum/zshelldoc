@@ -23,8 +23,8 @@ doc=$tmp/doc/h.zsh.adoc
 
 # the source: calls in every position that the checks must tell apart
 cat > $tmp/repo/h.zsh <<'END-OF-SOURCE'
-# fixture of check-selftest.zsh
-autoload -Uz is-at-least
+autoload -Uz \
+    is-at-least; zmodload zsh/zpty
 
 .helper() { print one }
 →other() { print two }
@@ -57,7 +57,7 @@ passer() {
 }
 
 nested-outer() {
-    inner() { .helper }
+    "inner"() { .helper }
     inner
     cat <<END
 →other in a here-document, $(.helper) in its substitution
@@ -66,6 +66,8 @@ END
 
 is-at-least 5.0 && .helper
 eval "top_$x() { →other }"
+eval "print x; \
+    cont_$x() { .helper }"
 END-OF-SOURCE
 # staged, so that the status does not depend on the user's setting for untracked files
 git -C $tmp/repo add h.zsh
@@ -119,7 +121,7 @@ fixture() {
     {
         print -r -- "[[file:h.2e.zsh]]${NL}= pass:c[h.zsh]${NL}"
         entry .body. 'is-at-least .2e.helper' '' 'pass:c[h.zsh]:1'
-        entry .2e.helper '' '.body. shortif withgen.gen.1 dyn nested-outer inner' 'pass:c[h.zsh]:4' "Referenced by::${NL}passed by name in: $REPLY"
+        entry .2e.helper '' '.body. shortif withgen.gen.1 dyn nested-outer inner .body..gen.2' 'pass:c[h.zsh]:4' "Referenced by::${NL}passed by name in: $REPLY"
         entry .2192.other '' 'shortif usesbuiltin passer .body..gen.1' 'pass:c[h.zsh]:5'
         entry shortif '.2e.helper .2192.other' '' 'pass:c[h.zsh]:8'
         entry usesbuiltin .2192.other '' 'pass:c[h.zsh]:13' 'Uses:: `builtin`, `command`'
@@ -130,6 +132,7 @@ fixture() {
         entry nested-outer 'inner .2e.helper' '' 'pass:c[h.zsh]:34'
         entry inner .2e.helper nested-outer 'pass:c[h.zsh]:35'
         entry .body..gen.1 .2192.other '' 'pass:c[h.zsh]:43'
+        entry .body..gen.2 .2e.helper '' 'pass:c[h.zsh]:45'
         entry is-at-least '' .body. 'autoload function (loaded from $fpath, not defined in pass:c[h.zsh])'
     } > $doc
 }
@@ -183,6 +186,9 @@ expect 'c: a caller is removed' c 'h.zsh/dyn calls h.zsh/.helper, but h.zsh/.hel
 
 fixture; change "Called by:: none${NL}Source:: pass:c[h.zsh]:28" ". xref:h.zsh.adoc#fn:h.2e.zsh:print[print]${NL}Called by:: none${NL}Source:: pass:c[h.zsh]:28"; mkpdf
 expect 'd: a callee is no function' 'b, d' 'h.zsh/passer: the callee h.2e.zsh:print has no entry'
+
+fixture; entry zmodload '' '' 'autoload function (loaded from $fpath, not defined in pass:c[h.zsh])' >> $doc; mkpdf
+expect 'd: an autoload entry without an autoload command' 'b, d' 'h.zsh/zmodload: documented as an autoload function, but no autoload command in the file names it'
 
 fixture; mkpdf dyn
 expect 'e: an entry ends on the next page' e 'h.zsh/dyn: starts on page 1 and ends on page 2'

@@ -43,14 +43,17 @@ typeset -g DOCDIR OPT_PDF OPT_REPO OPT_BASELINE OPT_ONLY
 
 # Scan results. A body is "<file>/B" (script body), "<file>/N:<name>" (function) or
 # "<file>/G:<parent>:<n>" (function defined in eval text). A position is line * 1000000 + column.
-#   D_*  definitions outside strings and here-documents: file, name word, line
-#   C_*  literal command words: body, word, position, 1 after builtin or command
-#   T_*  every word outside comments: body US text, position
-#   G_*  functions defined in eval text: body, parent body, line
+
+# definitions outside strings and here-documents: file, name word, line
 typeset -ga D_FILE D_NAME D_LINE
+# literal command words: body, word, position, 1 after builtin or command
 typeset -ga C_KEY C_NAME C_POS C_BYP
+# every word outside comments: body US text, position
 typeset -ga T_TEXT T_POS
+# functions defined in eval text: body, parent body, line
 typeset -ga G_KEY G_PARENT G_LINE
+# "file/word" for each word of an autoload command
+typeset -gA AUTOWORDS
 typeset -gA GENCOUNT SEPS KEEP PRE
 typeset -g SFILE
 
@@ -304,7 +307,7 @@ scan() {
     local text=$1 owner=$2 cur=$2 mode=$5
     integer bline=$3 bcol=$4
     local -a lines toks offs ow od ol
-    local chunk t nxt unq head pre pendingdef defcand delim
+    local chunk t nxt unq head pre pendingdef defcand delim cmd
     integer n i=1 j k h nt start depth=0 cmdpos=1 inarr=0 incond=0 casedepth=0 pat=0 patdepth=0 patend
     integer casepending=0 fnkw=0 forpending=0 skipnext=0 anon=0 pendingline=0 defline=0
     integer multi cl cc pl pc off pos quoted evaldone
@@ -313,7 +316,7 @@ scan() {
     while (( i <= n )); do
         chunk=${lines[i]}; start=$i; (( i++ ))
         [[ $chunk == [[:blank:]]#(|\#*) ]] && continue
-        # add lines until the lexer returns the sentinel as a word of its own
+        # an open quote or expansion swallows the sentinel, a trailing backslash its ";"
         while :; do
             toks=( "${(@Z+c+)${:-$chunk$NL$END}}" )
             [[ ${toks[-1]} == $END && ${toks[-2]} == ';' ]] && break
@@ -348,7 +351,7 @@ scan() {
             [[ -z $mode || $cur != $owner ]] && { T_TEXT+=( "$SFILE/$cur$US$t" ); T_POS+=( $pos ) }
             evaldone=0
             if (( skipnext )); then skipnext=0                  # redirection target, repeat count
-            elif [[ $t == ('<<'|'<<-') ]]; then
+            elif [[ $t == ([0-9]|)('<<'|'<<-') ]]; then
                 delim=${(Q)nxt}; quoted=0; [[ $nxt == *[\'\"\\]* ]] && quoted=1
                 j=$i
                 while (( j <= n )) && [[ ${lines[j]##[[:blank:]]#} != "$delim" ]]; do (( j++ )); done
@@ -405,7 +408,7 @@ scan() {
                         ol+=( 0 )
                     else
                         # a name word that is no literal names the function as it is written
-                        cur="N:${pendingdef//$MASK/#}"; ol+=( $pendingline )
+                        cur="N:${${(Q)pendingdef}//$MASK/#}"; ol+=( $pendingline )
                         [[ -n $mode ]] && ol[-1]=0
                     fi
                     ow+=( "$cur" ); od+=( $(( depth - 1 )) ); pendingdef=; anon=0
@@ -435,6 +438,7 @@ scan() {
             elif [[ $t == '[[' ]]; then incond=1
             elif [[ $t == *'=(' ]]; then inarr=1
             elif (( cmdpos )); then
+                cmd=
                 if (( ${+KEEP[$t]} )); then :
                 elif (( ${+PRE[$t]} )); then pre=$t
                 elif [[ $t == case ]]; then casepending=1; cmdpos=0
@@ -448,8 +452,11 @@ scan() {
                 else
                     unq=$t; [[ $t == *[\'\"\\]* ]] && unq=${(Q)t}
                     if [[ $pre == eval && $t == [\'\"]* ]]; then
+                        # (Q) drops a backslash-newline in double quotes: keep it, zsd counts source lines
+                        [[ $t == \"* ]] && unq=${(Q)${t//(#b)\\(?)/\\${match[1]/$NL/\\$NL}}}
                         scan "$unq" "$cur" $pl $(( pc + 1 )) e; evaldone=1
                     elif [[ -n $unq && $unq != *[\$\`]* ]]; then
+                        cmd=$unq
                         C_KEY+=( "$SFILE/$cur" ); C_NAME+=( "$unq" ); C_POS+=( $pos )
                         [[ $pre == (builtin|command) ]] && C_BYP+=( 1 ) || C_BYP+=( 0 )
                     fi
@@ -458,6 +465,7 @@ scan() {
             else
                 if (( casepending )) && [[ $t == in ]]; then casepending=0; (( casedepth++ )); pat=1; patdepth=0
                 elif (( fnkw )); then fnkw=0; pendingdef=$t; pendingline=$pl
+                elif [[ $cmd == autoload ]]; then AUTOWORDS[$SFILE/${(Q)t}]=1
                 fi
             fi
             if (( ! evaldone )) && [[ $t == (*('$('|'`'|'<('|'>(')*|'=('*) ]]; then
@@ -595,7 +603,7 @@ check-a() {
             (( line == ${lines%% *} )) || fail a "$key: the entry states line $line, the first definition is at line ${lines%% *}"
             if [[ $src == (#b)*'('(<->)' definitions, lines '([0-9, ]##)')'* ]]; then
                 [[ ${match[2]//,/} == $lines && $match[1] == ${DEFN[$key]} ]] || fail a "$key: the entry states $match[1] definitions at lines ${match[2]}, the source has ${DEFN[$key]} at lines ${lines// /, }"
-            elif (( DEFN[$key] > 1 )); then
+            elif (( ${DEFN[$key]} > 1 )); then
                 fail a "$key: the source has ${DEFN[$key]} definitions at lines ${lines// /, }, the entry states one"
             fi
         else
@@ -627,7 +635,7 @@ word-search() {
 
 check-b() {
     local -A known first byp found listed genmap docgens visited
-    local -a scanned withcalls docs
+    local -a scanned docs
     local e key name t pos prevname pkey part who
     integer line=0 i n prev order nchecked=0 ncallees=0 ncmd=0 nword=0 nauto=0 nfound=0
     # a known function is defined in a source or documented as autoload
@@ -636,19 +644,19 @@ check-b() {
     for e in $E_ORDER; do
         [[ ${E_KIND[$e]} == autoload ]] && { dec ${E_PART[$e]}; known[$REPLY]=1 }
     done
-    # first command position of every known name per body; not after builtin or command
     n=${#C_NAME}
     for (( i = 1; i <= n; i++ )); do
         name=${C_NAME[i]}
         (( ${+known[$name]} )) || continue
         key=${C_KEY[i]}$TAB$name
+        # builtin and command never run a function
         if (( C_BYP[i] )); then byp[$key]=1
         elif (( ! ${+first[$key]} )); then first[$key]=${C_POS[i]}; found[${C_KEY[i]}]+=$name$NL
         elif (( C_POS[i] < ${first[$key]} )); then first[$key]=${C_POS[i]}
         fi
     done
-    # generated entries are numbered per containing entity. Two numberings are accepted: all
-    # functions defined in eval text there, or only those that call a known function.
+    # generated entries are numbered per containing entity: every function that eval text
+    # defines there has one, with or without calls
     for e in $E_ORDER; do
         [[ ${E_KIND[$e]} == gen ]] || continue
         part=${${E_PART[$e]}%.gen.<->}
@@ -657,12 +665,11 @@ check-b() {
         docgens[$pkey]+="${${E_PART[$e]}##*.gen.}:$e "
     done
     for pkey in ${(u)G_PARENT} ${(k)docgens:|G_PARENT}; do
-        scanned=() withcalls=()
+        scanned=()
         n=${#G_KEY}
         for (( i = 1; i <= n; i++ )); do
             [[ ${G_PARENT[i]} == $pkey ]] || continue
             scanned+=( ${G_KEY[i]} )
-            [[ -n ${found[${G_KEY[i]}]} ]] && withcalls+=( ${G_KEY[i]} )
         done
         docs=( ${${(on)=docgens[$pkey]}#*:} )
         if (( ${#docs} == ${#scanned} )); then
@@ -672,7 +679,7 @@ check-b() {
             done
         else
             who=${${pkey/%\/B//(script body)}/\/N://}
-            fail b "$who: generated entries: ${#docs}; functions that the scan finds in eval text there: ${#scanned}, with calls of known functions: ${#withcalls}"
+            fail b "$who: generated entries: ${#docs}; functions that the scan finds in eval text there: ${#scanned}"
         fi
     done
     for e in $E_ORDER; do
@@ -716,7 +723,7 @@ check-b() {
         name=${found[$key]%%$NL*}
         fail b "${key%/B}/(script body): calls $name at line $(( ${first[$key$TAB$name]} / 1000000 )), but the file has no script body entry"
     done
-    SUMMARY[b]="bodies compared: $nchecked; documented callees: $ncallees ($ncmd at a command position, $nword by word search); callees found by the scan: $nfound; uses after builtin or command, not counted: ${#byp}; autoload entries without a body in the sources: $nauto"
+    SUMMARY[b]="Bodies compared: $nchecked. Documented callees: $ncallees ($ncmd at a command position, $nword by word search). Callees found by the scan: $nfound. Uses after builtin or command, not counted: ${#byp}. Autoload entries without a body in the sources: $nauto."
 }
 
 check-c() {
@@ -745,20 +752,18 @@ check-c() {
 
 check-d() {
     local e t who want f
-    local -A auto named autoent
+    local -A autoent src
     integer ndef=0 nauto=0 i
-    # an autoload entry needs an autoload command in its file that names the function
-    for (( i = 1; i <= ${#C_NAME}; i++ )); do
-        [[ ${C_NAME[i]} == autoload ]] && auto[${C_KEY[i]%%/*}:$(( C_POS[i] / 1000000 ))]=1
-    done
-    for (( i = 1; i <= ${#T_TEXT}; i++ )); do
-        (( ${+auto[${T_TEXT[i]%%/*}:$(( T_POS[i] / 1000000 ))]} )) && named[${T_TEXT[i]%%/*}/${T_TEXT[i]#*$US}]=1
+    # the files that a file sources, the last one first
+    for (( i = 1; i < ${#T_TEXT}; i++ )); do
+        [[ ${T_TEXT[i]#*$US} == (source|.) ]] && src[${T_TEXT[i]%%/*}]="${${(Q)T_TEXT[i+1]#*$US}:t} ${src[${T_TEXT[i]%%/*}]}"
     done
     for e in $E_ORDER; do
         [[ ${E_KIND[$e]} == autoload ]] || continue
         show $e
         autoent[$REPLY]=1
-        (( ${+named[$REPLY]} )) || fail d "$REPLY: documented as an autoload function, but no autoload command in the file names it"
+        # an autoload command in its file must name the function
+        (( ${+AUTOWORDS[$REPLY]} )) || fail d "$REPLY: documented as an autoload function, but no autoload command in the file names it"
     done
     for e in $E_ORDER; do
         for t in ${=E_CALLS[$e]}; do
@@ -772,9 +777,10 @@ check-d() {
                     else fail d "$who: the callee $REPLY is not defined in the sources"; fi ;;
                 (*) fail d "$who: the callee $REPLY is no function (its entry is ${E_KIND[$t]})"; continue ;;
             esac
-            # the caller's own file wins, then the first source file; a definition before an autoload
+            # the caller's own file wins, then the one that it sources last, then the first source
+            # file; a definition before an autoload
             want=
-            for f in ${E_FILE[$e]} ${SOURCES:t}; do
+            for f in ${E_FILE[$e]} ${=src[${E_FILE[$e]}]} ${SOURCES:t}; do
                 (( ${+DEFN[$f/${REPLY#*/}]} )) && { want=$f; break }
             done
             [[ -z $want ]] && for f in ${E_FILE[$e]} ${SOURCES:t}; do
