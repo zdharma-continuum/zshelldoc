@@ -23,11 +23,12 @@ zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet -cignore
     fg_bold=()
     bg_bold=()
     reset_color=""
+    zsd-noansi
 }
 
 [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f zsd-detect 2nd pass - %B%F{green}${1}%f%b"
 if [[ -n $OPT_HELP ]]; then
-    usage
+    zsd::detect-usage
     return 0
 fi
 
@@ -52,6 +53,7 @@ local cproposal="" env_var="" fun_name="" given_fun_name="" preamble=""
 integer cur_fun=0 next_fun=0 prev_fun=0
 integer anon_depth=-1 depth=0 descentfa=0 descentff=0 fun_depth=-1 prev_depth=0
 integer nested_fun=0 next_nested_fun=0 prev_nested_fun=0
+integer paren=0 pat=0
 integer at_command=1
 
 local -A call_tree cfuns env_list features funs
@@ -98,7 +100,7 @@ line_count () {
 # Returns names of all variables in reply.
 find-variables () {
     local _mybuf=$1
-    local -a reply=()
+    reply=()
     while [[ $_mybuf = (#b)[^\$\\]#((\$([a-zA-Z_:][a-zA-Z0-9_:]#|[0-9]##)(#B)(\[[^\]]#\])(#c0,1))|(\$[{](#B)([#+\!^=~](#c1,2))(#c0,1)(#B)(\([a-zA-Z0-9_:@%#]##\))(#c0,1)(#b)([a-zA-Z0-9_]##)(\[[^\]]#\])(#c0,1)(#B)([:+?^*=%#|/*-]##|[}]))|\$|[\\][\'\"\$]|[\\](#b)(*))(*) ]]; do
         [[ -n ${match[7]} ]] && {
             _mybuf=${match[7]:1}
@@ -129,9 +131,10 @@ for ((i=1; i<=size; ++ i )) do
     (( next_nested_fun )) && {
         next_nested_fun=0 nested_fun=1 prev_nested_fun=0
     }
+    # the lexer splits "local x=()" into "x=" and "()", which is no function
     if [[ $token = function && ( $fun_depth -lt 0 ) && ( $anon_depth -lt 0 ) ]]; then
         next_fun=1 cur_fun=0 prev_fun=0 anon_depth=-1
-    elif [[ $token = "()" && ( $fun_depth -lt 0 ) && ( $anon_depth -lt 0 ) ]]; then
+    elif [[ $token = "()" && $prev_token != *= && ( $fun_depth -lt 0 ) && ( $anon_depth -lt 0 ) ]]; then
         if [[ $spaces = [[:blank:]]#([^\\]|)$'\n'* || -z $prev_token || ${TOKEN_TYPES[$prev_token]} = [1234] ]]; then
             next_fun=0 cur_fun=0 prev_fun=0 anon_depth=$depth
         else
@@ -139,28 +142,40 @@ for ((i=1; i<=size; ++ i )) do
         fi
     elif [[ $token = function ]]; then
         next_nested_fun=1 nested_fun=0 prev_nested_fun=0
-    elif [[ $token = "()" && $nested_fun -eq 0 && $depth -gt $fun_stack_depths[-1] ]]; then
+    elif [[ $token = "()" && $prev_token != *= && $nested_fun -eq 0 && $depth -gt $fun_stack_depths[-1] ]]; then
         if [[ $spaces != [[:blank:]]#([^\\]|)$'\n'* && -n $prev_token && ${TOKEN_TYPES[$prev_token]} != [1234] ]]; then
             next_nested_fun=0 nested_fun=0 prev_nested_fun=1
         fi
-    elif [[ $token = "{" ]]; then
+    elif [[ $token = "{" && $next_token != (")"|"|") ]]; then
         (( ++ depth ))
     elif [[ $token = "}" ]]; then
         (( -- depth ))
+    elif [[ $token = "(" && $prev_token = "()" && $paren -eq 0 ]]; then
+        # a body in parens, "f() ( ... )", is one block
+        (( ++ depth, paren = 1, pat = 0 ))
+    elif (( paren )); then
+        # the ")" of a case pattern closes no paren
+        case $token in
+            ("("|*"=(") (( ++ paren, pat = 0 )) ;;
+            (in) [[ ${ZSD_PB_WORDS[i-2]} = case ]] && pat=1 ;;
+            (";;"|";&"|";|") pat=1 ;;
+            (esac) pat=0 ;;
+            (")") (( pat )) && pat=0 || { (( -- paren )) || (( -- depth )); } ;;
+        esac
     fi
     if (( cur_fun )); then
-        fun_name=$token
+        fun_name=${(Q)token}
         fun_depth=$depth
         fun_stack_depths+=($depth)
     elif (( prev_fun )); then
-        fun_name=$prev_token
+        fun_name=${(Q)prev_token}
         fun_depth=$depth
         fun_stack_depths+=($depth)
     fi
     if (( nested_fun + prev_nested_fun )); then
         fun_stack_depths+=($depth)
     fi
-    if (( fun_depth >= 0 && depth == (fun_depth + 1) )) && [[ $token = "{" ]]; then
+    if (( fun_depth >= 0 && depth == (fun_depth + 1) )) && [[ $token = "{" || ( $token = "(" && $prev_token = "()" ) ]]; then
         :
     elif (( fun_depth >= 0 && depth > fun_depth )); then
         if [[ $token != [[:blank:]]#\#* ]]; then
@@ -221,7 +236,7 @@ for ((i=1; i<=size; ++ i )) do
                 [[ $token = source ]] && sourced_files+=($next_token)
             fi
         fi
-        if [[ $token = [[:space:]]#\#* ]]; then
+        if [[ $token = [[:space:]]#\#* && ( $i -gt 1 || $token != \#!* ) ]]; then
             if [[ $spaces = [[:space:]]#$'\n'[[:space:]]#$'\n'* ]]; then
                 [[ -n "${cproposal%%$'\n'##}" && -n $given_fun_name ]] && {
                     cfuns[$given_fun_name]="${${cproposal//$~pattern_give_function_name/}%%$'\n'##}"
@@ -254,7 +269,7 @@ for ((i=1; i<=size; ++ i )) do
     reply=()
     [[ $token != [[:blank:]]#\#* ]] && find-variables $token
     for env_var in "${reply[@]}"; do
-        local env_var_Ext=${(q)name}/${(q)env_var}
+        local env_var_Ext="${(q)name}/*/${(q)env_var}"
         local found=${known_env[(r)$env_var_Ext]} candidate="" last_candidate=""
         integer nth=1
         if [[ -z $found ]]; then
@@ -294,7 +309,7 @@ for ((i=1; i<=size; ++ i )) do
         fun_depth=-1
         fun_stack_depths[-1]=()
     elif (( next_fun == 0 && cur_fun == 0 && prev_fun == 0 && anon_depth < 0 && fun_depth < 0 )); then
-        if [[ $next_token != "()" || $next_spaces = [[:blank:]]#([^\\]|)$'\n'* || ${TOKEN_TYPES[$token]} = [34] ]]; then
+        if [[ $next_token != "()" || $token = *= || $next_spaces = [[:blank:]]#([^\\]|)$'\n'* || ${TOKEN_TYPES[$token]} = [34] ]]; then
             [[ $token != [[:blank:]]#\#* ]] && preamble+=${spaces}${token}
         fi
     fi
@@ -308,16 +323,18 @@ print -rl -- "${calls_legacy[@]}" >| zsdoc/data/calls-legacy/$name
 [[ -z $OPT_QUIET ]] && print -P -- "%F{blue}==>%f Found calls in %F{green}${#call_tree}%f functions"
 
 command mkdir -p zsdoc/data/descriptions/$name
-for fun_name in "${(ko@)cfuns}"; do
+# a name with ".." must not lead out of the data directory
+local updir='(|*/)..(|/*)'
+for fun_name in "${(ko@)cfuns:#$~updir}"; do
     [[ -z ${cfuns[$fun_name]} ]] && continue
     [[ -z $OPT_QUIET ]] && print -P -- "%F{blue}==>%f Found %F{green}$(line_count $cfuns[$fun_name])%f line comment in %F{green}${fun_name}%f"
     command mkdir -p "zsdoc/data/descriptions/$name/${fun_name:h}"
-    echo ${cfuns[$fun_name]} >| zsdoc/data/descriptions/$name/$fun_name
+    print -r -- ${cfuns[$fun_name]} >| zsdoc/data/descriptions/$name/$fun_name
 done
 command mkdir -p zsdoc/data/features/$name
 local -a feats
 local feat holder
-for fun_name in "${(ko@)features}"; do
+for fun_name in "${(ko@)features:#$~updir}"; do
     if [[ $fun_name = zsd_script_body ]]; then
         holder=zsdoc/data/features/$name/Script_Body_
     else
@@ -332,12 +349,13 @@ done
 command mkdir -p zsdoc/data/env-use/$name
 local -a used_envs
 local myenv
-for fun_name in "${(ko@)env_list}"; do
+for fun_name in "${(ko@)env_list:#$~updir}"; do
     used_envs=("${(z@)env_list[$fun_name]}")
     [[ -z ${used_envs[1]} ]] && continue
     for myenv in "${used_envs[@]}"; do
-        command mkdir -p "zsdoc/data/env-use/$name/${fun_name:t}/${myenv:h}"
-        command touch "zsdoc/data/env-use/$name/${fun_name:t}/$myenv"
+        holder=zsdoc/data/env-use/$name/${(Q)fun_name#*/}/${(Q)myenv}
+        command mkdir -p ${holder:h}
+        command touch $holder
     done
 done
 return 0

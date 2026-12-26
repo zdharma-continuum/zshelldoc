@@ -23,6 +23,7 @@ zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noans
     fg_bold=()
     bg_bold=()
     reset_color=
+    zsd-noansi
 }
 [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f zsd-transform  1st pass - %B%F{green}${1}%f%b"
 if [[ -n $OPT_HELP ]]; then
@@ -45,6 +46,7 @@ if [[ ! -r $1 ]]; then
         return 1
     }
 fi
+[[ -n $ZSD_FPATH ]] && fpath=( ${(s.:.)ZSD_FPATH} $fpath )
 local name=${1:t} nl=$'\n'
 local doc="$(<$1)" token prev_token= spaces prev_spaces= next_token next_spaces
 local preamble= preamble_comment= fun_name= hook=
@@ -54,6 +56,7 @@ integer at_command=1 in_autoload=0 in_azh=0 in_export=0
 integer next_fun=0 cur_fun=0 prev_fun=0
 integer depth=0 prev_depth=0 fun_depth=-1 anon_depth=-1 descentff=0 descentfa=0
 integer nested_fun=0 next_nested_fun=0 prev_nested_fun=0
+integer paren=0 pat=0
 local -a fun_stack_depths
 
 line_count() {
@@ -79,9 +82,10 @@ for ((i=1; i<=size; ++ i )) do
     (( next_nested_fun )) && {
         next_nested_fun=0 nested_fun=1 prev_nested_fun=0
     }
+    # the lexer splits "local x=()" into "x=" and "()", which is no function
     if [[ $token = function && $fun_depth -lt 0 && $anon_depth -lt 0 ]]; then
         next_fun=1 cur_fun=0 prev_fun=0 anon_depth=-1
-    elif [[ $token = "()" && $fun_depth -lt 0 && $anon_depth -lt 0 ]]; then
+    elif [[ $token = "()" && $prev_token != *= && $fun_depth -lt 0 && $anon_depth -lt 0 ]]; then
         if [[ $spaces = *$'\n'* || -z $prev_token || ${TOKEN_TYPES[$prev_token]} = [1234] ]]; then
             next_fun=0 cur_fun=0 prev_fun=0 anon_depth=$depth
         else
@@ -89,28 +93,40 @@ for ((i=1; i<=size; ++ i )) do
         fi
     elif [[ $token = function ]]; then
         next_nested_fun=1 nested_fun=0 prev_nested_fun=0
-    elif [[ $token = "()" && $nested_fun -eq 0 && $depth -gt $fun_stack_depths[-1] ]]; then
+    elif [[ $token = "()" && $prev_token != *= && $nested_fun -eq 0 && $depth -gt $fun_stack_depths[-1] ]]; then
         if [[ $spaces != *$'\n'* && -n $prev_token && ${TOKEN_TYPES[$prev_token]} != [1234] ]]; then
             next_nested_fun=0 nested_fun=0 prev_nested_fun=1
         fi
-    elif [[ $token = "{" ]]; then
+    elif [[ $token = "{" && $next_token != (")"|"|") ]]; then
         (( ++ depth ))
     elif [[ $token = "}" ]]; then
         (( -- depth ))
+    elif [[ $token = "(" && $prev_token = "()" && $paren -eq 0 ]]; then
+        # a body in parens, "f() ( ... )", is one block
+        (( ++ depth, paren = 1, pat = 0 ))
+    elif (( paren )); then
+        # the ")" of a case pattern closes no paren
+        case $token in
+            ("("|*"=(") (( ++ paren, pat = 0 )) ;;
+            (in) [[ ${ZSD_PB_WORDS[i-2]} = case ]] && pat=1 ;;
+            (";;"|";&"|";|") pat=1 ;;
+            (esac) pat=0 ;;
+            (")") (( pat )) && pat=0 || { (( -- paren )) || (( -- depth )); } ;;
+        esac
     fi
     if (( cur_fun )); then
-        fun_name=$token
+        fun_name=${(Q)token}
         fun_depth=$depth
         fun_stack_depths+=($depth)
     elif (( prev_fun )); then
-        fun_name=$prev_token
+        fun_name=${(Q)prev_token}
         fun_depth=$depth
         fun_stack_depths+=($depth)
     fi
     if (( nested_fun + prev_nested_fun )); then
         fun_stack_depths+=($depth)
     fi
-    if (( fun_depth >= 0 && depth == (fun_depth + 1) )) && [[ $token = "{" ]]; then
+    if (( fun_depth >= 0 && depth == (fun_depth + 1) )) && [[ $token = "{" || ( $token = "(" && $prev_token = "()" ) ]]; then
         :
     elif (( fun_depth >= 0 && depth > fun_depth )); then
         if [[ $token != [[:blank:]]#\#* ]]; then
@@ -163,13 +179,14 @@ for ((i=1; i<=size; ++ i )) do
         if (( in_azh == 1 )); then
             if [[ $token = -- ]]; then
                 :
-            elif [[ $token = -* ]]; then
+            elif [[ $token = -*[dDhL]* ]]; then
                 in_azh=0
-            else
+            elif [[ $token != -* ]]; then
                 in_azh=2
             fi
         else
-            myhooks[${token%$'\r'}]=$prev_token
+            hook=${(Q)token%$'\r'}
+            [[ " ${myhooks[$hook]} " = *" $prev_token "* ]] || myhooks[$hook]+="${myhooks[$hook]:+ }$prev_token"
             in_azh=0
         fi
     elif (( in_export )); then
@@ -185,7 +202,7 @@ for ((i=1; i<=size; ++ i )) do
         fun_depth=-1
         fun_stack_depths[-1]=()
     elif (( next_fun == 0 && cur_fun == 0 && prev_fun == 0 && anon_depth < 0 && fun_depth < 0 )); then
-        if [[ $next_token != "()" || $next_spaces = *$'\n'* || ${TOKEN_TYPES[$token]} = [34] ]]; then
+        if [[ $next_token != "()" || $token = *= || $next_spaces = *$'\n'* || ${TOKEN_TYPES[$token]} = [34] ]]; then
             [[ $token != [[:blank:]]#\#* ]] && preamble+=${spaces}${token}  || preamble_comment+=${spaces}${token}
         fi
     fi
@@ -193,29 +210,35 @@ for ((i=1; i<=size; ++ i )) do
     prev_token=$token
     prev_spaces=$spaces
 done
-command mkdir -p zsdoc/data/functions/$name/${fun_name:h}
-for fun_name in "${(ko@)funs}"; do
+# a name with ".." must not lead out of the data directory
+local updir='(|*/)..(|/*)'
+command mkdir -p zsdoc/data/functions/$name
+for fun_name in "${(ko@)funs:#$~updir}"; do
     [[ -z $OPT_QUIET ]] && print -P -- "%F{blue}==>%f Extracted %F{green}$(line_count $funs[$fun_name])%f line function"
+    [[ $fun_name = */* ]] && command mkdir -p zsdoc/data/functions/$name/${fun_name:h}
     {
         zsd-trim-indent ${funs[$fun_name]}
         print -r -- $REPLY
     } >| zsdoc/data/functions/$name/$fun_name
 done
 command mkdir -p zsdoc/data/hooks/$name
-for hook in "${(k)myhooks[@]}"; do
+for hook in "${(k)myhooks[@]:#$~updir}"; do
+    [[ $hook = */* ]] && command mkdir -p zsdoc/data/hooks/$name/${hook:h}
     print -r -- ${myhooks[$hook]} >| zsdoc/data/hooks/$name/$hook
 done
 command mkdir -p zsdoc/data/extended/${name:h}
 command rm -f zsdoc/data/extended/$name
 print -r -- $doc >| zsdoc/data/extended/$name
-for fun_name in "${(ko@)auto_funs}"; do
+for fun_name in "${(ko@)auto_funs:#$~updir}"; do
+    (( ${+funs[$fun_name]} )) && continue # defined in the file
     command mkdir -p zsdoc/data/autoload/$name/${fun_name:h}
     [[ -z $OPT_QUIET ]] && print -P -- "%F{blue}==>%f Extracted %F{green}$(line_count $auto_funs[$fun_name])%f line autoload function"
     zsd-trim-indent ${auto_funs[$fun_name]}
     print -r -- $REPLY >| zsdoc/data/autoload/$name/$fun_name
     print "\n" >>| zsdoc/data/extended/$name
     arr=("${(@f)${(M)REPLY##(#s)([[:space:]]#\#[^$nl]#$nl)##}}")
-    print -r -- ${(F)arr[1,10]} >>| zsdoc/data/extended/$name
+    # without this line a function that has no comment gets the last comment of the script
+    print -r -- ${${(F)arr[1,10]}:-:} >>| zsdoc/data/extended/$name
     print -r -- "${fun_name}() {" >>| zsdoc/data/extended/$name
     print -r -- $REPLY >>| zsdoc/data/extended/$name
     print -r -- "}" >>| zsdoc/data/extended/$name
@@ -227,7 +250,7 @@ print -r -- $preamble_comment >| zsdoc/data/bodies/${name}.comments
 command mkdir -p zsdoc/data/exports/$name
 local -a exps
 local exp holder
-for fun_name in "${(ko@)myexports}"; do
+for fun_name in "${(ko@)myexports:#$~updir}"; do
     if [[ $fun_name = zsd_script_body ]]; then
         holder=zsdoc/data/exports/$name/Script_Body_
     else
