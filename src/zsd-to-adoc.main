@@ -150,6 +150,18 @@ adoc-summary() {
     for raw in "${(@f)ZDESC[$key]}"; do
         raw=${raw##[[:blank:]]##}
         text=${${raw##[#]##}# }
+        # rules and boxes: "# -----", "# --- title ---", "# title   #"
+        t=${${text%%[[:blank:]]##}%%[[:blank:]]##\##}
+        t=${${t%%([-=#*~_](#c3,))}%%[[:blank:]]##}
+        [[ $t = [[:blank:]]#[-=#*~_](#c3,)* ]] && t=${${t##[[:blank:]]#[-=#*~_]##}##[[:blank:]]##}
+        if [[ $t != ${text%%[[:blank:]]##} ]]; then
+            if [[ $t != *[^[:blank:]]* ]]; then
+                # a line of the frame has no text, and ends what stands above it
+                (( state )) && state=2
+                continue
+            fi
+            text=$t raw="# $t"
+        fi
         if [[ $text != *[^[:blank:]]* ]]; then
             (( state )) && { state=2; rest+=( '' ) }
             continue
@@ -220,7 +232,7 @@ adoc-summary() {
             (*)
                 # a comment whose every line went into a row leaves no summary
                 REPLY=
-                [[ -n ${ZDESC[$key]} ]] || REPLY='No header comment.'
+                [[ -n ${ZDESC[$key]//[-[:space:]=\#*~_]/} || ${ZDESC[$key]} = [[:space:]\#]## ]] || REPLY='No header comment.'
                 ;;
         esac
     fi
