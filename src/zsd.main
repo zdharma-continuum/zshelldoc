@@ -220,7 +220,9 @@ if [[ -n $OPT_PDF ]]; then
     local -a glyphs long
     local -A page
     command rm -f zsdoc/zsdoc.pdf
-    $adocpdf $strict -a pdf-themesdir=${sharedir[zsd-theme.yml]} -a pdf-theme=zsd -a toc -a toclevels=2 -a outlinelevels=2 -a compress -o zsdoc/zsdoc.pdf zsdoc/zsdoc.adoc 2>| $msgs
+    # the title is markup here
+    local title=${${${${OPT_TITLE:-Code documentation}//&/&amp;}//</&lt;}//>/&gt;}
+    $adocpdf $strict -d book -a 'preface-title!' -a toc-title="$title" -a pdf-themesdir=${sharedir[zsd-theme.yml]} -a pdf-theme=zsd -a toc -a toclevels=2 -a outlinelevels=2 -a compress -o zsdoc/zsdoc.pdf zsdoc/zsdoc.adoc 2>| $msgs
     if (( $? )); then
         glyphs=( ${(f)"$(<$msgs)"} )
         # a character without a glyph costs one box in the text, not the document
