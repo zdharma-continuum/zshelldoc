@@ -35,6 +35,12 @@ run --cignore='\#*first' --scomm a.zsh
 [[ $ret -eq 0 && $(<zsdoc/a.zsh.adoc) != *first* && $(<zsdoc/a.zsh.adoc) == *second* ]]; ok '--cignore=PATTERN'
 run -q -- a.zsh
 [[ $ret -eq 0 && -z $err ]]; ok '-- ends the options'
+run a.zsh
+[[ $ret -eq 0 && -z $err && $out == $'==> created zsdoc/a.zsh.adoc\n==> created zsdoc/zsdoc.adoc' ]]; ok 'one line for each document, no color in a file'
+run -q a.zsh
+[[ $ret -eq 0 && -z $out$err ]]; ok '-q prints nothing'
+run -q $here/fallback.bash
+[[ $ret -eq 0 && -z $out && $err == *'fallback.bash does not parse as zsh'* ]]; ok 'a file that does not parse gives a warning'
 run
 [[ $ret -eq 1 && -z $out && -n $err ]]; ok 'no file is an error on stderr'
 run dir

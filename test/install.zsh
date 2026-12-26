@@ -25,7 +25,7 @@ for prog config in \
     links/repo ${here:h}/zsd.config
 do
     rm -rf zsdoc
-    out=$($prog in.zsh 2>&1)
+    out=$($prog -v in.zsh 2>&1)
     [[ -f zsdoc/in.zsh.adoc ]] || { print -r -- "FAIL  no document: $prog: $out"; (( bad++ )) }
     [[ ${${(M)${(f)out}:#Reading configuration from: *}#*: } -ef $config ]] || { print -r -- "FAIL  config not read: $prog"; (( bad++ )) }
     out=$($prog --version 2>&1)
