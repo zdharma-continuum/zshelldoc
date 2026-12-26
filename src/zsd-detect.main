@@ -54,7 +54,7 @@ integer cur_fun=0 next_fun=0 prev_fun=0
 integer anon_depth=-1 depth=0 descentfa=0 descentff=0 fun_depth=-1 prev_depth=0
 integer nested_fun=0 next_nested_fun=0 prev_nested_fun=0
 integer paren=0 pat=0
-integer at_command=1
+integer at_command=1 was_command=0
 
 local -A call_tree cfuns env_list features funs
 
@@ -200,7 +200,11 @@ for ((i=1; i<=size; ++ i )) do
         if [[ $spaces != [[:blank:]]#"\\"(|$'\r')$'\n'[[:blank:]]# || ${TOKEN_TYPES[$prev_token]} = [1234] ]]; then
         fi
             at_command=1
+    elif (( was_command )) && [[ $prev_token = [[:IDENT:]]##(\[*\]|)(|+)=* && $prev_token != *=\( ]]; then
+        # IFS=x eval
+        at_command=1
     fi
+    was_command=$at_command
     if (( at_command )); then
         at_command=0
         local tokenEx=${(q)name}/${(q)token}
