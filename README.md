@@ -140,8 +140,9 @@ None        explicit status, options, calls, callers
 Source      greet.zsh:6
 ```
 
-`None` can list `arguments`, `explicit status`, `options`, `calls` and `callers`. Without an explicit status, the
-function returns the status of its last command.
+`None` can list `arguments`, `explicit status`, `options`, `calls` and `callers`. It lists `direct callers` when
+`Referenced by` names a possible caller. Without an explicit status, the function returns the status of its last
+command.
 
 ## HTML and PDF
 
