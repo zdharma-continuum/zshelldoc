@@ -34,7 +34,7 @@ Documentation automatically generated with `zshelldoc'
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.strategy.5f.default[``pass:c[_zsh_autosuggest_strategy_default]``] |pass:c[Suggests the most recent history item that matches the given prefix.] |492
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.strategy.5f.match.5f.prev.5f.cmd[``pass:c[_zsh_autosuggest_strategy_match_prev_cmd]``] |pass:c[Suggests the most recent history item that matches the given prefix and whose preceding history item also matches the most recently executed command.] |531
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.server[``pass:c[_zsh_autosuggest_async_server]``] |pass:c[Zpty process is spawned running this function] |567
-|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:zshexit[``pass:c[zshexit]``] |Defined inside ``pass:c[_zsh_autosuggest_async_server]`` |575
+|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:zshexit[``pass:c[zshexit]``] |pass:c[There is a bug in zpty module (fixed in zsh/master) by which a zpty that exits will kill all zpty processes that were forked before it.] |575
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.request[``pass:c[_zsh_autosuggest_async_request]``] |No header comment. |604
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.response[``pass:c[_zsh_autosuggest_async_response]``] |pass:c[Called when new data is ready to be read from the pty First arg will be fd ready for reading Second arg will be passed in case of error] |612
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.create[``pass:c[_zsh_autosuggest_async_pty_create]``] |No header comment. |621
@@ -553,7 +553,7 @@ Arguments::
 Return::
 pass:c[status: status of the last command] +
 pass:c[stdout: Unknown (callee: ]``pass:c[_zsh_autosuggest_invoke_original_widget]``pass:c[)] +
-pass:c[sets: ]``pass:c[BUFFER]``pass:c[ (scalar), ]``pass:c[CURSOR]``pass:c[ (scalar)]
+pass:c[sets: ]``pass:c[BUFFER]``pass:c[ (scalar), ]``pass:c[CURSOR]``pass:c[ (integer)]
 Options:: none
 Calls::
 . xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``]
@@ -749,7 +749,12 @@ Source:: pass:c[zsh-autosuggestions.zsh]:567[[end:zsh-autosuggestions.2e.zsh:.5f
 zshexit
 ....
 
-Defined inside ``pass:c[_zsh_autosuggest_async_server]``
+pass:c[There is a bug in zpty module (fixed in zsh/master) by which a zpty that exits will kill all zpty processes that were forked before it.]
+
+[%hardbreaks]
+pass:c[Here we set up a zsh exit hook to SIGKILL the zpty]
+pass:c[process immediately, before it has a chance to kill any other]
+pass:c[zpty processes.]
 
 [horizontal]
 Arguments:: none

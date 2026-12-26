@@ -73,7 +73,7 @@ pass:c[This function is supposed to be called whenever the ZLE state changes.]
 Arguments::
 pass:c[Unknown (eval runs a string built at run time)]
 Return::
-pass:c[status: ]``pass:c[ret]``pass:c[ (holds ]``pass:c[$?]``pass:c[ of the preceding command)] +
+pass:c[status: ]``pass:c[ret]``pass:c[ (holds ]``pass:c[$?]``pass:c[ of the preceding command, or a value set elsewhere)] +
 pass:c[stdout: Unknown (run-time command word: ]``pass:c[$zsh_highlight__pat_static_bug]``pass:c[, ]``pass:c["_zsh_highlight_highlighter_${highlighter}_predicate"]``pass:c[, ]``pass:c["_zsh_highlight_highlighter_${highlighter}_paint"]``pass:c[; builtin that can print: ]``pass:c[typeset]``pass:c[; code read at run time: ]``pass:c[eval]``pass:c[)] +
 pass:c[sets: ]``pass:c[region_highlight]``pass:c[ (array), ]``pass:c[ZSH_HIGHLIGHT_HIGHLIGHTERS]``pass:c[ (array), ]``pass:c[_ZSH_HIGHLIGHT_PRIOR_BUFFER]``pass:c[ (scalar), ]``pass:c[_ZSH_HIGHLIGHT_PRIOR_CURSOR]``pass:c[ (integer)] +
 pass:c[sets the parameter named by: ]``pass:c[$cache_place]``pass:c[ (array; name Unknown (computed at run time))]
@@ -85,7 +85,7 @@ Calls::
 . xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight[``pass:c[_zsh_highlight_apply_zle_highlight]``]
 
 +
-Unknown callee: the command words ``pass:c[$zsh_highlight__pat_static_bug]``, ``pass:c["_zsh_highlight_highlighter_${highlighter}_predicate"]``, ``pass:c["_zsh_highlight_highlighter_${highlighter}_paint"]``, ``pass:c[${cache_place}=("${region_highlight[@\]}")]`` are computed at run time
+Unknown callee: the command words ``pass:c[$zsh_highlight__pat_static_bug]``, ``pass:c["_zsh_highlight_highlighter_${highlighter}_predicate"]``, ``pass:c["_zsh_highlight_highlighter_${highlighter}_paint"]`` are computed at run time
 Called by::
 pass:c[zsh-syntax-highlighting.zsh]:
 xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.call.5f.widget[``pass:c[_zsh_highlight_call_widget]``],
