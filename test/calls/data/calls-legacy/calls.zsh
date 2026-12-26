@@ -42,6 +42,7 @@ call t-special-names calls.zsh -h_dash
 call t-special-names calls.zsh ∞h-inf
 call t-special-names calls.zsh →h-arrow
 call t-empty-array calls.zsh h1
+call t-empty-array calls.zsh h2
 call t-empty-array calls.zsh h3
 call t-comment-in-subst calls.zsh h3
 call t-arith-ternary calls.zsh h1

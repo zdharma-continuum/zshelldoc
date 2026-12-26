@@ -1,0 +1,1 @@
+shift; print $1 local file=$1

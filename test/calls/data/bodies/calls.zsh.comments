@@ -1,3 +1,3 @@
-# Input of the call detection test. Never executed: parsed only.
+# Input of the call detection test. Never run: parsed only.
 # The golden output is in calls/.
 # the command keeps this comment from becoming the header of h1

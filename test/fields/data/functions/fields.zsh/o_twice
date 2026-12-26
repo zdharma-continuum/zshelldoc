@@ -1,0 +1,1 @@
+setopt $opts[1]; print; setopt $opts[1]

@@ -1,5 +1,5 @@
 file calls.zsh parser ''
-entity .body. body calls.zsh 1 213
+entity .body. body calls.zsh 1 265
 entity h1 function h1 6 6
 entity h2 function h2 7 7
 entity h3 function h3 8 8
@@ -47,6 +47,18 @@ entity t-dynamic function t-dynamic 189 194
 entity t-nested-quotes function t-nested-quotes 196 201
 entity t-case-subshell function t-case-subshell 202 207
 entity t-eval-anon function t-eval-anon 208 210
+entity t-case-negated-subshell function t-case-negated-subshell 215 221
+entity t-precommand-redirect function t-precommand-redirect 222 225
+entity t-subst-subshell function t-subst-subshell 226 229
+entity t-comments-in-subst function t-comments-in-subst 230 238
+entity t-heredoc-fd function t-heredoc-fd 239 244
+entity t-arith-in-subst function t-arith-in-subst 245 247
+entity t-function-in-string function t-function-in-string 248 252
+entity t-assign-process-subst function t-assign-process-subst 253 255
+entity t-eval-dashes function t-eval-dashes 256 258
+entity t-eval-assign function t-eval-assign 259 261
+entity .7b.t-brace-a.2c.t-brace-b.7d. function \{t-brace-a,t-brace-b\} 262 264
+entity always function always 265 265
 row .body. Arguments t:none
 row .body. Return t:status:\  t:status\ of\ the\ last\ command
 row .body. Options t:none
@@ -408,3 +420,88 @@ row t-eval-anon Return t:status:\  t:status\ of\ the\ last\ command
 row t-eval-anon Return t:stdout:\ Unknown\ \( t:code\ read\ at\ run\ time t::\  c:eval t:\)
 row t-eval-anon Options t:none
 call t-eval-anon calls.zsh h1 h1
+defsite t-case-negated-subshell 215 221 ''
+sig t-case-negated-subshell t-case-negated-subshell\ \$1
+row t-case-negated-subshell Arguments c:\$1
+row t-case-negated-subshell Return t:status:\  t:status\ of\ the\ last\ command
+row t-case-negated-subshell Options t:none
+call t-case-negated-subshell calls.zsh h1 h1
+call t-case-negated-subshell calls.zsh h2 h2
+call t-case-negated-subshell calls.zsh h3 h3
+defsite t-precommand-redirect 222 225 ''
+sig t-precommand-redirect t-precommand-redirect
+row t-precommand-redirect Arguments t:none
+row t-precommand-redirect Return t:status:\  t:status\ of\ the\ last\ command
+row t-precommand-redirect Options t:none
+call t-precommand-redirect calls.zsh h1 h1
+defsite t-subst-subshell 226 229 ''
+sig t-subst-subshell t-subst-subshell
+row t-subst-subshell Arguments t:none
+row t-subst-subshell Return t:status:\  t:status\ of\ the\ last\ command
+row t-subst-subshell Options t:none
+call t-subst-subshell calls.zsh h1 h1
+call t-subst-subshell calls.zsh h2 h2
+call t-subst-subshell calls.zsh h3 h3
+defsite t-comments-in-subst 230 238 ''
+sig t-comments-in-subst t-comments-in-subst
+row t-comments-in-subst Arguments t:none
+row t-comments-in-subst Return t:status:\  t:status\ of\ the\ last\ command
+row t-comments-in-subst Options t:none
+call t-comments-in-subst calls.zsh h1 h1
+call t-comments-in-subst calls.zsh h2 h2
+call t-comments-in-subst calls.zsh h3 h3
+call t-comments-in-subst calls.zsh h4 h4
+defsite t-heredoc-fd 239 244 ''
+sig t-heredoc-fd t-heredoc-fd
+row t-heredoc-fd Arguments t:none
+row t-heredoc-fd Return t:status:\  t:status\ of\ the\ last\ command
+row t-heredoc-fd Return t:stdout:\ Unknown\ \( t:external\ or\ undefined\ command t::\  c:cat t:\)
+row t-heredoc-fd Options t:none
+call t-heredoc-fd calls.zsh h2 h2
+defsite t-arith-in-subst 245 247 ''
+sig t-arith-in-subst t-arith-in-subst
+row t-arith-in-subst Arguments t:none
+row t-arith-in-subst Return t:status:\  t:status\ of\ the\ last\ command
+row t-arith-in-subst Return t:stdout:\ yes
+row t-arith-in-subst Options t:none
+call t-arith-in-subst calls.zsh h1 h1
+defsite t-function-in-string 248 252 ''
+sig t-function-in-string t-function-in-string\ \$1
+row t-function-in-string Arguments c:\$1
+row t-function-in-string Return t:status:\  t:status\ of\ the\ last\ command
+row t-function-in-string Options t:none
+call t-function-in-string calls.zsh h1 h1
+defsite t-assign-process-subst 253 255 ''
+sig t-assign-process-subst t-assign-process-subst
+row t-assign-process-subst Arguments t:none
+row t-assign-process-subst Return t:status:\  t:status\ of\ the\ last\ command
+row t-assign-process-subst Options t:none
+call t-assign-process-subst calls.zsh h1 h1
+defsite t-eval-dashes 256 258 ''
+sig t-eval-dashes t-eval-dashes
+row t-eval-dashes Arguments t:none
+row t-eval-dashes Return t:status:\  t:status\ of\ the\ last\ command
+row t-eval-dashes Return t:stdout:\ Unknown\ \( t:code\ read\ at\ run\ time t::\  c:eval t:\)
+row t-eval-dashes Options t:none
+call t-eval-dashes calls.zsh h1 h1
+call t-eval-dashes calls.zsh h2 h2
+defsite t-eval-assign 259 261 ''
+sig t-eval-assign t-eval-assign\ \$1
+row t-eval-assign Arguments c:\$1
+row t-eval-assign Arguments t:Unknown\ \(eval\ runs\ a\ string\ built\ at\ run\ time\)
+row t-eval-assign Return t:status:\  t:status\ of\ the\ last\ command
+row t-eval-assign Return t:stdout:\ Unknown\ \( t:code\ read\ at\ run\ time t::\  c:eval t:\)
+row t-eval-assign Options t:none
+dynamic t-eval-assign \$1
+defsite .7b.t-brace-a.2c.t-brace-b.7d. 262 264 ''
+sig .7b.t-brace-a.2c.t-brace-b.7d. \{t-brace-a,t-brace-b\}
+row .7b.t-brace-a.2c.t-brace-b.7d. Arguments t:none
+row .7b.t-brace-a.2c.t-brace-b.7d. Return t:status:\  t:status\ of\ the\ last\ command
+row .7b.t-brace-a.2c.t-brace-b.7d. Options t:none
+call .7b.t-brace-a.2c.t-brace-b.7d. calls.zsh h1 h1
+defsite always 265 265 ''
+sig always always
+row always Arguments t:none
+row always Return t:status:\  t:status\ of\ the\ last\ command
+row always Options t:none
+call always calls.zsh h1 h1

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Input of the fallback test. Never executed: parsed only.
+# Input of the fallback test. Never run: parsed only.
 # zsh does not parse the case arm that ends in ";;&". The golden output is in fallback/.
 
 # Runs the cases.

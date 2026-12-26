@@ -1,0 +1,4 @@
+# The file defines the function, then calls it.
+typeset -g AF_LOADED=1
+af_loader() { helper; return 3 }
+af_loader "$@"

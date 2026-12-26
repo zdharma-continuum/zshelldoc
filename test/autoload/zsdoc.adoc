@@ -1,0 +1,26 @@
+= pass:c[Code documentation]
+:table-caption!:
+
+.Files
+[cols="4,>1",options="header"]
+|===
+|File |Functions
+|xref:autoload.zsh.adoc#file:autoload.2e.zsh[pass:c[autoload.zsh]] |5
+|===
+
+See also the xref:#index:alphabetical[alphabetical index].
+
+include::autoload.zsh.adoc[leveloffset=+1]
+
+[[index:alphabetical]]
+== Alphabetical index
+
+[cols="5,4,>1",options="header"]
+|===
+|Function |File |Line
+|xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.loader[``pass:c[af_loader]``] |pass:c[autoload.zsh] |-
+|xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.own[``pass:c[af_own]``] |pass:c[autoload.zsh] |6
+|xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.plain[``pass:c[af_plain]``] |pass:c[autoload.zsh] |-
+|xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.self[``pass:c[af_self]``] |pass:c[autoload.zsh] |-
+|xref:autoload.zsh.adoc#fn:autoload.2e.zsh:helper[``pass:c[helper]``] |pass:c[autoload.zsh] |4
+|===

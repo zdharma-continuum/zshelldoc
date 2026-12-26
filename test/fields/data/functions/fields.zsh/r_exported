@@ -1,0 +1,1 @@
+typeset -x E1=1; integer -x E2; local -x E3=1; typeset +g -x E4=1; local E5; typeset -gx E5=1

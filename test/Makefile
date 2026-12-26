@@ -3,16 +3,17 @@ PROGRAMS = ../zsd ../zsd-transform ../zsd-detect ../zsd-analyze ../zsd-to-adoc
 # git keeps no empty directory: the golden directories hold none
 PRUNE = find zsdoc -type d -empty -delete
 
-test: selftest nested real-zsyh cross-calls calls fields fallback
+test: selftest nested real-zsyh cross-calls calls fields autoload fallback
 
-.PHONY: test selftest nested real-zsyh cross-calls calls fields fallback clean
+.PHONY: test selftest nested real-zsyh cross-calls calls fields autoload fallback clean
 # every test writes ./zsdoc
 .NOTPARALLEL:
 
 selftest: $(PROGRAMS)
-	@echo "=== Testing: record reader and document checker ==="
+	@echo "=== Testing: record reader, document checker and file names ==="
 	zsh -f ../zsd-to-adoc --selftest
 	zsh -f check-selftest.zsh
+	zsh -f names.zsh
 	@echo
 
 nested: $(PROGRAMS) nested.zsh
@@ -69,7 +70,7 @@ cross-calls: $(PROGRAMS) cross-calls1.zsh cross-calls2.zsh
 	diff -r zsdoc cross-calls
 	@echo
 
-# the 33 call constructs: every Calls list in calls/calls.zsh.adoc is the expected one
+# the call constructs: every Calls list in calls/calls.zsh.adoc is the expected one
 calls: $(PROGRAMS) calls.zsh
 	@echo "=== Testing: calls.zsh ==="
 	rm -rf zsdoc
@@ -84,6 +85,15 @@ fields: $(PROGRAMS) fields.zsh
 	../zsd -q fields.zsh
 	@$(PRUNE)
 	diff -r zsdoc fields
+	@echo
+
+# autoload-functions/colors writes a file into zsdoc when a pass runs it
+autoload: $(PROGRAMS) autoload.zsh
+	@echo "=== Testing: autoload.zsh ==="
+	rm -rf zsdoc
+	../zsd -q -f autoload-functions autoload.zsh
+	@$(PRUNE)
+	diff -r zsdoc autoload
 	@echo
 
 fallback: $(PROGRAMS) fallback.bash

@@ -1,4 +1,4 @@
-# Input of the field rows test (Arguments, Return, Options). Never executed: parsed only.
+# Input of the field rows test (Arguments, Return, Options). Never run: parsed only.
 # The golden output is in fields/.
 typeset -gA GLOB
 setopt extendedglob
@@ -93,3 +93,42 @@ o_quoted() { \setopt nullglob; 'builtin' 'emulate' -L zsh -o nolocaloptions }
 o_fork() { { setopt nullglob } & setopt rcquotes | cat }
 o_guess() { setopt ${opt:#no*:+nullglob} }
 o_order() { case $1 in (init|select) ;; esac; emulate -L zsh }
+
+r_exit() { local rc=1; [[ -n $1 ]] || return; ( exit 3 ); foo || rc=4; exit $rc }
+r_mayexit() { () { exit 2 }; [[ -n $1 ]] && return 0; [[ -n $2 ]] && return 5 }
+r_exported() { typeset -x E1=1; integer -x E2; local -x E3=1; typeset +g -x E4=1; local E5; typeset -gx E5=1 }
+r_argv() { argv=( a b ); argv[1]=x; umask 077; compadd x }
+a_literal() { eval 'print $2 "$3"' "'\$4'"; eval 'x=1; h() { print $5 }' }
+a_genargs() { eval "$1() { print \"\$2\"; return $1 }" }
+# $1, the file to copy - must exist
+a_prose() { print $1 }
+o_twice() { setopt $opts[1]; print; setopt $opts[1] }
+
+# A guard stands below this comment. Splits at \n, \c stays.
+(( ${+functions[c_guard]} )) ||
+c_guard() { :; }
+() {
+    # Inside an anonymous function.
+    c_anon() { :; }
+}
+# The name is quoted.
+"c_quoted"() { local -a x=(); export C1=1; c_nested() { :; } }
+c_subshell() ( export C2=1 )
+c_reads() { print $C1 ${C2:-0}; }
+add-zsh-hook -Uz precmd c_reads
+add-zsh-hook chpwd c_reads
+
+a_arms() { case $1 in (add) shift; print "$@" ;; (del) print $2 $3 ;; esac; print $4 }
+a_subshell() { ( shift; print $1 ); print $2 }
+if [[ -n $x ]]; then
+    a_multi() { shift; print $1 }
+else
+    a_multi() { local file=$1 }
+fi
+r_check() { [[ -f $1 ]] || ret=1 }
+r_callee() { local ret=0; r_check; return $ret }
+r_caller() { foo || rc=1; return $rc }
+r_for() { for (( ;; k++ )); do sleep 1; done }
+r_list() { typeset -f showf; typeset -p V; V=5; typeset -gT TP tp : }
+o_anon() { emulate -L zsh; () { setopt nullglob } }
+o_assoc() { options[nullglob]=on }

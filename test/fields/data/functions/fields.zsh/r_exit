@@ -1,0 +1,1 @@
+local rc=1; [[ -n $1 ]] || return; ( exit 3 ); foo || rc=4; exit $rc

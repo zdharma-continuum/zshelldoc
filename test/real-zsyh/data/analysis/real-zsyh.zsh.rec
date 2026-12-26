@@ -35,7 +35,7 @@ desc .5f.zsh.5f.highlight \#
 desc .5f.zsh.5f.highlight \#\ Invokes\ each\ highlighter\ that\ needs\ updating.
 desc .5f.zsh.5f.highlight \#\ This\ function\ is\ supposed\ to\ be\ called\ whenever\ the\ ZLE\ state\ changes.
 row .5f.zsh.5f.highlight Arguments t:Unknown\ \(eval\ runs\ a\ string\ built\ at\ run\ time\)
-row .5f.zsh.5f.highlight Return t:status:\  c:ret t:\ \(holds\  c:\$\? t:\ of\ the\ preceding\ command\)
+row .5f.zsh.5f.highlight Return t:status:\  c:ret t:\ \(holds\  c:\$\? t:\ of\ the\ preceding\ command,\ or\ a\ value\ set\ elsewhere\)
 row .5f.zsh.5f.highlight Return t:stdout:\ Unknown\ \( t:run-time\ command\ word t::\  c:\$zsh_highlight__pat_static_bug t:,\  c:\"_zsh_highlight_highlighter_\$\{highlighter\}_predicate\" t:,\  c:\"_zsh_highlight_highlighter_\$\{highlighter\}_paint\" t:\;\  t:builtin\ that\ can\ print t::\  c:typeset t:\;\  t:code\ read\ at\ run\ time t::\  c:eval t:\)
 row .5f.zsh.5f.highlight Return t:sets:\  c:region_highlight t:\ \(array\) t:,\  c:ZSH_HIGHLIGHT_HIGHLIGHTERS t:\ \(array\) t:,\  c:_ZSH_HIGHLIGHT_PRIOR_BUFFER t:\ \(scalar\) t:,\  c:_ZSH_HIGHLIGHT_PRIOR_CURSOR t:\ \(integer\)
 row .5f.zsh.5f.highlight Return t:sets\ the\ parameter\ named\ by:\  c:\$cache_place t:\ \(array\;\ name\ Unknown\ \(computed\ at\ run\ time\)\)
@@ -45,7 +45,6 @@ row .5f.zsh.5f.highlight Options t:scope:\ local\ to\ the\ function\ \( c:setopt
 dynamic .5f.zsh.5f.highlight \$zsh_highlight__pat_static_bug
 dynamic .5f.zsh.5f.highlight \"_zsh_highlight_highlighter_\$\{highlighter\}_predicate\"
 dynamic .5f.zsh.5f.highlight \"_zsh_highlight_highlighter_\$\{highlighter\}_paint\"
-dynamic .5f.zsh.5f.highlight \$\{cache_place\}=\(\"\$\{region_highlight\[@\]\}\"\)
 call .5f.zsh.5f.highlight real-zsyh.zsh .5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight _zsh_highlight_apply_zle_highlight
 defsite .5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight 188 215 ''
 sig .5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight _zsh_highlight_apply_zle_highlight\ \$1\ \$2\ \$3\ \$4

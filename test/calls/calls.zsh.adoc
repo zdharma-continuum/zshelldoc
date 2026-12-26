@@ -56,6 +56,18 @@ Documentation automatically generated with `zshelldoc'
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-nested-quotes[``pass:c[t-nested-quotes]``] |No header comment. |196
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-subshell[``pass:c[t-case-subshell]``] |No header comment. |202
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-anon[``pass:c[t-eval-anon]``] |No header comment. |208
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-negated-subshell[``pass:c[t-case-negated-subshell]``] |No header comment. |215
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-precommand-redirect[``pass:c[t-precommand-redirect]``] |No header comment. |222
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-subst-subshell[``pass:c[t-subst-subshell]``] |No header comment. |226
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-comments-in-subst[``pass:c[t-comments-in-subst]``] |No header comment. |230
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-heredoc-fd[``pass:c[t-heredoc-fd]``] |No header comment. |239
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-arith-in-subst[``pass:c[t-arith-in-subst]``] |No header comment. |245
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-function-in-string[``pass:c[t-function-in-string]``] |No header comment. |248
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-assign-process-subst[``pass:c[t-assign-process-subst]``] |No header comment. |253
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-dashes[``pass:c[t-eval-dashes]``] |No header comment. |256
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-assign[``pass:c[t-eval-assign]``] |No header comment. |259
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:.7b.t-brace-a.2c.t-brace-b.7d.[``pass:c[{t-brace-a,t-brace-b}]``] |No header comment. |262
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:always[``pass:c[always]``] |No header comment. |265
 |===
 
 [[fn:calls.2e.zsh:.body.]]
@@ -121,7 +133,17 @@ xref:calls.zsh.adoc#fn:calls.2e.zsh:t-always-anon[``pass:c[t-always-anon]``],
 xref:calls.zsh.adoc#fn:calls.2e.zsh:t-continuation[``pass:c[t-continuation]``],
 xref:calls.zsh.adoc#fn:calls.2e.zsh:t-nested-quotes[``pass:c[t-nested-quotes]``],
 xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-subshell[``pass:c[t-case-subshell]``],
-xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-anon[``pass:c[t-eval-anon]``]
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-anon[``pass:c[t-eval-anon]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-negated-subshell[``pass:c[t-case-negated-subshell]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-precommand-redirect[``pass:c[t-precommand-redirect]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-subst-subshell[``pass:c[t-subst-subshell]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-comments-in-subst[``pass:c[t-comments-in-subst]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-arith-in-subst[``pass:c[t-arith-in-subst]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-function-in-string[``pass:c[t-function-in-string]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-assign-process-subst[``pass:c[t-assign-process-subst]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-dashes[``pass:c[t-eval-dashes]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:.7b.t-brace-a.2c.t-brace-b.7d.[``pass:c[{t-brace-a,t-brace-b}]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:always[``pass:c[always]``]
 Referenced by::
 passed by name in: xref:calls.zsh.adoc#fn:calls.2e.zsh:t-not-calls[``pass:c[t-not-calls]``]
 Source:: pass:c[calls.zsh]:6[[end:calls.2e.zsh:h1]]
@@ -169,7 +191,12 @@ xref:calls.zsh.adoc#fn:calls.2e.zsh:t-math-with-subst[``pass:c[t-math-with-subst
 xref:calls.zsh.adoc#fn:calls.2e.zsh:t-time-coproc[``pass:c[t-time-coproc]``],
 xref:calls.zsh.adoc#fn:calls.2e.zsh:t-always-anon[``pass:c[t-always-anon]``],
 xref:calls.zsh.adoc#fn:calls.2e.zsh:t-nested-quotes[``pass:c[t-nested-quotes]``],
-xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-subshell[``pass:c[t-case-subshell]``]
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-subshell[``pass:c[t-case-subshell]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-negated-subshell[``pass:c[t-case-negated-subshell]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-subst-subshell[``pass:c[t-subst-subshell]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-comments-in-subst[``pass:c[t-comments-in-subst]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-heredoc-fd[``pass:c[t-heredoc-fd]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-dashes[``pass:c[t-eval-dashes]``]
 Referenced by::
 passed by name in: xref:calls.zsh.adoc#fn:calls.2e.zsh:t-not-calls[``pass:c[t-not-calls]``], xref:calls.zsh.adoc#fn:calls.2e.zsh:t-continuation[``pass:c[t-continuation]``]
 Source:: pass:c[calls.zsh]:7[[end:calls.2e.zsh:h2]]
@@ -211,7 +238,10 @@ xref:calls.zsh.adoc#fn:calls.2e.zsh:t-comment-in-subst[``pass:c[t-comment-in-sub
 xref:calls.zsh.adoc#fn:calls.2e.zsh:t-time-coproc[``pass:c[t-time-coproc]``],
 xref:calls.zsh.adoc#fn:calls.2e.zsh:t-always-anon[``pass:c[t-always-anon]``],
 xref:calls.zsh.adoc#fn:calls.2e.zsh:t-continuation[``pass:c[t-continuation]``],
-xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-subshell[``pass:c[t-case-subshell]``]
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-subshell[``pass:c[t-case-subshell]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-negated-subshell[``pass:c[t-case-negated-subshell]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-subst-subshell[``pass:c[t-subst-subshell]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-comments-in-subst[``pass:c[t-comments-in-subst]``]
 Referenced by::
 passed by name in: xref:calls.zsh.adoc#fn:calls.2e.zsh:t-bypass[``pass:c[t-bypass]``], xref:calls.zsh.adoc#fn:calls.2e.zsh:t-not-calls[``pass:c[t-not-calls]``]
 Source:: pass:c[calls.zsh]:8[[end:calls.2e.zsh:h3]]
@@ -245,7 +275,8 @@ xref:calls.zsh.adoc#fn:calls.2e.zsh:t-precommand[``pass:c[t-precommand]``],
 xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval[``pass:c[t-eval]``],
 xref:calls.zsh.adoc#fn:calls.2e.zsh:inner2[``pass:c[inner2]``],
 xref:calls.zsh.adoc#fn:calls.2e.zsh:t-always-anon[``pass:c[t-always-anon]``],
-xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-subshell[``pass:c[t-case-subshell]``]
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-subshell[``pass:c[t-case-subshell]``],
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-comments-in-subst[``pass:c[t-comments-in-subst]``]
 Source:: pass:c[calls.zsh]:9[[end:calls.2e.zsh:h4]]
 --
 
@@ -1308,5 +1339,285 @@ Calls::
 . xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``]
 Called by:: none
 Source:: pass:c[calls.zsh]:208[[end:calls.2e.zsh:t-eval-anon]]
+--
+
+[[fn:calls.2e.zsh:t-case-negated-subshell]]
+== pass:c[t-case-negated-subshell]
+
+[%unbreakable]
+--
+....
+t-case-negated-subshell $1
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls::
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``]
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h2[``pass:c[h2]``]
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h3[``pass:c[h3]``]
+Called by:: none
+Source:: pass:c[calls.zsh]:215[[end:calls.2e.zsh:t-case-negated-subshell]]
+--
+
+[[fn:calls.2e.zsh:t-precommand-redirect]]
+== pass:c[t-precommand-redirect]
+
+[%unbreakable]
+--
+....
+t-precommand-redirect
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls::
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``]
+Called by:: none
+Source:: pass:c[calls.zsh]:222[[end:calls.2e.zsh:t-precommand-redirect]]
+--
+
+[[fn:calls.2e.zsh:t-subst-subshell]]
+== pass:c[t-subst-subshell]
+
+[%unbreakable]
+--
+....
+t-subst-subshell
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls::
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``]
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h2[``pass:c[h2]``]
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h3[``pass:c[h3]``]
+Called by:: none
+Source:: pass:c[calls.zsh]:226[[end:calls.2e.zsh:t-subst-subshell]]
+--
+
+[[fn:calls.2e.zsh:t-comments-in-subst]]
+== pass:c[t-comments-in-subst]
+
+[%unbreakable]
+--
+....
+t-comments-in-subst
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls::
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``]
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h2[``pass:c[h2]``]
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h3[``pass:c[h3]``]
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h4[``pass:c[h4]``]
+Called by:: none
+Source:: pass:c[calls.zsh]:230[[end:calls.2e.zsh:t-comments-in-subst]]
+--
+
+[[fn:calls.2e.zsh:t-heredoc-fd]]
+== pass:c[t-heredoc-fd]
+
+[%unbreakable]
+--
+....
+t-heredoc-fd
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (external or undefined command: ]``pass:c[cat]``pass:c[)]
+Options:: none
+Calls::
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h2[``pass:c[h2]``]
+Called by:: none
+Source:: pass:c[calls.zsh]:239[[end:calls.2e.zsh:t-heredoc-fd]]
+--
+
+[[fn:calls.2e.zsh:t-arith-in-subst]]
+== pass:c[t-arith-in-subst]
+
+[%unbreakable]
+--
+....
+t-arith-in-subst
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: yes]
+Options:: none
+Calls::
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``]
+Called by:: none
+Source:: pass:c[calls.zsh]:245[[end:calls.2e.zsh:t-arith-in-subst]]
+--
+
+[[fn:calls.2e.zsh:t-function-in-string]]
+== pass:c[t-function-in-string]
+
+[%unbreakable]
+--
+....
+t-function-in-string $1
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls::
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``]
+Called by:: none
+Source:: pass:c[calls.zsh]:248[[end:calls.2e.zsh:t-function-in-string]]
+--
+
+[[fn:calls.2e.zsh:t-assign-process-subst]]
+== pass:c[t-assign-process-subst]
+
+[%unbreakable]
+--
+....
+t-assign-process-subst
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls::
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``]
+Called by:: none
+Source:: pass:c[calls.zsh]:253[[end:calls.2e.zsh:t-assign-process-subst]]
+--
+
+[[fn:calls.2e.zsh:t-eval-dashes]]
+== pass:c[t-eval-dashes]
+
+[%unbreakable]
+--
+....
+t-eval-dashes
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (code read at run time: ]``pass:c[eval]``pass:c[)]
+Options:: none
+Calls::
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``]
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h2[``pass:c[h2]``]
+Called by:: none
+Source:: pass:c[calls.zsh]:256[[end:calls.2e.zsh:t-eval-dashes]]
+--
+
+[[fn:calls.2e.zsh:t-eval-assign]]
+== pass:c[t-eval-assign]
+
+[%unbreakable]
+--
+....
+t-eval-assign $1
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]`` +
+pass:c[Unknown (eval runs a string built at run time)]
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (code read at run time: ]``pass:c[eval]``pass:c[)]
+Options:: none
+Calls::
+Unknown callee: the command word ``pass:c[$1]`` is computed at run time
+Called by:: none
+Source:: pass:c[calls.zsh]:259[[end:calls.2e.zsh:t-eval-assign]]
+--
+
+[[fn:calls.2e.zsh:.7b.t-brace-a.2c.t-brace-b.7d.]]
+== pass:c[{t-brace-a,t-brace-b}]
+
+[%unbreakable]
+--
+....
+{t-brace-a,t-brace-b}
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls::
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``]
+Called by:: none
+Source:: pass:c[calls.zsh]:262[[end:calls.2e.zsh:.7b.t-brace-a.2c.t-brace-b.7d.]]
+--
+
+[[fn:calls.2e.zsh:always]]
+== pass:c[always]
+
+[%unbreakable]
+--
+....
+always
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls::
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``]
+Called by:: none
+Source:: pass:c[calls.zsh]:265[[end:calls.2e.zsh:always]]
 --
 

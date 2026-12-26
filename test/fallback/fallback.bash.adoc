@@ -6,6 +6,8 @@ Documentation automatically generated with `zshelldoc'
 
 This file does not parse as zsh: pass:c[fallback.bash:9: parse error near `&']. Facts that need the parser print Unknown.
 
+The fields state what zsh does with this code. Another shell can differ, for example in option scope and pipelines.
+
 .Functions of pass:c[fallback.bash]
 [cols="5,9,>1",options="header"]
 |===
