@@ -253,7 +253,7 @@ zsd-an-known() {
         REPLY=${ZSD_AN_DEF[$1]}
         # the file that the caller sources last wins over the command-line order
         for f in ${=ZSD_AN_SOURCED[$2]}; do
-            [[ ${ZSD_AN_KIND[$f/$id]} != (function|nested) ]] || REPLY=$f/$id
+            [[ ${ZSD_AN_KIND[$f/$id]} != function ]] || REPLY=$f/$id
         done
     elif [[ $kind == autoload ]]; then
         REPLY=$2/$id
@@ -723,7 +723,9 @@ zsd-an-walk() {
                     # a run-time name is an entity, but nothing can call it by that name
                     if [[ $name != *[\$\`]* ]]; then
                         ZSD_AN_ISKNOWN[$name]=1
-                        (( ${+ZSD_AN_DEF[$name]} )) || ZSD_AN_DEF[$name]=$key
+                        # one inside another function exists only after that function ran, so
+                        # another file that uses the name means a command
+                        [[ $parent != .body. ]] || (( ${+ZSD_AN_DEF[$name]} )) || ZSD_AN_DEF[$name]=$key
                     fi
                 done
                 cur=${cur% }
