@@ -23,9 +23,9 @@ include::cross-calls2.zsh.adoc[leveloffset=+1]
 |Function |File |Line
 |xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:mock[``pass:c[mock]``] |pass:c[cross-calls1.zsh] |9
 |xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:myfun1[``pass:c[myfun1]``] |pass:c[cross-calls1.zsh] |1
-|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun1[``pass:c[myfun1]``] |pass:c[cross-calls2.zsh] |3
+|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun1[``pass:c[myfun1]``] |pass:c[cross-calls2.zsh] |6
 |xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:myfun2[``pass:c[myfun2]``] |pass:c[cross-calls1.zsh] |5
-|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun3[``pass:c[myfun3]``] |pass:c[cross-calls2.zsh] |7
+|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun3[``pass:c[myfun3]``] |pass:c[cross-calls2.zsh] |10
 |xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:uname[``pass:c[uname]``] |pass:c[cross-calls1.zsh] |10
-|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:uses-command[``pass:c[uses-command]``] |pass:c[cross-calls2.zsh] |11
+|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:uses-command[``pass:c[uses-command]``] |pass:c[cross-calls2.zsh] |14
 |===

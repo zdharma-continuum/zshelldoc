@@ -1,3 +1,6 @@
+# -*- mode: sh; sh-indentation: 4;
+# -*-
+# vim: ft=zsh sw=4
 # Second file of the test. It calls the first one.
 
 myfun1() {
