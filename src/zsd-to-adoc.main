@@ -245,14 +245,17 @@ adoc-summary() {
     reply=( "${rest[@]}" )
 }
 
-# adoc-rows KEY FIELD: the field with its analysis rows
+# adoc-rows KEY FIELD: the field with its analysis rows; adds what is absent to "nones" of the caller
 adoc-rows() {
     local line seg out text
     local -a rows
-    integer none=0
     for line in ${(f)ZROWS[$1/$2]}; do
         adoc-read $line
-        (( $#reply == 4 )) && [[ $reply[4] = t:none ]] && none=1
+        case ${(j::)reply[4,-1]} in
+            (t:none) nones+=( ${(L)2} ); continue ;;
+            # what zsh does without a return command
+            ('t:status: t:status of the last command') nones+=( 'explicit status' ); continue ;;
+        esac
         out= text=
         for seg in "${(@)reply[4,-1]}"; do
             if [[ $seg = c:* ]]; then
@@ -268,11 +271,9 @@ adoc-rows() {
         adoc-txt $text
         rows+=( $out$REPLY )
     done
-    if (( $#rows == 0 )); then
+    if [[ -z ${ZROWS[$1/$2]} ]]; then
         print -r -- "${2}:: Unknown (no analysis record)"
-    elif (( $#rows == 1 && none )); then
-        print -r -- "${2}:: none"
-    else
+    elif (( $#rows )); then
         print -r -- "${2}::"
         print -r -- "${(pj: +\n:)rows}"
     fi
@@ -333,7 +334,7 @@ adoc-legacy() {
 adoc-entry() {
     local f=$1 id=$2 key=$1/$2 kind=${ZKIND[$1/$2]} nl=$'\n'
     local line t cur sig unk out
-    local -a lst words desc
+    local -a lst words desc nones
 
     print -r -- "[[fn:${ZFID[$f]}:$id]]"
     if [[ $kind = body ]]; then
@@ -405,7 +406,7 @@ adoc-entry() {
         unk="Unknown callee: the command words ${(j:, :)words} are computed at run time"
     fi
     if (( $#lst == 0 )); then
-        [[ -n $unk ]] && print -r -- "Calls::$nl$unk" || print -r -- "Calls:: none"
+        [[ -n $unk ]] && print -r -- "Calls::$nl$unk" || nones+=( calls )
     elif (( $#lst < 13 )); then
         print -r -- "Calls::"
         print -rl -- ". "$^lst
@@ -434,7 +435,7 @@ adoc-entry() {
         (( $#lst > 12 )) && out=";$nl" || out=" +$nl"
         print -r -- "${(pj:$out:)lst}"
     else
-        print -r -- "Called by:: none"
+        nones+=( callers )
     fi
 
     lst=()
@@ -461,6 +462,9 @@ adoc-entry() {
         (generated) adoc-hook $f "${ZNAME[$key]}" ;;
         (*) adoc-legacy $f "${ZNAME[$key]}" "${ZNAME[$key]}" ;;
     esac
+
+    [[ -n ${ZROWS[$key/Notes]} ]] && adoc-rows $key Notes
+    (( $#nones )) && print -r -- "None:: ${(j:, :)nones}"
 
     adoc-txt $f
     words=( ${=ZDEFLINES[$key]} )
