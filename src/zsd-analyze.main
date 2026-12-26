@@ -57,7 +57,7 @@
 #                          <(...), >(...) and a leading =(...). 1: WORD is text that
 #                          already stands inside double quotes
 #   zsd-an-enc STRING      REPLY = the id form of STRING
-#   zsd-an-row KEY FIELD SEGMENT...     add one row. FIELD: Arguments, Return or Options.
+#   zsd-an-row KEY FIELD SEGMENT...     add one row. FIELD: Arguments, Return, Options or Notes.
 #                          SEGMENT: "c:" + text shown as code, or "t:" + plain text
 #   zsd-an-sig KEY TEXT                 set the signature line
 #   zsd-an-desc-take KEY INDEX...       mark lines of ZSD_AN_DESC[key] (first = 1) as

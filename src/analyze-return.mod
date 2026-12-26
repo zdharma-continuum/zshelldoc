@@ -1260,18 +1260,18 @@ zsd-an-return-touched() {
     return 1
 }
 
-# One row "<$2>: name (kind), ..." for the parameters $3... that the entity $1 sets
+# One row "<$3>: name (kind), ..." in the field $2 for the parameters $4... that the entity $1 sets
 zsd-an-return-names() {
-    local key=$1 label=$2 n
+    local key=$1 field=$2 label=$3 n
     local -a seg
-    shift 2
+    shift 3
     (( $# )) || return 0
     for n; do
         zsd-an-return-kind $n "${ZSD_AN_RETURN_FORMS[$key/$n]}" "${key%/*}"
         seg+=( "c:$n" "t: ($REPLY)" 't:, ' )
     done
     seg[-1]=()
-    zsd-an-row "$key" Return "t:$label: " "${seg[@]}"
+    zsd-an-row "$key" $field "t:$label: " "${seg[@]}"
 }
 
 zsd-an-return-scan() {
@@ -1284,7 +1284,7 @@ zsd-an-return-scan() {
 
 zsd-an-return-emit() {
     local key=$1 item n v c text
-    local -a seg codes p names lines taken reply match mbegin mend
+    local -a seg codes p names lines taken cause computed reply match mbegin mend
     local -A grp
     local REPLY
     integer i
@@ -1294,118 +1294,9 @@ zsd-an-return-emit() {
         text=${ZSD_AN_RETURN_BAD[$key]:-${ZSD_AN_RETURN_BAD[${key%/*}/.body.]}}
         zsd-an-row "$key" Return "t:Unknown (${text:-not analysed})"
     else
-        # explicit codes in order of first appearance, then the fall-through
-        seg=( 't:status: ' )
-        codes=( ${(ps:\x1e:)ZSD_AN_RETURN_CODES[$key]} )
-        for item in $codes; do
-            p=( "${(@ps:\x1f:)${item#E}}" )
-            text=${p[1][2,-1]}
-            case ${p[1][1]} in
-                (L) seg+=( "c:$text" ) ;;
-                (X) seg+=( "c:$text" 't: (expression)' ) ;;
-                (P) seg+=( 't:status of the preceding command' ) ;;
-                (Z) seg+=( 't:non-zero status of the preceding command' ) ;;
-                (N)
-                    seg+=( "c:$text" )
-                    [[ -n $p[3] ]] || zsd-an-return-touched "$key" "$text" &&
-                        text=', or a value set elsewhere' || text=
-                    if [[ $p[2] == S* ]]; then
-                        seg+=( 't: (' )
-                        for v in ${=p[2][2,-1]}; do
-                            seg+=( "c:$v" 't: or ' )
-                        done
-                        seg[-1]="t:$text)"
-                    elif [[ $p[2] == H ]]; then
-                        seg+=( 't: (holds ' 'c:$?' "t: of the preceding command$text)" )
-                    fi ;;
-            esac
-            [[ $item == E* ]] && seg+=( 't: (' c:exit 't: ends the shell)' )
-            seg+=( 't:, ' )
-        done
-        (( ${#codes} )) && seg[-1]=()
-        if (( ${ZSD_AN_RETURN_FALL[$key]} )); then
-            (( ${#codes} )) && seg+=( 't:; ' )
-            seg+=( 't:status of the last command' )
-            names=( ${${codes:#E*}:+return} ${${(M)codes:#E*}:+exit} )
-            (( ${#codes} )) && seg+=( "t: when no ${(j: or :)names} runs" )
-        fi
-        zsd-an-row "$key" Return "${seg[@]}"
-
-        # stdout: yes, Unknown with the causes, or no row
-        if [[ ${ZSD_AN_RETURN_CLASS[$key]} == yes ]]; then
-            seg=( 't:stdout: yes' )
-            if [[ -z ${ZSD_AN_RETURN_OUT[$key]} ]]; then
-                zsd-an-return-callees "$key" yes
-                seg+=( 't:, via ' )
-                zsd-an-return-join "${reply[@]}"
-            fi
-            [[ ${ZSD_AN_RETURN_OUT[$key]} == *o* ]] &&
-                seg+=( 't:; a run-time option word of ' 'c:print' 't: can move the output' )
-            zsd-an-row "$key" Return "${seg[@]}"
-        elif [[ ${ZSD_AN_RETURN_CLASS[$key]} == unknown ]]; then
-            zsd-an-return-callees "$key" unknown
-            names=()
-            for item in ${(ps:\x1e:)ZSD_AN_RETURN_UNK[$key]} callee$'\x1f'${^reply}; do
-                c=${item%%$'\x1f'*}
-                (( ${names[(Ie)$c]} )) || names+=( $c )
-                grp[$c]+=${item#*$'\x1f'}$'\x1e'
-            done
-            seg=( 't:stdout: Unknown (' )
-            for c in $names; do
-                seg+=( "t:${ZSD_AN_RETURN_CAUSE[$c]}" )
-                p=( ${(ps:\x1e:)grp[$c]} )
-                (( ${#p} )) && seg+=( 't:: ' )
-                zsd-an-return-join "${p[@]}"
-                seg+=( 't:; ' )
-            done
-            seg[-1]='t:)'
-            zsd-an-row "$key" Return "${seg[@]}"
-        fi
-
-        # REPLY and reply, then the other names in order of first assignment
+        # what the caller gets comes first: REPLY and reply, other results, stdout, status
         names=( ${=ZSD_AN_RETURN_NAMES[$key]} )
-        zsd-an-return-names "$key" result ${(M)names:#REPLY} ${(M)names:#reply}
-        zsd-an-return-names "$key" sets ${names:#(REPLY|reply)}
-
-        # a local declaration exists, but not on every path to the assignment
-        if [[ -n ${ZSD_AN_RETURN_MAYBE[$key]} ]]; then
-            seg=( 't:may set: ' )
-            zsd-an-return-join ${=ZSD_AN_RETURN_MAYBE[$key]}
-            zsd-an-row "$key" Return "${seg[@]}" 't:; Unknown (a local declaration of the name is not on every path)'
-        fi
-
-        # parameters whose name comes from an argument
-        seg=()
-        for item in ${(ps:\x1e:)ZSD_AN_RETURN_INDIR[$key]}; do
-            p=( "${(@ps:\x1f:)item}" )
-            case $p[1] in
-                (E) seg+=( "t:each positional argument ($p[3])" ) ;;
-                (U) seg+=( "c:$p[2]" "t: ($p[3]; name Unknown (computed at run time))" ) ;;
-                (P)
-                    seg+=( "c:$p[2]" "t: ($p[3]" )
-                    [[ -n $p[4] ]] && seg+=( 't:; default name ' "c:$p[4]" )
-                    seg+=( 't:)' ) ;;
-            esac
-            seg+=( 't:, ' )
-        done
-        if (( ${#seg} )); then
-            seg[-1]=()
-            zsd-an-row "$key" Return 't:sets the parameter named by: ' "${seg[@]}"
-        fi
-
-        # not assigned and not local here, but a callee in the same shell sets it
-        seg=()
-        for v in REPLY reply; do
-            [[ -n ${ZSD_AN_RETURN_VIA[$key/$v]} ]] && (( ! ${names[(Ie)$v]} )) || continue
-            zsd-an-return-callees "$key" $v
-            seg+=( "c:$v" 't: (' )
-            zsd-an-return-join "${reply[@]}"
-            seg+=( 't:)' 't:, ' )
-        done
-        if (( ${#seg} )); then
-            seg[-1]=()
-            zsd-an-row "$key" Return 't:left set by callee: ' "${seg[@]}"
-        fi
+        zsd-an-return-names "$key" Return result ${(M)names:#REPLY} ${(M)names:#reply}
     fi
 
     # "$NAME - text" in the header comment is a claim, not a fact from the code.
@@ -1422,6 +1313,128 @@ zsd-an-return-emit() {
         zsd-an-row "$key" Return 't:documented: ' "c:\$$n" "t: - $text (header comment)"
         zsd-an-desc-take "$key" $taken
     done
+    [[ -n ${ZSD_AN_RETURN_FALL[$key]} ]] || return 0
+
+    # parameters whose name comes from an argument are results, a computed name is a side effect
+    seg=()
+    for item in ${(ps:\x1e:)ZSD_AN_RETURN_INDIR[$key]}; do
+        p=( "${(@ps:\x1f:)item}" )
+        case $p[1] in
+            (E) seg+=( "t:each positional argument ($p[3])" ) ;;
+            (U) computed+=( "c:$p[2]" "t: ($p[3]; name Unknown (computed at run time))" 't:, ' ); continue ;;
+            (P)
+                seg+=( "c:$p[2]" "t: ($p[3]" )
+                [[ -n $p[4] ]] && seg+=( 't:; default name ' "c:$p[4]" )
+                seg+=( 't:)' ) ;;
+        esac
+        seg+=( 't:, ' )
+    done
+    if (( ${#seg} )); then
+        seg[-1]=()
+        zsd-an-row "$key" Return 't:sets the parameter named by: ' "${seg[@]}"
+    fi
+
+    # stdout: yes, Unknown, or no row. The causes are a note
+    if [[ ${ZSD_AN_RETURN_CLASS[$key]} == yes ]]; then
+        seg=( 't:stdout: yes' )
+        if [[ -z ${ZSD_AN_RETURN_OUT[$key]} ]]; then
+            zsd-an-return-callees "$key" yes
+            seg+=( 't:, via ' )
+            zsd-an-return-join "${reply[@]}"
+        fi
+        [[ ${ZSD_AN_RETURN_OUT[$key]} == *o* ]] &&
+            seg+=( 't:; a run-time option word of ' 'c:print' 't: can move the output' )
+        zsd-an-row "$key" Return "${seg[@]}"
+    elif [[ ${ZSD_AN_RETURN_CLASS[$key]} == unknown ]]; then
+        zsd-an-return-callees "$key" unknown
+        names=()
+        for item in ${(ps:\x1e:)ZSD_AN_RETURN_UNK[$key]} callee$'\x1f'${^reply}; do
+            c=${item%%$'\x1f'*}
+            (( ${names[(Ie)$c]} )) || names+=( $c )
+            grp[$c]+=${item#*$'\x1f'}$'\x1e'
+        done
+        zsd-an-row "$key" Return 't:stdout: Unknown'
+        seg=( 't:why stdout is Unknown: ' )
+        for c in $names; do
+            seg+=( "t:${ZSD_AN_RETURN_CAUSE[$c]}" )
+            p=( ${(ps:\x1e:)grp[$c]} )
+            (( ${#p} )) && seg+=( 't:: ' )
+            zsd-an-return-join "${p[@]}"
+            seg+=( 't:; ' )
+        done
+        seg[-1]=()
+        cause=( "${seg[@]}" )
+    fi
+
+    # explicit codes in order of first appearance, then the fall-through
+    seg=( 't:status: ' )
+    codes=( ${(ps:\x1e:)ZSD_AN_RETURN_CODES[$key]} )
+    for item in $codes; do
+        p=( "${(@ps:\x1f:)${item#E}}" )
+        text=${p[1][2,-1]}
+        case ${p[1][1]} in
+            (L) seg+=( "c:$text" ) ;;
+            (X) seg+=( "c:$text" 't: (expression)' ) ;;
+            (P) seg+=( 't:status of the preceding command' ) ;;
+            (Z) seg+=( 't:non-zero status of the preceding command' ) ;;
+            (N)
+                seg+=( "c:$text" )
+                [[ -n $p[3] ]] || zsd-an-return-touched "$key" "$text" &&
+                    text=', or a value set elsewhere' || text=
+                if [[ $p[2] == S* ]]; then
+                    seg+=( 't: (' )
+                    for v in ${=p[2][2,-1]}; do
+                        seg+=( "c:$v" 't: or ' )
+                    done
+                    seg[-1]="t:$text)"
+                elif [[ $p[2] == H ]]; then
+                    seg+=( 't: (holds ' 'c:$?' "t: of the preceding command$text)" )
+                fi ;;
+        esac
+        [[ $item == E* ]] && seg+=( 't: (' c:exit 't: ends the shell)' )
+        seg+=( 't:, ' )
+    done
+    (( ${#codes} )) && seg[-1]=()
+    if (( ${ZSD_AN_RETURN_FALL[$key]} )); then
+        (( ${#codes} )) && seg+=( 't:; ' )
+        seg+=( 't:status of the last command' )
+        names=( ${${codes:#E*}:+return} ${${(M)codes:#E*}:+exit} )
+        (( ${#codes} )) && seg+=( "t: when no ${(j: or :)names} runs" )
+    fi
+    zsd-an-row "$key" Return "${seg[@]}"
+
+    # side effects, in order of first assignment
+    names=( ${=ZSD_AN_RETURN_NAMES[$key]} )
+    zsd-an-return-names "$key" Notes sets ${names:#(REPLY|reply)}
+
+    if (( ${#computed} )); then
+        computed[-1]=()
+        zsd-an-row "$key" Notes 't:sets the parameter named by: ' "${computed[@]}"
+    fi
+
+    # a local declaration exists, but not on every path to the assignment
+    if [[ -n ${ZSD_AN_RETURN_MAYBE[$key]} ]]; then
+        seg=( 't:may set: ' )
+        zsd-an-return-join ${=ZSD_AN_RETURN_MAYBE[$key]}
+        zsd-an-row "$key" Notes "${seg[@]}" 't:; Unknown (a local declaration of the name is not on every path)'
+    fi
+
+    # not assigned and not local here, but a callee in the same shell sets it
+    seg=()
+    for v in REPLY reply; do
+        [[ -n ${ZSD_AN_RETURN_VIA[$key/$v]} ]] && (( ! ${names[(Ie)$v]} )) || continue
+        zsd-an-return-callees "$key" $v
+        seg+=( "c:$v" 't: (' )
+        zsd-an-return-join "${reply[@]}"
+        seg+=( 't:)' 't:, ' )
+    done
+    if (( ${#seg} )); then
+        seg[-1]=()
+        zsd-an-row "$key" Notes 't:left set by callee: ' "${seg[@]}"
+    fi
+
+    (( ${#cause} )) && zsd-an-row "$key" Notes "${cause[@]}"
+    return 0
 }
 
 # vim: set expandtab filetype=zsh shiftwidth=4 softtabstop=4 tabstop=4:
