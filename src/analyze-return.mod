@@ -8,61 +8,11 @@
 # ZSD_AN_FILETEXT and not the entity texts: only the file text shows where each
 # definition of a name starts and ends, and a redirection after its closing brace.
 # Generated and autoload entities come from ZSD_AN_TEXT.
-
-# facts of an entity, by key. FALL is set for every entity that has facts. A subkey is
-# "<key>/<parameter name>". Lists are joined by \x1e, the parts of an item by \x1f
-typeset -gA ZSD_AN_RETURN_FALL ZSD_AN_RETURN_BAD ZSD_AN_RETURN_CODES ZSD_AN_RETURN_OUT
-typeset -gA ZSD_AN_RETURN_UNK ZSD_AN_RETURN_CALLS ZSD_AN_RETURN_NAMES ZSD_AN_RETURN_FORMS
-typeset -gA ZSD_AN_RETURN_MAYBE ZSD_AN_RETURN_INDIR
-# after all scans: stdout class (yes, unknown, no), and REPLY or reply left by a callee
-typeset -gA ZSD_AN_RETURN_CLASS ZSD_AN_RETURN_VIA
-# kinds that the declarations of a name give, all files: global ones and local ones
-typeset -gA ZSD_AN_RETURN_GDK ZSD_AN_RETURN_LDK
-
-# an "&" in a pattern does not parse inside [[ ]]: these stay in parameters.
-# The lexer spells "&>>" as ">>&" and "&>>|" as ">>&|"
-typeset -g ZSD_AN_RETURN_REDIR='[0-9]#(\>\>[&]\||\>\>[&]|\>\>\||\>\>|\>\||\>[&]|\>|[&]\>\>\||[&]\>\>|[&]\>\||[&]\>|\<\<\<|\<\<-|\<\<|\<[&]|\<\>|\<)'
-typeset -g ZSD_AN_RETURN_SEP='([&][&]|\|\||\||\|[&]|[&]|[&]\||[&]!|;)'
-typeset -g ZSD_AN_RETURN_BG='(\||\|[&]|[&]|[&]\||[&]!)'
-# two-character operators in brackets: with a backslash they do not match after ${~...}
-typeset -g ZSD_AN_RETURN_ARIOP='([*][*]=|[<][<]=|[>][>]=|[&][&]=|[|][|]=|[\^][\^]=|[-+*/%&|^]=|=)'
-
-# builtins and stdout: s = writes nothing, l = lists when it gets no operand,
-# w = writes, p = can write. A declaration comes here in its list form only
-typeset -gA ZSD_AN_RETURN_BUILTIN
-ZSD_AN_RETURN_BUILTIN=( : s true s false s break s continue s shift s unset s unfunction s
-    unalias s rehash s wait s zparseopts s sysopen s zsystem s zcompile s exit s logout s
-    bye s getopts s let s test s '[' s disable l enable l trap l zformat s zle s kill s
-    emulate l setopt l unsetopt l set l autoload l zmodload l hash l alias l sched l
-    bindkey l zstyle l type w which w where w pwd w dirs w cd p pushd p popd p
-    functions p whence p zpty p vared p strftime p zstat p stat p fc p history p jobs p
-    limit p ulimit p times p echotc p echoti p zcurses p local p typeset p declare p
-    integer p float p readonly p export p private p )
-
-# parameters whose kind the zsh manual fixes
-typeset -gA ZSD_AN_RETURN_SPECIAL
-ZSD_AN_RETURN_SPECIAL=( path array fpath array cdpath array manpath array module_path array
-    mailpath array fignore array psvar array pipestatus array argv array match array
-    mbegin array mend array dirstack array funcstack array precmd_functions array
-    preexec_functions array chpwd_functions array periodic_functions array
-    zshaddhistory_functions array zshexit_functions array zsh_directory_name_functions array
-    functions associative dis_functions associative functions_source associative
-    aliases associative galiases associative saliases associative options associative
-    commands associative parameters associative modules associative builtins associative
-    nameddirs associative userdirs associative history associative widgets associative
-    TRY_BLOCK_ERROR integer TRY_BLOCK_INTERRUPT integer MBEGIN integer MEND integer
-    OPTIND integer SECONDS integer RANDOM integer LINENO integer ERRNO integer )
-
-# why stdout is Unknown, as the row prints it
-typeset -gA ZSD_AN_RETURN_CAUSE
-ZSD_AN_RETURN_CAUSE=( ext 'external command' und 'external or undefined command'
-    dyn 'run-time command word' can 'builtin that can print' run 'code read at run time'
-    fd 'output to a run-time file descriptor' callee 'callee' )
-
-# The functions from here to zsd-an-return-text share the state that zsd-an-return-text
-# declares: the events (ev_*), the stack of open blocks (st_*) and the current position.
+#
+# The functions from zsd-an-return-ev to zsd-an-return-text share the state that the last
+# one declares: the events (ev_*), the stack of open blocks (st_*) and the current position.
 # An event has a kind and the data a, b, c:
-#   ret    the words after "return", the separator before it, the keyword or "{" before it
+#   return, exit   the words after it, the separator before it, the keyword or "{" before it
 #   out    print, echo or printf; stdout, fd:N, var:NAME or other; opt or first when a
 #          run-time word is an option word or the first operand
 #   cmd    command word, its precommand modifiers, its first five arguments
@@ -73,6 +23,72 @@ ZSD_AN_RETURN_CAUSE=( ext 'external command' und 'external or undefined command'
 #   pexp   name, flags, operator and subscript of ${name::=word}
 #   decl   name or run-time word; command and flags; noval, dynamic or "val <form> <value>"
 #   fnend  1 when a definition always ends in a return
+
+# facts of an entity, by key. FALL is set for every entity that has facts. A subkey is
+# "<key>/<parameter name>". Lists are joined by \x1e, the parts of an item by \x1f
+typeset -gA ZSD_AN_RETURN_FALL ZSD_AN_RETURN_BAD ZSD_AN_RETURN_CODES ZSD_AN_RETURN_OUT
+typeset -gA ZSD_AN_RETURN_UNK ZSD_AN_RETURN_CALLS ZSD_AN_RETURN_NAMES ZSD_AN_RETURN_FORMS
+typeset -gA ZSD_AN_RETURN_MAYBE ZSD_AN_RETURN_INDIR
+# not empty: run-time code, command words or names in the entity can assign any parameter
+typeset -gA ZSD_AN_RETURN_OPEN
+# after all scans: stdout class (yes, unknown, no), and REPLY or reply left by a callee
+typeset -gA ZSD_AN_RETURN_CLASS ZSD_AN_RETURN_VIA
+# kinds that the declarations of a name give, by name and by "<file>/<name>": global ones
+# and local ones. POOL: the forms of all assignments to a name that is not local
+typeset -gA ZSD_AN_RETURN_GDK ZSD_AN_RETURN_LDK ZSD_AN_RETURN_POOL
+
+# an "&" in a pattern does not parse inside [[ ]]: these stay in parameters.
+# The lexer spells "&>>" as ">>&" and "&>>|" as ">>&|"
+typeset -g ZSD_AN_RETURN_REDIR='[0-9]#(\>\>[&]\||\>\>[&]|\>\>\||\>\>|\>\||\>[&]|\>|[&]\>\>\||[&]\>\>|[&]\>\||[&]\>|\<\<\<|\<\<-|\<\<|\<[&]|\<\>|\<)'
+typeset -g ZSD_AN_RETURN_SEP='([&][&]|\|\||\||\|[&]|[&]|[&]\||[&]!|;)'
+typeset -g ZSD_AN_RETURN_BG='(\||\|[&]|[&]|[&]\||[&]!)'
+# two-character operators in brackets: with a backslash they do not match after ${~...}
+typeset -g ZSD_AN_RETURN_ARIOP='([*][*]=|[<][<]=|[>][>]=|[&][&]=|[|][|]=|[\^][\^]=|[-+*/%&|^]=|=)'
+
+# builtins and stdout: s = writes nothing, l = lists when it gets no operand,
+# w = writes, p = can write. A declaration comes here in its list form only.
+# Not here: rm, mkdir, sync, cap, clone and so on, builtins only after a zmodload
+typeset -gA ZSD_AN_RETURN_BUILTIN
+ZSD_AN_RETURN_BUILTIN=( : s true s false s break s continue s shift s unset s unfunction s
+    unalias s rehash s wait s zparseopts s sysopen s zsystem s zcompile s logout s
+    bye s getopts s let s test s '[' s disable l enable l trap l zformat s zle s kill s
+    emulate l setopt l unsetopt l set l autoload l zmodload l hash l alias l sched l
+    bindkey l zstyle l type w which w where w pwd w dirs w cd p pushd p popd p
+    functions p whence p zpty p vared p strftime p zstat p stat p fc p history p jobs p
+    limit p ulimit p times p echotc p echoti p zcurses p local p typeset p declare p
+    integer p float p readonly p export p private p
+    chdir p bg p fg p r p log p getln p compctl p zregexparse p ttyctl l umask l
+    disown s pushln s suspend s unhash s unlimit s compadd s compset s compcall s
+    comparguments s compdescribe s compfiles s compgroups s compquote s comptags s
+    comptry s compvalues s pcre_compile s pcre_study s pcre_match s syserror s sysseek s
+    zselect s zsetattr s zdelattr s zf_chgrp s zf_chmod s zf_chown s zf_ln s zf_mkdir s
+    zf_mv s zf_rm s zf_rmdir s zf_sync s zprof l sysread p syswrite p zgetattr p
+    zlistattr p zsocket p ztcp p zftp p )
+
+# parameters whose kind the zsh manual fixes
+typeset -gA ZSD_AN_RETURN_SPECIAL
+ZSD_AN_RETURN_SPECIAL=( path array fpath array cdpath array manpath array module_path array
+    mailpath array fignore array psvar array pipestatus array match array
+    mbegin array mend array dirstack array funcstack array precmd_functions array
+    preexec_functions array chpwd_functions array periodic_functions array
+    zshaddhistory_functions array zshexit_functions array zsh_directory_name_functions array
+    functions associative dis_functions associative functions_source associative
+    aliases associative galiases associative saliases associative options associative
+    commands associative parameters associative modules associative builtins associative
+    nameddirs associative userdirs associative history associative widgets associative
+    registers associative compstate associative region_highlight array killring array
+    MBEGIN integer MEND integer OPTIND integer SECONDS integer RANDOM integer
+    LINENO integer ERRNO integer COLUMNS integer LINES integer HISTSIZE integer
+    SAVEHIST integer FUNCNEST integer SHLVL integer UID integer EUID integer GID integer
+    EGID integer CURSOR integer CURRENT integer MARK integer HISTNO integer
+    NUMERIC integer REGION_ACTIVE integer UNDO_LIMIT_NO integer YANK_START integer
+    YANK_END integer )
+
+# why stdout is Unknown, as the row prints it
+typeset -gA ZSD_AN_RETURN_CAUSE
+ZSD_AN_RETURN_CAUSE=( ext 'external command' und 'external or undefined command'
+    dyn 'run-time command word' can 'builtin that can print' run 'code read at run time'
+    fd 'output to a run-time file descriptor' callee 'callee' )
 
 # One event: $1 kind, $2 $3 $4 its data, $5 where fd 1 of the statement goes
 zsd-an-return-ev() {
@@ -328,7 +344,7 @@ zsd-an-return-words() {
 }
 
 # REPLY = where fd 1 of a command goes, from its redirections (rd) and the separator $1
-# after it: out, pipe, dyn (a descriptor named at run time) or away (R6)
+# after it: out, pipe, dyn (a descriptor named at run time) or away
 zsd-an-return-fate() {
     local fate=out op t
     local -a match mbegin mend
@@ -348,8 +364,8 @@ zsd-an-return-fate() {
 }
 
 # A simple command: $1 $2 = the separators around it, the rest = its words.
-# shortcut: builtins that store into a parameter they get by name (zparseopts, zstyle -s,
-# zstat -A, getopts) assign nothing here, add them when rule R9 names them
+# shortcut: zparseopts, zstyle -s, zstat -A and getopts also store into a named parameter
+# and assign nothing here, add them when a documented function returns a value that way
 zsd-an-return-simple() {
     local prev=$1 next=$2
     shift 2
@@ -419,20 +435,27 @@ zsd-an-return-simple() {
         for (( j = 1; j <= ${#asn}; j += 5 )); do
             zsd-an-return-ev asg ${asn[j]} "${asn[j+2]} ${asn[j+3]}${asn[j+1]:+ elem}" \
                 "${asn[j+1]} ${${asn[j+4]}[1,100]}"
+            # "items[++n]=v" counts n up, "opts[--all]=1" is a key
+            [[ ${asn[j+1]} == \[(\+\+[[:IDENT:]]##|[[:IDENT:]]##\+\+)\] ]] && zsd-an-return-arith "${asn[j+1][2,-2]}"
         done
         (( ! ${#asn} && ${#rd} )) && zsd-an-return-ev cmd '<redir-only>' "$m" "${(j: :)rd}" $fate
     fi
     zsd-an-return-words "${s[@]}"
     (( ${#words} )) || return 0
+    # logout is no exit: outside a login shell it fails
+    [[ $cmd == bye ]] && ! zsd-an-known bye "$rfile" && cmd=exit
     case $cmd in
-        (return)
-            zsd-an-return-ev ret "${(j: :)words[2,-1]}" "$prev" "$firstctx"
+        (return|exit)
+            zsd-an-return-ev $cmd "${(j: :)words[2,-1]}" "$prev" "$firstctx"
             [[ -z $condid && $prev != ('|'|'|&') && $next != ${~ZSD_AN_RETURN_BG} ]] && st_ret[-1]=1 ;;
         (local|typeset|declare|integer|float|readonly|export|private)
             for (( j = 2; j <= ${#words}; j++ )); do
                 w=${words[j]}
                 [[ $w == (\"[A-Za-z_]*\"|\'[A-Za-z_]*\') ]] && w=${w[2,-2]}
-                if [[ $w == [-+][A-Za-z]* ]]; then
+                if [[ $w == +*g* ]]; then
+                    # "+g" makes a local, with -x as well
+                    cmd=local
+                elif [[ $w == [-+][A-Za-z]* ]]; then
                     fl+=${w[2,-1]}
                     # -F 3: the number belongs to the option
                     [[ $w == *[EFiLRZ] && ${words[j+1]} == <-> ]] && (( j++ ))
@@ -450,7 +473,14 @@ zsd-an-return-simple() {
                     elif [[ $a_val == '('*')' ]]; then
                         form=array
                     fi
-                    zsd-an-return-ev decl $a_name "$cmd -$fl" "val $form ${a_val[1,100]}"
+                    [[ $fl == *[fpm]* ]] || zsd-an-return-ev decl $a_name "$cmd -$fl" "val $form ${a_val[1,100]}"
+                    (( named++ ))
+                elif [[ $fl == *[fpm]* ]]; then
+                    # function names, or names to print
+                    continue
+                elif [[ $fl == *T* ]] && (( named++ )); then
+                    # the array of a tied pair, then its separator
+                    (( named == 2 )) && zsd-an-return-ev decl "$w" "$cmd -a$fl" noval
                 elif [[ $w == [A-Za-z_][A-Za-z0-9_]# ]]; then
                     zsd-an-return-ev decl $w "$cmd -$fl" noval
                 else
@@ -467,7 +497,7 @@ zsd-an-return-simple() {
                 for (( j = 2; j <= ${#words}; j++ )); do
                     w=${words[j]}
                     if [[ $w == (-|--) ]]; then
-                        # a run-time word before "--" is an option word (R8)
+                        # a run-time word before "--" is an option word
                         [[ -n $dyn ]] && dyn=opt
                         break
                     elif [[ ( $w == \$* && $w != \$\'* ) || $w == \"\$* ]]; then
@@ -498,6 +528,9 @@ zsd-an-return-simple() {
                 w=${words[j]}
                 if [[ $w == -?* ]]; then
                     [[ $w == -[A-Za-z]#A[A-Za-z]# ]] && arr=A
+                    # -e and -E print the words, and -e assigns nothing
+                    [[ $w == -[A-Za-z]#[eE][A-Za-z]# ]] && zsd-an-return-ev out read stdout '' $fate
+                    [[ $w == -[A-Za-z]#e[A-Za-z]# ]] && fl=e
                     # -u and -d take a word, -k and -t take a number when one follows
                     [[ $w == -[A-Za-z]#[ud] || ( $w == -[A-Za-z]#[kt] && ${words[j+1]} == <->(|.<->) ) ]] && (( j++ ))
                     continue
@@ -511,13 +544,14 @@ zsd-an-return-simple() {
                 [[ $w == [A-Za-z_][A-Za-z0-9_]# ]] && names+=( $w )
             done
             (( named )) || names=( ${${arr:+reply}:-REPLY} )
+            [[ -n $fl ]] && names=()
             for w in $names; do
                 zsd-an-return-ev asg $w "= read$arr"
             done ;;
         (eval)
             # shortcut: the text is never scanned, scan it when it is literal and it matters
             zsd-an-return-ev run eval '' '' $fate
-            # eval "name=...": the name is literal, the value is not (R9)
+            # eval "name=...": the name is literal, the value is not
             if zsd-an-return-asg "${(Q)words[2]}"; then
                 form=scalar
                 [[ $a_val == '('* ]] && form=array
@@ -525,6 +559,10 @@ zsd-an-return-simple() {
             fi ;;
         (source|.)
             zsd-an-return-ev run source '' '' $fate ;;
+        (let)
+            for w in "${(@)words[2,-1]}"; do
+                zsd-an-return-arith "${(Q)w}"
+            done ;;
         (*)
             zsd-an-return-ev cmd "$cmd" "$m" "${(j: :)${(@)words[2,6]}}" $fate ;;
     esac
@@ -621,23 +659,26 @@ zsd-an-return-segment() {
 }
 
 # The statements of a line: $1 = 1 when the first one runs on a condition, $2 = depth,
-# the rest = the words. "[[ ]]" is never split
+# the rest = the words. "[[ ]]" and the header of "for (( ; ; ))" are never split
 zsd-an-return-list() {
-    integer cond=$1 od=$2 i=1 n incond=0
+    integer cond=$1 od=$2 i=1 n
     shift 2
     local -a t seg
     t=( "$@" )
     n=${#t}
-    local tok next prev
+    local tok next prev close
     firstctx=$laststruct laststruct=
     while (( i <= n )); do
         seg=()
         while (( i <= n )); do
             tok=${t[i]}
-            if (( incond )); then
-                [[ $tok == ']]' ]] && incond=0
+            if [[ -n $close ]]; then
+                [[ $tok == "$close" ]] && close=
             elif [[ $tok == '[[' ]]; then
-                incond=1
+                close=']]'
+            elif [[ $tok == '((' ]]; then
+                # only "for (( ; ; ))" comes in several words
+                close='))'
             elif [[ $tok == ${~ZSD_AN_RETURN_SEP} ]]; then
                 break
             fi
@@ -710,7 +751,7 @@ zsd-an-return-line() {
                 bad=1
                 return
             fi
-            # a branch is a block of its own. All of them must end in a return (R4)
+            # a branch is a block of its own. All of them must end in a return
             st_id[-1]=b$(( ++seq ))
             [[ $first == then ]] || (( st_ret[-1] )) || st_all[-1]=0
             st_ret[-1]=0
@@ -724,9 +765,9 @@ zsd-an-return-line() {
             zsd-an-return-list 0 $depth "${toks[@]}"
             # "A && return x || return y" always returns
             j=${toks[(I)\|\|]}
-            if (( j > 2 )) && [[ ${toks[j+1]} == return && -z ${(M)toks[j+2,-1]:#${~ZSD_AN_RETURN_SEP}} ]]; then
+            if (( j > 2 )) && [[ ${toks[j+1]} == (return|exit) && -z ${(M)toks[j+2,-1]:#${~ZSD_AN_RETURN_SEP}} ]]; then
                 d=${${toks[1,j-1]}[(I)[&][&]]}
-                (( d )) && [[ ${toks[d+1]} == return && -z ${(M)toks[d+2,j-1]:#${~ZSD_AN_RETURN_SEP}} ]] &&
+                (( d )) && [[ ${toks[d+1]} == (return|exit) && -z ${(M)toks[d+2,j-1]:#${~ZSD_AN_RETURN_SEP}} ]] &&
                     st_ret[-1]=1
             fi ;;
     esac
@@ -750,15 +791,16 @@ zsd-an-return-dkind() {
     fi
 }
 
-# Status 0 when the declaration event $1 makes a global: -g, export, or file level.
+# Status 0 when the declaration event $1 makes a global: -g, export, file level, or -x.
+# global_export is on by default, and only local and private ignore it.
 # shortcut: a file that is itself the body of a function gets its locals listed as set,
 # tell such files apart when zsd takes them
 zsd-an-return-dglobal() {
-    [[ ${ev_b[$1]} == (export\ *|*\ -*g*) ]] ||
+    [[ ${ev_b[$1]} == (export\ *|*\ -*g*|(typeset|declare|integer|float|readonly)\ -*x*) ]] ||
         [[ ${ZSD_AN_KIND[$key]} == body && ${ev_path[$1]} != *a<->:* ]]
 }
 
-# REPLY = local, nonlocal or maybe: is the name $2 local where event $1 assigns it (R10).
+# REPLY = local, nonlocal or maybe: is the name $2 local where event $1 assigns it.
 # maybe: a declaration exists, but later, or in a block that does not hold the event
 zsd-an-return-local() {
     local d p scope
@@ -808,7 +850,7 @@ zsd-an-return-class() {
         REPLY=u:dyn:$w
     elif [[ $w == emulate && " $a " == *' -c '* ]]; then
         REPLY=u:run:emulate
-    elif [[ $w == set && $a == (|*\ )[-+]o || $w == kill && $a == -l* ]]; then
+    elif [[ $w == set && $a == (|*\ )[-+]o || $w == kill && $a == -l* || $w == zle && $a == -l[aL]# ]]; then
         REPLY=writer
     elif [[ $w == alias && $a != *=* && $a == (|*\ )[^-+]* ]]; then
         # "alias name" prints the alias
@@ -818,8 +860,8 @@ zsd-an-return-class() {
         case $cls in
             (s|l)
                 REPLY=silent
-                # no operand that is sure to be there: the builtin can list (R7)
-                if [[ $cls == l && ( -z ${${(z)a}:#*[\$\`]*} || ( $w == (bindkey|zstyle|alias|hash|zmodload) && $a == -[Ll](| *) ) ) ]] ||
+                # no operand that is sure to be there: the builtin can list
+                if [[ $cls == l && ( -z ${${(z)a}:#*[\$\`]*} || ( $w == (bindkey|zstyle|alias|hash|zmodload) && $a == -[Ll](| *) ) || $w$a == umask-S ) ]] ||
                     [[ $w == (alias|bindkey|zstyle|autoload|zle) && $a == *\$* ]]; then
                     REPLY=u:can:$w
                 fi ;;
@@ -835,14 +877,28 @@ zsd-an-return-class() {
     fi
 }
 
+# Status 0 when each return of the parameter $2 follows an assignment that always runs.
+# Only assignments after the event $1 count
+zsd-an-return-preset() {
+    local i k
+    for i in $evs; do
+        [[ ${ev_kind[i]} == (return|exit) && ${ev_a[i]} == (|\")(\$|)(\{|)$2(\}|)(|\") ]] || continue
+        for k in $evs; do
+            [[ $k -gt $1 && $k -lt $i && ${ev_kind[k]} == asg && ${ev_a[k]} == $2 &&
+                ${ev_path[i]} == ${(b)ev_path[k]}* ]] && continue 2
+        done
+        return 1
+    done
+}
+
 # The facts of the entity $1 from its events $2...
 zsd-an-return-derive() {
     local key=$1 rfile=${1%/*}
     shift
     local -a evs codes names maybe unk calls indir vals match mbegin mend
     local -A forms fld seen
-    local k n form c v item out scope
-    integer i i2 j fall=0
+    local k n form c v item out scope open other
+    integer i j fall=0
     evs=( "$@" )
 
     # all declarations first: a later one makes an earlier assignment "maybe local"
@@ -852,10 +908,10 @@ zsd-an-return-derive() {
         zsd-an-return-dkind $i
         n=${ev_a[i]}
         if zsd-an-return-dglobal $i; then
-            [[ -n $REPLY ]] && ZSD_AN_RETURN_GDK[$n]+="$REPLY "
+            [[ -n $REPLY ]] && ZSD_AN_RETURN_GDK[$n]+="$REPLY " ZSD_AN_RETURN_GDK[$rfile/$n]+="$REPLY "
         else
             # a new local without a type is a scalar
-            fld[$n]+="$i " ZSD_AN_RETURN_LDK[$n]+="${REPLY:-scalar} "
+            fld[$n]+="$i " ZSD_AN_RETURN_LDK[$n]+="${REPLY:-scalar} " ZSD_AN_RETURN_LDK[$rfile/$n]+="${REPLY:-scalar} "
         fi
     done
 
@@ -864,13 +920,13 @@ zsd-an-return-derive() {
         case $k in
             (fnend)
                 (( ev_a[i] )) || fall=1 ;;
-            (ret)
-                # a return in "( )" or in an anonymous function ends only that
-                (( ev_sub[i] )) || [[ ${ev_path[i]} == *a<->:* ]] && continue
+            (return|exit)
+                # in "( )" both end only that. An exit in an anonymous function ends the shell
+                (( ev_sub[i] )) || [[ $k == return && ${ev_path[i]} == *a<->:* ]] && continue
                 c=${ev_a[i]}
                 [[ $c == \"*\" ]] && c=${c[2,-2]}
                 if [[ -z $c ]]; then
-                    # a bare return gives $?: 0 after a condition that held (R2)
+                    # a bare return gives $?: 0 after a condition that held
                     if [[ ${ev_b[i]} == '&&' || ${ev_c[i]} == (then|'&&{') ]]; then
                         item=L0
                     elif [[ ${ev_b[i]} == '||' || ${ev_c[i]} == (else|'||{') ]]; then
@@ -882,11 +938,13 @@ zsd-an-return-derive() {
                     item=L$c
                 elif [[ $c == '$?' ]]; then
                     item=P
-                elif [[ $c == (#b)(\$|)([A-Za-z_][A-Za-z0-9_]#) || $c == (#b)(\$\{)([A-Za-z_][A-Za-z0-9_]#)\} ]]; then
+                elif [[ $c != *__zsdA_* ]] && [[ $c == (#b)(\$|)([A-Za-z_][A-Za-z0-9_]#) || $c == (#b)(\$\{)([A-Za-z_][A-Za-z0-9_]#)\} ]]; then
                     item=N$match[2]
                 else
                     item=X${ev_a[i]}
                 fi
+                # "E" marks the status of an exit
+                [[ $k == exit ]] && item=E$item
                 [[ -n ${seen[c$item]} ]] || codes+=( "$item" )
                 seen[c$item]=1 ;;
             (out)
@@ -909,20 +967,23 @@ zsd-an-return-derive() {
                     (writer)
                         [[ ${ev_fate[i]} == out ]] && out+=p ;;
                     (u:*)
+                        [[ $REPLY == u:(dyn|run):* ]] && open=1
                         REPLY=${REPLY#u:}
                         [[ ${ev_fate[i]} == (out|dyn) ]] && unk+=( "${REPLY%%:*}"$'\x1f'"${REPLY#*:}" ) ;;
                 esac ;;
             (run)
+                open=1
                 [[ ${ev_fate[i]} == (out|dyn) ]] && unk+=( run$'\x1f'"${ev_a[i]}" ) ;;
             (asg)
                 n=${ev_a[i]}
                 case ${ev_b[i]} in
                     ('= array'|'+= array'|'= readA') form=A ;;
-                    ('= scalar'|'= read'|'= forvar'|'= print-v'|'= fdvar') form=S ;;
+                    ('= scalar'|'= read'|'= forvar'|'= print-v') form=S ;;
+                    ('= fdvar') form=I ;;
                     (*) form=E ;;
                 esac ;;
             (arith)
-                n=${ev_a[i]} form=S
+                n=${ev_a[i]} form=I
                 [[ -n ${ev_c[i]} ]] && form=E ;;
             (pexp)
                 if [[ ${ev_b[i]} == *P* ]]; then
@@ -944,24 +1005,27 @@ zsd-an-return-derive() {
                 # no type and no value: a scalar unless the parameter exists
                 form=${${REPLY:+D}:-S} ;;
         esac
-        # a positional parameter is local, an assignment in a subshell is lost
-        [[ -n $n && $n != <-> ]] && (( ! ev_sub[i] )) || continue
-        if [[ $k != decl ]]; then
-            zsd-an-return-local $i $n
-            [[ $REPLY == local ]] && continue
-            if [[ $REPLY == maybe ]]; then
-                (( ${maybe[(Ie)$n]} )) || maybe+=( $n )
-                continue
-            fi
+        # zsh takes these back at the end of the function or of the always block, and an
+        # assignment in a subshell is lost
+        [[ -n $n && $n != (<->|argv|TRY_BLOCK_*) ]] && (( ! ev_sub[i] )) || continue
+        [[ $n == OPTIND && ${ZSD_AN_KIND[$key]} != body ]] && continue
+        # -g, -x and export change a local that exists already
+        zsd-an-return-local $i $n
+        [[ $REPLY == local ]] && continue
+        if [[ $REPLY == maybe ]]; then
+            (( ${maybe[(Ie)$n]} )) || maybe+=( $n )
+            continue
         fi
         (( ${+forms[$n]} )) || names+=( $n )
         forms[$n]+=$form
     done
 
-    # the values of a parameter that is a status code (R3)
+    # the values of a parameter that is a status code
     for (( i = 1; i <= ${#codes}; i++ )); do
-        [[ ${codes[i]} == N* ]] || continue
-        v=${codes[i][2,-1]} vals=()
+        [[ ${codes[i]} == (E|)N* ]] || continue
+        v=${codes[i]#*N} vals=() other=
+        # run-time code can assign it, and one that is not local can hold a value of the caller
+        [[ -z $open && ${#indir} -eq 0 ]] && { [[ -n ${fld[$v]} ]] || zsd-an-return-preset 0 $v } || other=1
         for j in $evs; do
             [[ ${ev_a[j]} == $v ]] && (( ! ev_sub[j] )) || continue
             # an anonymous function that declares the name has its own
@@ -973,30 +1037,24 @@ zsd-an-return-derive() {
             case ${ev_kind[j]}:${ev_b[j]}:${ev_c[j]} in
                 (decl:*:'val scalar '*) vals+=( "${${(Q)${ev_c[j]#val scalar }}:-?}" ) ;;
                 (decl:(integer*|*\ -*i*):noval) vals+=( 0 ) ;;
-                (decl:*:noval)
-                    # empty, unless an assignment always runs before each return of it
-                    for i2 in $evs; do
-                        [[ ${ev_kind[i2]} == ret && ${ev_a[i2]} == (|\")(\$|)(\{|)$v(\}|)(|\") ]] || continue
-                        for k in $evs; do
-                            [[ $k -gt $j && $k -lt $i2 && ${ev_kind[k]} == asg && ${ev_a[k]} == $v &&
-                                ${ev_path[i2]} == ${(b)ev_path[k]}* ]] && continue 2
-                        done
-                        vals+=( '?' )
-                        break
-                    done ;;
+                (decl:*:noval) zsd-an-return-preset $j $v || vals+=( '?' ) ;;
                 (asg:'= scalar':*) vals+=( "${${(Q)${ev_c[j]# }}:-?}" ) ;;
                 ((asg|arith|pexp):*) vals+=( '?' ) ;;
             esac
         done
+        # a command that gets the name can store into it: zstyle -s, getopts, a function
+        for j in $evs; do
+            [[ ${ev_kind[j]} == cmd && " ${ev_c[j]} " == *" $v "* ]] && other=1
+        done
         vals=( "${(@u)vals}" )
         if (( ${#vals} )) && [[ -z ${vals:#<->} ]]; then
-            codes[i]+=$'\x1f'"S$vals"
+            codes[i]+=$'\x1f'"S$vals"$'\x1f'$other
         elif [[ ${#vals} -eq 1 && ${vals[1]} == '$?' ]]; then
-            codes[i]+=$'\x1f'H
+            codes[i]+=$'\x1f'H$'\x1f'$other
         fi
     done
 
-    # indirect targets (R12): type, target, kind, default name
+    # indirect targets: type, target, kind, default name
     for i in $indir; do
         v=${ev_a[i]} c=scalar
         if [[ ${ev_kind[i]} == decl ]]; then
@@ -1042,12 +1100,14 @@ zsd-an-return-derive() {
         seen[i$item]=1
     done
 
-    ZSD_AN_RETURN_FALL[$key]=$fall ZSD_AN_RETURN_OUT[$key]=$out
+    (( ${#indir} )) && open=1
+    ZSD_AN_RETURN_FALL[$key]=$fall ZSD_AN_RETURN_OUT[$key]=$out ZSD_AN_RETURN_OPEN[$key]=$open
     ZSD_AN_RETURN_CODES[$key]=${(pj:\x1e:)codes} ZSD_AN_RETURN_UNK[$key]=${(pj:\x1e:)${(u)unk}}
     ZSD_AN_RETURN_CALLS[$key]=${(pj:\x1e:)${(u)calls}}
     ZSD_AN_RETURN_NAMES[$key]="$names" ZSD_AN_RETURN_MAYBE[$key]="$maybe"
     for n in $names; do
         ZSD_AN_RETURN_FORMS[$key/$n]=${forms[$n]}
+        ZSD_AN_RETURN_POOL[$n]+=${forms[$n]}
     done
 }
 
@@ -1055,9 +1115,8 @@ zsd-an-return-derive() {
 # statements outside every definition
 zsd-an-return-text() {
     local -a ev_kind ev_a ev_b ev_c ev_fate ev_sub ev_path ev_own
-    # a block: kind (top fn anon brace subsh if loop case), depth, path id, first event,
-    # owner outside. Its statement list ended in a return, so did all if-branches before,
-    # an else is there, a "{" always runs
+    # a block. kind: top fn anon brace subsh if loop case. own: the owner outside.
+    # ret: its list ended in a return, all: so did each branch before, unc: always runs
     local -a st_kind st_depth st_id st_first st_own st_ret st_all st_else st_unc st_co
     local -a chunks words rd reply match mbegin mend
     local -A fev
@@ -1086,21 +1145,28 @@ zsd-an-return-text() {
     done
 }
 
-# REPLY = kind of the parameter $1 that an entity assigns in the forms $2 (R13):
-# A array form, H associative flag, S scalar form, E element or "+=", D typed declaration
+# REPLY = kind of the parameter $1 that an entity of the file $3 assigns in the forms $2:
+# A array form, H associative flag, S scalar form, I arithmetic, E element or "+=",
+# D typed declaration. The declarations of the own file count before those of other files
 zsd-an-return-kind() {
     local -a g u
-    g=( ${(u)=ZSD_AN_RETURN_GDK[$1]} ) u=( ${(u)=ZSD_AN_RETURN_LDK[$1]} )
-    if (( ${#g} == 1 )); then
+    g=( ${(u)=ZSD_AN_RETURN_GDK[$3/$1]:-${ZSD_AN_RETURN_GDK[$1]}} )
+    u=( ${(u)=ZSD_AN_RETURN_LDK[$3/$1]:-${ZSD_AN_RETURN_LDK[$1]}} )
+    # a declaration without a type keeps the type of a special parameter
+    if (( ${#g} == 1 )) && [[ $g != scalar || -z ${ZSD_AN_RETURN_SPECIAL[$1]} ]]; then
         REPLY=$g
     elif [[ -n ${ZSD_AN_RETURN_SPECIAL[$1]} ]]; then
         REPLY=${ZSD_AN_RETURN_SPECIAL[$1]}
-    elif [[ $2 == *H* || ( $2 == *A* && "$u" == associative ) ]]; then
+    elif [[ $2 == *H* ]]; then
         REPLY=associative
     elif [[ $2 == *A* ]]; then
         REPLY=array
-    elif [[ $2 == *S* ]]; then
+        [[ "$u" == associative ]] && REPLY+=', or associative when a caller declares it'
+    elif [[ $2 == *S* || ( $2 == *I* && ${ZSD_AN_RETURN_POOL[$1]} == *S* ) ]]; then
         REPLY=scalar
+    elif [[ $2 == *I* ]]; then
+        # arithmetic makes an integer of a parameter that does not exist
+        REPLY=integer
     elif (( ${#u} == 1 )); then
         REPLY="$u, declared elsewhere"
     else
@@ -1108,7 +1174,7 @@ zsd-an-return-kind() {
     fi
 }
 
-# Once, after all scans: stdout through callees (R7) and REPLY, reply left by callees (R11)
+# Once, after all scans: stdout through callees and REPLY, reply left by callees
 zsd-an-return-close() {
     local key c ckey v cls
     local -a p
@@ -1173,6 +1239,27 @@ zsd-an-return-callees() {
     done
 }
 
+# Status 0 when a function that the entity $1 runs in its own shell can assign the
+# parameter $2 through dynamic scope
+zsd-an-return-touched() {
+    local c
+    local -a p todo
+    local -A seen
+    todo=( "$1" ) seen[$1]=1
+    while (( ${#todo} )); do
+        for c in "${(@ps:\x1e:)ZSD_AN_RETURN_CALLS[$todo[1]]}"; do
+            p=( "${(@ps:\x1f:)c}" )
+            [[ -n $p[1] && $p[3] == 0 && -z ${seen[$p[1]]} ]] || continue
+            [[ -n ${ZSD_AN_RETURN_FALL[$p[1]]} && -z ${ZSD_AN_RETURN_OPEN[$p[1]]} &&
+                " ${ZSD_AN_RETURN_NAMES[$p[1]]} ${ZSD_AN_RETURN_MAYBE[$p[1]]} " != *" $2 "* ]] || return 0
+            seen[$p[1]]=1
+            todo+=( "$p[1]" )
+        done
+        shift todo
+    done
+    return 1
+}
+
 # One row "<$2>: name (kind), ..." for the parameters $3... that the entity $1 sets
 zsd-an-return-names() {
     local key=$1 label=$2 n
@@ -1180,7 +1267,7 @@ zsd-an-return-names() {
     shift 2
     (( $# )) || return 0
     for n; do
-        zsd-an-return-kind $n "${ZSD_AN_RETURN_FORMS[$key/$n]}"
+        zsd-an-return-kind $n "${ZSD_AN_RETURN_FORMS[$key/$n]}" "${key%/*}"
         seg+=( "c:$n" "t: ($REPLY)" 't:, ' )
     done
     seg[-1]=()
@@ -1207,11 +1294,11 @@ zsd-an-return-emit() {
         text=${ZSD_AN_RETURN_BAD[$key]:-${ZSD_AN_RETURN_BAD[${key%/*}/.body.]}}
         zsd-an-row "$key" Return "t:Unknown (${text:-not analysed})"
     else
-        # explicit codes in order of first appearance, then the fall-through (R2 to R4)
+        # explicit codes in order of first appearance, then the fall-through
         seg=( 't:status: ' )
         codes=( ${(ps:\x1e:)ZSD_AN_RETURN_CODES[$key]} )
         for item in $codes; do
-            p=( "${(@ps:\x1f:)item}" )
+            p=( "${(@ps:\x1f:)${item#E}}" )
             text=${p[1][2,-1]}
             case ${p[1][1]} in
                 (L) seg+=( "c:$text" ) ;;
@@ -1220,27 +1307,31 @@ zsd-an-return-emit() {
                 (Z) seg+=( 't:non-zero status of the preceding command' ) ;;
                 (N)
                     seg+=( "c:$text" )
+                    [[ -n $p[3] ]] || zsd-an-return-touched "$key" "$text" &&
+                        text=', or a value set elsewhere' || text=
                     if [[ $p[2] == S* ]]; then
                         seg+=( 't: (' )
                         for v in ${=p[2][2,-1]}; do
                             seg+=( "c:$v" 't: or ' )
                         done
-                        seg[-1]='t:)'
+                        seg[-1]="t:$text)"
                     elif [[ $p[2] == H ]]; then
-                        seg+=( 't: (holds ' 'c:$?' 't: of the preceding command)' )
+                        seg+=( 't: (holds ' 'c:$?' "t: of the preceding command$text)" )
                     fi ;;
             esac
+            [[ $item == E* ]] && seg+=( 't: (' c:exit 't: ends the shell)' )
             seg+=( 't:, ' )
         done
         (( ${#codes} )) && seg[-1]=()
-        if (( ZSD_AN_RETURN_FALL[$key] )); then
+        if (( ${ZSD_AN_RETURN_FALL[$key]} )); then
             (( ${#codes} )) && seg+=( 't:; ' )
             seg+=( 't:status of the last command' )
-            (( ${#codes} )) && seg+=( 't: when no return runs' )
+            names=( ${${codes:#E*}:+return} ${${(M)codes:#E*}:+exit} )
+            (( ${#codes} )) && seg+=( "t: when no ${(j: or :)names} runs" )
         fi
         zsd-an-row "$key" Return "${seg[@]}"
 
-        # stdout: yes, Unknown with the causes, or no row (R7)
+        # stdout: yes, Unknown with the causes, or no row
         if [[ ${ZSD_AN_RETURN_CLASS[$key]} == yes ]]; then
             seg=( 't:stdout: yes' )
             if [[ -z ${ZSD_AN_RETURN_OUT[$key]} ]]; then
@@ -1271,19 +1362,19 @@ zsd-an-return-emit() {
             zsd-an-row "$key" Return "${seg[@]}"
         fi
 
-        # REPLY and reply, then the other names in order of first assignment (R11, R13)
+        # REPLY and reply, then the other names in order of first assignment
         names=( ${=ZSD_AN_RETURN_NAMES[$key]} )
         zsd-an-return-names "$key" result ${(M)names:#REPLY} ${(M)names:#reply}
         zsd-an-return-names "$key" sets ${names:#(REPLY|reply)}
 
-        # a local declaration exists, but not on every path to the assignment (R10)
+        # a local declaration exists, but not on every path to the assignment
         if [[ -n ${ZSD_AN_RETURN_MAYBE[$key]} ]]; then
             seg=( 't:may set: ' )
             zsd-an-return-join ${=ZSD_AN_RETURN_MAYBE[$key]}
             zsd-an-row "$key" Return "${seg[@]}" 't:; Unknown (a local declaration of the name is not on every path)'
         fi
 
-        # parameters whose name comes from an argument (R12)
+        # parameters whose name comes from an argument
         seg=()
         for item in ${(ps:\x1e:)ZSD_AN_RETURN_INDIR[$key]}; do
             p=( "${(@ps:\x1f:)item}" )
@@ -1302,7 +1393,7 @@ zsd-an-return-emit() {
             zsd-an-row "$key" Return 't:sets the parameter named by: ' "${seg[@]}"
         fi
 
-        # not assigned and not local here, but a callee in the same shell sets it (R11)
+        # not assigned and not local here, but a callee in the same shell sets it
         seg=()
         for v in REPLY reply; do
             [[ -n ${ZSD_AN_RETURN_VIA[$key/$v]} ]] && (( ! ${names[(Ie)$v]} )) || continue
