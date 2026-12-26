@@ -47,6 +47,7 @@ typeset -g DOCDIR OPT_PDF OPT_REPO OPT_BASELINE OPT_ONLY
 # definitions outside strings and here-documents: file, name word, line
 typeset -ga D_FILE D_NAME D_LINE
 # literal command words: body, word, position, 1 after builtin or command
+typeset -gA D_TOP
 typeset -ga C_KEY C_NAME C_POS C_BYP
 # every word outside comments: body US text, position
 typeset -ga T_TEXT T_POS
@@ -307,9 +308,9 @@ scan() {
     local text=$1 owner=$2 cur=$2 mode=$5
     integer bline=$3 bcol=$4
     local -a lines toks offs ow od ol
-    local chunk t nxt unq head pre pendingdef defcand delim cmd
+    local chunk t nxt unq head pre pendingdef defcand delim cmd level
     integer n i=1 j k h nt start depth=0 cmdpos=1 inarr=0 incond=0 casedepth=0 pat=0 patdepth=0 patend
-    integer casepending=0 fnkw=0 forpending=0 skipnext=0 anon=0 pendingline=0 defline=0
+    integer paren=0 casepending=0 fnkw=0 forpending=0 skipnext=0 anon=0 pendingline=0 defline=0
     integer multi cl cc pl pc off pos quoted evaldone
     lines=( "${(@f)text}" )
     n=${#lines}
@@ -393,12 +394,13 @@ scan() {
             elif [[ $t == (';;'|';&'|';|') ]]; then
                 (( casedepth > 0 )) && { pat=1; patdepth=0 }
                 cmdpos=0; pre=
-            elif [[ $t == '(' ]]; then
-                if (( forpending )); then inarr=1; else cmdpos=1; fi
-            elif [[ $t == ')' ]]; then cmdpos=0
+            elif [[ $t == '(' && -z $pendingdef ]]; then
+                if (( forpending )); then inarr=1; else cmdpos=1; (( paren++ )); fi
             elif [[ $t == '))' ]]; then cmdpos=1; forpending=0
-            elif [[ $t == '{' ]]; then
-                (( depth++ )); forpending=0
+            elif [[ $t == ('{'|'(') ]]; then
+                # a function body in braces or in parens
+                if [[ $t == '{' ]]; then level=$(( depth++ )); else level=p$(( paren++ )); fi
+                forpending=0
                 (( fnkw )) && { fnkw=0; anon=1 }
                 if [[ -n $pendingdef ]]; then
                     if [[ $mode == e ]]; then
@@ -411,16 +413,18 @@ scan() {
                         cur="N:${${(Q)pendingdef}//$MASK/#}"; ol+=( $pendingline )
                         [[ -n $mode ]] && ol[-1]=0
                     fi
-                    ow+=( "$cur" ); od+=( $(( depth - 1 )) ); pendingdef=; anon=0
+                    ow+=( "$cur" ); od+=( $level ); pendingdef=; anon=0
                 elif (( anon )); then
-                    ow+=( "$cur" ); od+=( $(( depth - 1 )) ); ol+=( 0 ); anon=0
+                    ow+=( "$cur" ); od+=( $level ); ol+=( 0 ); anon=0
                 fi
                 cmdpos=1; pre=
-            elif [[ $t == '}' ]]; then
-                (( depth-- ))
-                if (( ${#od} )) && (( od[-1] == depth )); then
+            elif [[ $t == ('}'|')') ]]; then
+                if [[ $t == '}' ]]; then level=$(( --depth )); else level=p$(( --paren )); fi
+                if (( ${#od} )) && [[ ${od[-1]} == $level ]]; then
                     if (( ol[-1] )); then
                         D_FILE+=( "$SFILE" ); D_NAME+=( "${ow[-1]#N:}" ); D_LINE+=( ${ol[-1]} )
+                        # a function inside another one is known to its own file only
+                        [[ ${ow[-2]:-$owner} == B ]] && D_TOP[$SFILE/${ow[-1]#N:}]=1
                     fi
                     ow[-1]=(); od[-1]=(); ol[-1]=()
                     cur=${ow[-1]:-$owner}
@@ -640,14 +644,14 @@ check-b() {
     integer line=0 i n prev order nchecked=0 ncallees=0 ncmd=0 nword=0 nauto=0 nfound=0
     # a known function is defined in a source or documented as autoload
     n=${#D_NAME}
-    for (( i = 1; i <= n; i++ )); do known[${D_NAME[i]}]=1; done
+    for t in ${(k)D_TOP}; do known[${t#*/}]=1; done
     for e in $E_ORDER; do
         [[ ${E_KIND[$e]} == autoload ]] && { dec ${E_PART[$e]}; known[$REPLY]=1 }
     done
     n=${#C_NAME}
     for (( i = 1; i <= n; i++ )); do
         name=${C_NAME[i]}
-        (( ${+known[$name]} )) || continue
+        (( ${+known[$name]} || ${+DEFN[${C_KEY[i]%%/*}/$name]} )) || continue
         key=${C_KEY[i]}$TAB$name
         # builtin and command never run a function
         if (( C_BYP[i] )); then byp[$key]=1
@@ -781,7 +785,8 @@ check-d() {
             # file; a definition before an autoload
             want=
             for f in ${E_FILE[$e]} ${=src[${E_FILE[$e]}]} ${SOURCES:t}; do
-                (( ${+DEFN[$f/${REPLY#*/}]} )) && { want=$f; break }
+                (( ${+D_TOP[$f/${REPLY#*/}]} )) && { want=$f; break }
+                [[ $f == ${E_FILE[$e]} ]] && (( ${+DEFN[$f/${REPLY#*/}]} )) && { want=$f; break }
             done
             [[ -z $want ]] && for f in ${E_FILE[$e]} ${SOURCES:t}; do
                 (( ${+autoent[$f/${REPLY#*/}]} )) && { want=$f; break }
