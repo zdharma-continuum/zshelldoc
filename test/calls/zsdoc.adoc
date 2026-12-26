@@ -5,7 +5,7 @@
 [cols="4,>1",options="header"]
 |===
 |File |Functions
-|xref:calls.zsh.adoc#file:calls.2e.zsh[pass:c[calls.zsh]] |73
+|xref:calls.zsh.adoc#file:calls.2e.zsh[pass:c[calls.zsh]] |74
 |===
 
 See also the xref:#index:alphabetical[alphabetical index].
@@ -70,6 +70,7 @@ include::calls.zsh.adoc[leveloffset=+1]
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-assign[``pass:c[t-eval-assign]``] |pass:c[calls.zsh] |259
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-dashes[``pass:c[t-eval-dashes]``] |pass:c[calls.zsh] |256
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-def[``pass:c[t-eval-def]``] |pass:c[calls.zsh] |141
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-unread[``pass:c[t-eval-unread]``] |pass:c[calls.zsh] |285
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-function-in-string[``pass:c[t-function-in-string]``] |pass:c[calls.zsh] |248
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-groups[``pass:c[t-groups]``] |pass:c[calls.zsh] |27
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-heredoc-fd[``pass:c[t-heredoc-fd]``] |pass:c[calls.zsh] |239

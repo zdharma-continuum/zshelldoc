@@ -281,3 +281,7 @@ t-many() {
     "m-many-${1}"
     m-many-01
 }
+# the text of this eval does not parse: the pattern holds a lone quote
+t-eval-unread() {
+    IFS=x eval "h1 ${1//[\"]/y}"
+}

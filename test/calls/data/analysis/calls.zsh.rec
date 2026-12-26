@@ -1,5 +1,5 @@
 file calls.zsh parser ''
-entity .body. body calls.zsh 1 283
+entity .body. body calls.zsh 1 287
 entity h1 function h1 6 6
 entity h2 function h2 7 7
 entity h3 function h3 8 8
@@ -73,6 +73,7 @@ entity m-many-11 function m-many-11 277 277
 entity m-many-12 function m-many-12 278 278
 entity m-many-13 function m-many-13 279 279
 entity t-many function t-many 280 283
+entity t-eval-unread function t-eval-unread 285 287
 row .body. Arguments t:none
 row .body. Return t:status:\  t:status\ of\ the\ last\ command
 row .body. Options t:none
@@ -602,3 +603,25 @@ row t-many Notes t:why\ stdout\ is\ Unknown:\  t:run-time\ command\ word t::\  c
 row t-many Options t:none
 dynamic t-many \"m-many-\$\{1\}\"
 call t-many calls.zsh m-many-01 m-many-01
+dynref t-many calls.zsh m-many-02 m-many-02 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-03 m-many-03 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-04 m-many-04 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-05 m-many-05 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-06 m-many-06 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-07 m-many-07 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-08 m-many-08 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-09 m-many-09 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-10 m-many-10 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-11 m-many-11 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-12 m-many-12 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-13 m-many-13 \"m-many-\$\{1\}\"
+defsite t-eval-unread 285 287 ''
+sig t-eval-unread t-eval-unread\ \$1
+desc t-eval-unread \#\ the\ text\ of\ this\ eval\ does\ not\ parse:\ the\ pattern\ holds\ a\ lone\ quote
+row t-eval-unread Arguments c:\$1
+row t-eval-unread Arguments t:Unknown\ \(eval\ runs\ a\ string\ built\ at\ run\ time\)
+row t-eval-unread Return t:stdout:\ Unknown
+row t-eval-unread Return t:status:\  t:status\ of\ the\ last\ command
+row t-eval-unread Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:eval
+row t-eval-unread Options t:none
+unread t-eval-unread eval

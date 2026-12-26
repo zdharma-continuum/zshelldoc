@@ -25,6 +25,7 @@ call t-precommand calls.zsh h3
 call t-precommand calls.zsh h4
 call t-bypass calls.zsh h1
 call t-bypass calls.zsh h2
+call t-prefix calls.zsh h1
 call t-prefix calls.zsh h2
 call t-not-calls calls.zsh h1
 call t-not-calls calls.zsh h2
