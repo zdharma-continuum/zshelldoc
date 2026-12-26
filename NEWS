@@ -25,3 +25,8 @@ Unreleased
   the script body and not the first function.
 * The text of a here-document no longer adds Uses, Exports, Hook and autoload
   entries.
+* The new line None lists what a function does not have. Side effects moved
+  from Return to the new field Notes.
+* The HTML pages have a filter for function names and a dark mode.
+* The PDF footer names the file and the function. Each file starts on a new
+  page.
