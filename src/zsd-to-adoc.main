@@ -142,8 +142,8 @@ adoc-load() {
 
 # adoc-summary KEY -> REPLY: summary markup; reply: description lines, an empty one separates paragraphs
 adoc-summary() {
-    local key=$1 raw text t head tail sum= p
-    local -a rest parents
+    local key=$1 raw text t head tail sum= sep p
+    local -a rest parents lines
     # 0 before the summary, 1 inside it, 2 after it
     integer state=0
 
@@ -176,7 +176,9 @@ adoc-summary() {
             [[ -n $OPT_SCOMM ]] && rest+=( "$text" ) || rest+=( "$raw" )
             continue
         fi
-        state=1
+        state=1 sep=' '
+        # a file header is a list of lines such as copyrights, not one sentence
+        [[ ${ZKIND[$key]} = body && $text != [[:blank:]]#[[:lower:]]* ]] && sep=$'\n'
         head= tail=${${text##[[:blank:]]##}%%[[:blank:]]##}
         # the sentence ends at the first "." before a blank or the line end
         while [[ $tail = (#b)([^.]#.)(*) ]]; do
@@ -195,22 +197,26 @@ adoc-summary() {
             fi
         done
         if (( state == 3 )); then
-            sum+="${sum:+ }$head"
+            sum+="${sum:+$sep}$head"
         elif (( state == 2 )); then
-            sum+="${sum:+ }$head"
+            sum+="${sum:+$sep}$head"
             tail=${tail##[[:blank:]]##}
             if [[ -n $tail ]]; then
                 [[ -n $OPT_SCOMM ]] && rest+=( "$tail" ) || rest+=( "# $tail" )
             fi
         else
-            sum+="${sum:+ }$head$tail"
+            sum+="${sum:+$sep}$head$tail"
         fi
     done
     while (( $#rest )) && [[ -z $rest[1] ]]; do shift rest; done
     while (( $#rest )) && [[ -z $rest[-1] ]]; do rest[-1]=(); done
 
     if [[ -n $sum ]]; then
-        adoc-txt $sum
+        for p in ${(f)sum}; do
+            adoc-txt $p
+            lines+=( $REPLY )
+        done
+        REPLY=${(pj: +\n:)lines}
     else
         for p in "${(@u)${(@Q)${(z)ZDEFPARENTS[$key]}}}"; do
             if [[ $p = .body. ]]; then
