@@ -66,6 +66,8 @@ PRE=( noglob 1 nocorrect 1 eval 1 exec 1 - 1 builtin 1 command 1 )
 # parsed documents: an entry id is "<enc file>:<id part>"
 typeset -ga E_ORDER
 typeset -gA E_FILE E_PART E_KIND E_SRC E_CALLS E_BY
+# bodies with eval text that zsd states it cannot parse
+typeset -gA UNREAD
 
 usage() {
     print -u2 -r -- "usage: check-docs.zsh [--pdf FILE] [--repo DIR] [--baseline FILE] [--only LIST] DOCDIR SOURCE..."
@@ -554,6 +556,9 @@ read-doc() {
                     [[ $a == $REPLY ]] || { show $cur; fail c "$REPLY: the Called by link to $t goes to the document $a.adoc" } ;;
             esac
         fi
+        if [[ $field == Calls && $l == 'Unknown callee: the text of '*eval*' does not parse before run time'* ]]; then
+            if [[ $part == .body. ]]; then UNREAD[$file/B]=1; else dec $part; UNREAD[$file/N:$REPLY]=1; fi
+        fi
         [[ $field == Source ]] || continue
         if [[ $src == (#b)(*)'[[end:'([^\]]##)']]' ]]; then
             [[ $match[2] == $cur ]] || fail e "$doc:$ln: entry $cur ends with the anchor end:$match[2]"
@@ -693,6 +698,10 @@ check-b() {
             done
         else
             who=${${pkey/%\/B//(script body)}/\/N://}
+            if (( ${+UNREAD[$pkey]} && ${#docs} < ${#scanned} )); then
+                NOTES+=( "$who: the entry states that eval text does not parse; functions without an entry there: $(( ${#scanned} - ${#docs} ))" )
+                continue
+            fi
             fail b "$who: generated entries: ${#docs}; functions that the scan finds in eval text there: ${#scanned}"
         fi
     done

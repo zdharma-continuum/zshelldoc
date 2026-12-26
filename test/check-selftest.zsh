@@ -68,6 +68,10 @@ is-at-least 5.0 && .helper
 eval "top_$x() { →other }"
 eval "print x; \
     cont_$x() { .helper }"
+
+late() {
+    eval "open_$1() { .helper; $2"
+}
 END-OF-SOURCE
 # staged, so that the status does not depend on the user's setting for untracked files
 git -C $tmp/repo add h.zsh
@@ -85,7 +89,9 @@ entry() {
     print -r -- "pass:c[Summary.]${NL}${NL}[%hardbreaks]${NL}pass:c[Calls:: in a description is no field]${NL}"
     print -r -- "[horizontal]${NL}Arguments::${NL}\`pass:c[\$1]\`"
     for t in ${=2}; do link $t; l+=( ". $REPLY" ); done
-    if (( $#l )); then print -r -- "Calls::"; print -rl -- $l; else none+=( calls ); fi
+    if (( $#l )); then print -r -- "Calls::"; print -rl -- $l
+    elif [[ $id == late ]]; then print -r -- "Calls::${NL}Unknown callee: the text of \`\`eval\`\` does not parse before run time"
+    else none+=( calls ); fi
     [[ $id == dyn ]] && print -r -- "${NL}+${NL}Unknown callee: the command word \`pass:c[\$1]\` is computed at run time"
     l=(); for t in ${=3}; do link $t; l+=( $REPLY ); done
     if (( $#l )); then print -r -- "Called by::${NL}pass:c[h.zsh]:${NL}${(pj:,\n:)l}"; else none+=( callers ); fi
@@ -134,6 +140,7 @@ fixture() {
         entry inner .2e.helper nested-outer 'pass:c[h.zsh]:35'
         entry .body..gen.1 .2192.other '' 'pass:c[h.zsh]:43'
         entry .body..gen.2 .2e.helper '' 'pass:c[h.zsh]:45'
+        entry late '' '' 'pass:c[h.zsh]:47'
         entry is-at-least '' .body. 'autoload function (loaded from $fpath, not defined in pass:c[h.zsh])'
     } > $doc
 }
@@ -202,6 +209,9 @@ expect 'a: an entry states a wrong line' a 'the entry states line 27, the first 
 
 fixture; change 'pass:c[h.zsh]:20' 'pass:c[h.zsh]:19'; mkpdf
 expect 'b: a generated entry states a wrong line' b 'eval defines the function at line 20'
+
+fixture; change 'the text of ``eval`` does not parse before run time' 'the command word is computed at run time'; mkpdf
+expect 'b: eval text that does not parse is not stated' b 'h.zsh/late: generated entries: 0; functions that the scan finds in eval text there: 1'
 
 fixture; link dyn; change "$REPLY,$NL" "$REPLY,$NL$REPLY,$NL"; mkpdf
 expect 'c: a caller is listed twice' c 'more than once'
