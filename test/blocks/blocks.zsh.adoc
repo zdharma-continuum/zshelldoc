@@ -1,0 +1,105 @@
+[[file:blocks.2e.zsh]]
+= pass:c[blocks.zsh]
+:table-caption!:
+
+blocks.zsh [options],
+in two lines
+
+.Environment variables
+[%unbreakable,cols="1,3",options="header"]
+|===
+|Name |Description
+|pass:c[FOO]
+|a second block
+|pass:c[MANPATH]
+|paths to manuals
+|pass:c[PATH]
+|paths to executables
+|===
+
+.Functions of pass:c[blocks.zsh] in source order
+[cols="5,9,>1",options="header"]
+|===
+|Function |Summary |Line
+|xref:blocks.zsh.adoc#fn:blocks.2e.zsh:.body.[Script body] |pass:c[Input of the comment block test.] |1
+|xref:blocks.zsh.adoc#fn:blocks.2e.zsh:b.5f.words[``pass:c[b_words]``] |pass:c[The words synopsis and env-vars, without a block.] |16
+|xref:blocks.zsh.adoc#fn:blocks.2e.zsh:b.5f.usage[``pass:c[b_usage]``] |pass:c[Usage: b_usage [-q\] name] |23
+|xref:blocks.zsh.adoc#fn:blocks.2e.zsh:b.5f.inline[``pass:c[b_inline]``] |pass:c[Usage: b_inline name] |26
+|===
+
+[[fn:blocks.2e.zsh:.body.]]
+== Script body
+
+[%unbreakable]
+--
+pass:c[Input of the comment block test.]
+
+[%hardbreaks]
+pass:c[Never run: parsed only. The golden output is in blocks/.]
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[blocks.zsh]:1[[end:blocks.2e.zsh:.body.]]
+--
+
+[[fn:blocks.2e.zsh:b.5f.words]]
+== pass:c[b_words]
+
+[%unbreakable]
+--
+....
+b_words
+....
+
+pass:c[The words synopsis and env-vars, without a block.]
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[blocks.zsh]:16[[end:blocks.2e.zsh:b.5f.words]]
+--
+
+[[fn:blocks.2e.zsh:b.5f.usage]]
+== pass:c[b_usage]
+
+[%unbreakable]
+--
+....
+b_usage $1
+....
+
+pass:c[Usage: b_usage [-q\] name]
+
+[%hardbreaks]
+{nbsp}{nbsp}pass:c[b_usage --all]
+pass:c[Returns:]
+{nbsp}{nbsp}pass:c[the path]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+Return::
+pass:c[stdout: yes]
+None:: explicit status, options, calls, callers
+Source:: pass:c[blocks.zsh]:23[[end:blocks.2e.zsh:b.5f.usage]]
+--
+
+[[fn:blocks.2e.zsh:b.5f.inline]]
+== pass:c[b_inline]
+
+[%unbreakable]
+--
+....
+b_inline $1
+....
+
+pass:c[Usage: b_inline name]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+Return::
+pass:c[stdout: yes]
+None:: explicit status, options, calls, callers
+Source:: pass:c[blocks.zsh]:26[[end:blocks.2e.zsh:b.5f.inline]]
+--
+

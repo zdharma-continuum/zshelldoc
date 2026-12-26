@@ -3,9 +3,9 @@ PROGRAMS = ../zsd ../zsd-transform ../zsd-detect ../zsd-analyze ../zsd-to-adoc
 # git keeps no empty directory: the golden directories hold none
 PRUNE = find zsdoc -type d -empty -delete
 
-test: selftest nested real-zsyh cross-calls calls fields autoload fallback
+test: selftest nested real-zsyh cross-calls calls fields blocks autoload fallback
 
-.PHONY: test selftest nested real-zsyh cross-calls calls fields autoload fallback clean
+.PHONY: test selftest nested real-zsyh cross-calls calls fields blocks autoload fallback clean
 # every test writes ./zsdoc
 .NOTPARALLEL:
 
@@ -85,6 +85,15 @@ fields: $(PROGRAMS) fields.zsh
 	../zsd -q fields.zsh
 	@$(PRUNE)
 	diff -r zsdoc fields
+	@echo
+
+# synopsis and env-vars blocks, and "Usage:" comments
+blocks: $(PROGRAMS) blocks.zsh
+	@echo "=== Testing: blocks.zsh ==="
+	rm -rf zsdoc
+	../zsd -q --scomm blocks.zsh
+	@$(PRUNE)
+	diff -r zsdoc blocks
 	@echo
 
 # autoload-functions/colors writes a file into zsdoc when a pass runs it

@@ -1,0 +1,5 @@
+# Usage:
+#   b_usage [-q] name
+#   b_usage --all
+# Returns:
+#   the path
