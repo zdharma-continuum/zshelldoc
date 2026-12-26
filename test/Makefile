@@ -10,10 +10,11 @@ test: selftest nested real-zsyh cross-calls calls fields blocks autoload fallbac
 .NOTPARALLEL:
 
 selftest: $(PROGRAMS)
-	@echo "=== Testing: record reader, document checker and file names ==="
+	@echo "=== Testing: record reader, document checker, file names and install ==="
 	zsh -f ../zsd-to-adoc --selftest
 	zsh -f check-selftest.zsh
 	zsh -f names.zsh
+	zsh -f install.zsh
 	@echo
 
 nested: $(PROGRAMS) nested.zsh

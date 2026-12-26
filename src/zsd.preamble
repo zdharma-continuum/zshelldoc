@@ -4,7 +4,8 @@
 # /bin/sh stage, load configuration to obtain $zsh_control_bin
 #
 
-ZERO="$0"
+# the other files are next to the program, not next to a symlink
+ZERO="$(readlink -f "$0" 2>/dev/null)" || ZERO="$0"
 ZSD_DIR="${ZERO%/*}"
 [ "$ZSD_DIR" = "${ZSD_DIR#/}" ] && ZSD_DIR="$PWD/$ZSD_DIR"
 
@@ -15,6 +16,8 @@ ZSD_DIR="${ZERO%/*}"
     ZSD_CONFIG="${ZSD_DIR}/zsd.config"
   elif [ -f "${ZSD_DIR}/../share/zshelldoc/zsd.config" ]; then
     ZSD_CONFIG="${ZSD_DIR}/../share/zshelldoc/zsd.config"
+  elif [ -f "@datadir@/zshelldoc/zsd.config" ]; then
+    ZSD_CONFIG="@datadir@/zshelldoc/zsd.config"
   elif [ -f /usr/local/share/zshelldoc/zsd.config ]; then
     ZSD_CONFIG="/usr/local/share/zshelldoc/zsd.config"
   elif [ -f /usr/share/zshelldoc/zsd.config ]; then

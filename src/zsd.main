@@ -48,6 +48,7 @@ if [[ $ZERO != */* ]]; then
         ZERO=/opt/bin/zsd
     fi
 fi
+ZERO=${ZERO:A}
 local TRANSFORM=${ZERO:h}/zsd-transform DETECT=${ZERO:h}/zsd-detect ANALYZE=${ZERO:h}/zsd-analyze TOADOC=${ZERO:h}/zsd-to-adoc
 
 if [[ -n $OPT_HELP ]]; then

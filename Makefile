@@ -34,7 +34,7 @@ test: all
 install:
 	mkdir -p $(bindir) $(datadir)/zshelldoc
 	cp $(bin_PROGRAMS) $(bindir)
-# zsd --html and --pdf look for their files in datadir as well
+# zsd looks for its config, theme and styles in datadir as well
 	sed "s|@datadir@|$$(cd $(datadir) && pwd)|" zsd > $(bindir)/zsd
 	cp zsd.config share/zsd-theme.yml share/docinfo.html $(datadir)/zshelldoc/
 
