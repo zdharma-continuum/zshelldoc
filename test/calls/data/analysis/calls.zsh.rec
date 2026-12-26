@@ -1,5 +1,5 @@
 file calls.zsh parser ''
-entity .body. body calls.zsh 1 265
+entity .body. body calls.zsh 1 283
 entity h1 function h1 6 6
 entity h2 function h2 7 7
 entity h3 function h3 8 8
@@ -59,6 +59,20 @@ entity t-eval-dashes function t-eval-dashes 256 258
 entity t-eval-assign function t-eval-assign 259 261
 entity .7b.t-brace-a.2c.t-brace-b.7d. function \{t-brace-a,t-brace-b\} 262 264
 entity always function always 265 265
+entity m-many-01 function m-many-01 267 267
+entity m-many-02 function m-many-02 268 268
+entity m-many-03 function m-many-03 269 269
+entity m-many-04 function m-many-04 270 270
+entity m-many-05 function m-many-05 271 271
+entity m-many-06 function m-many-06 272 272
+entity m-many-07 function m-many-07 273 273
+entity m-many-08 function m-many-08 274 274
+entity m-many-09 function m-many-09 275 275
+entity m-many-10 function m-many-10 276 276
+entity m-many-11 function m-many-11 277 277
+entity m-many-12 function m-many-12 278 278
+entity m-many-13 function m-many-13 279 279
+entity t-many function t-many 280 283
 row .body. Arguments t:none
 row .body. Return t:status:\  t:status\ of\ the\ last\ command
 row .body. Options t:none
@@ -513,3 +527,78 @@ row always Arguments t:none
 row always Return t:status:\  t:status\ of\ the\ last\ command
 row always Options t:none
 call always calls.zsh h1 h1
+defsite m-many-01 267 267 ''
+sig m-many-01 m-many-01
+desc m-many-01 \#\ a\ computed\ name\ with\ many\ matches\ is\ a\ reference\ to\ the\ functions\ without\ a\ caller
+row m-many-01 Arguments t:none
+row m-many-01 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-01 Options t:none
+defsite m-many-02 268 268 ''
+sig m-many-02 m-many-02
+row m-many-02 Arguments t:none
+row m-many-02 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-02 Options t:none
+defsite m-many-03 269 269 ''
+sig m-many-03 m-many-03
+row m-many-03 Arguments t:none
+row m-many-03 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-03 Options t:none
+defsite m-many-04 270 270 ''
+sig m-many-04 m-many-04
+row m-many-04 Arguments t:none
+row m-many-04 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-04 Options t:none
+defsite m-many-05 271 271 ''
+sig m-many-05 m-many-05
+row m-many-05 Arguments t:none
+row m-many-05 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-05 Options t:none
+defsite m-many-06 272 272 ''
+sig m-many-06 m-many-06
+row m-many-06 Arguments t:none
+row m-many-06 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-06 Options t:none
+defsite m-many-07 273 273 ''
+sig m-many-07 m-many-07
+row m-many-07 Arguments t:none
+row m-many-07 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-07 Options t:none
+defsite m-many-08 274 274 ''
+sig m-many-08 m-many-08
+row m-many-08 Arguments t:none
+row m-many-08 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-08 Options t:none
+defsite m-many-09 275 275 ''
+sig m-many-09 m-many-09
+row m-many-09 Arguments t:none
+row m-many-09 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-09 Options t:none
+defsite m-many-10 276 276 ''
+sig m-many-10 m-many-10
+row m-many-10 Arguments t:none
+row m-many-10 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-10 Options t:none
+defsite m-many-11 277 277 ''
+sig m-many-11 m-many-11
+row m-many-11 Arguments t:none
+row m-many-11 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-11 Options t:none
+defsite m-many-12 278 278 ''
+sig m-many-12 m-many-12
+row m-many-12 Arguments t:none
+row m-many-12 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-12 Options t:none
+defsite m-many-13 279 279 ''
+sig m-many-13 m-many-13
+row m-many-13 Arguments t:none
+row m-many-13 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-13 Options t:none
+defsite t-many 280 283 ''
+sig t-many t-many\ \$1
+row t-many Arguments c:\$1
+row t-many Return t:stdout:\ Unknown
+row t-many Return t:status:\  t:status\ of\ the\ last\ command
+row t-many Notes t:why\ stdout\ is\ Unknown:\  t:run-time\ command\ word t::\  c:\"m-many-\$\{1\}\"
+row t-many Options t:none
+dynamic t-many \"m-many-\$\{1\}\"
+call t-many calls.zsh m-many-01 m-many-01

@@ -1595,7 +1595,7 @@ Referenced by::
 passed by name in: xref:fields.zsh.adoc#fn:fields.2e.zsh:.body.[Script body]
 Hook:: ``pass:c[precmd chpwd]``
 Environment:: ``pass:c[C1]``, ``pass:c[C2]``
-None:: arguments, explicit status, options, calls, callers
+None:: arguments, explicit status, options, calls, direct callers
 Source:: pass:c[fields.zsh]:117[[end:fields.2e.zsh:c.5f.reads]]
 --
 

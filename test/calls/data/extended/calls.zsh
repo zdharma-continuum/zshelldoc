@@ -263,3 +263,21 @@ function {t-brace-a,t-brace-b}() {
     h1
 }
 always() { h1 }
+# a computed name with many matches is a reference to the functions without a caller
+m-many-01() { : }
+m-many-02() { : }
+m-many-03() { : }
+m-many-04() { : }
+m-many-05() { : }
+m-many-06() { : }
+m-many-07() { : }
+m-many-08() { : }
+m-many-09() { : }
+m-many-10() { : }
+m-many-11() { : }
+m-many-12() { : }
+m-many-13() { : }
+t-many() {
+    "m-many-${1}"
+    m-many-01
+}

@@ -68,6 +68,20 @@ Documentation automatically generated with `zshelldoc'
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-assign[``pass:c[t-eval-assign]``] |No header comment. |259
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:.7b.t-brace-a.2c.t-brace-b.7d.[``pass:c[{t-brace-a,t-brace-b}]``] |No header comment. |262
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:always[``pass:c[always]``] |No header comment. |265
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-01[``pass:c[m-many-01]``] |pass:c[a computed name with many matches is a reference to the functions without a caller] |267
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-02[``pass:c[m-many-02]``] |No header comment. |268
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-03[``pass:c[m-many-03]``] |No header comment. |269
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-04[``pass:c[m-many-04]``] |No header comment. |270
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-05[``pass:c[m-many-05]``] |No header comment. |271
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-06[``pass:c[m-many-06]``] |No header comment. |272
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-07[``pass:c[m-many-07]``] |No header comment. |273
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-08[``pass:c[m-many-08]``] |No header comment. |274
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-09[``pass:c[m-many-09]``] |No header comment. |275
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-10[``pass:c[m-many-10]``] |No header comment. |276
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-11[``pass:c[m-many-11]``] |No header comment. |277
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-12[``pass:c[m-many-12]``] |No header comment. |278
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-13[``pass:c[m-many-13]``] |No header comment. |279
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-many[``pass:c[t-many]``] |No header comment. |280
 |===
 
 [[fn:calls.2e.zsh:.body.]]
@@ -1425,5 +1439,243 @@ Calls::
 . xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``]
 None:: arguments, explicit status, options, callers
 Source:: pass:c[calls.zsh]:265[[end:calls.2e.zsh:always]]
+--
+
+[[fn:calls.2e.zsh:m-many-01]]
+== pass:c[m-many-01]
+
+[%unbreakable]
+--
+....
+m-many-01
+....
+
+pass:c[a computed name with many matches is a reference to the functions without a caller]
+
+[horizontal]
+Called by::
+pass:c[calls.zsh]:
+xref:calls.zsh.adoc#fn:calls.2e.zsh:t-many[``pass:c[t-many]``]
+None:: arguments, explicit status, options, calls
+Source:: pass:c[calls.zsh]:267[[end:calls.2e.zsh:m-many-01]]
+--
+
+[[fn:calls.2e.zsh:m-many-02]]
+== pass:c[m-many-02]
+
+[%unbreakable]
+--
+....
+m-many-02
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[calls.zsh]:268[[end:calls.2e.zsh:m-many-02]]
+--
+
+[[fn:calls.2e.zsh:m-many-03]]
+== pass:c[m-many-03]
+
+[%unbreakable]
+--
+....
+m-many-03
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[calls.zsh]:269[[end:calls.2e.zsh:m-many-03]]
+--
+
+[[fn:calls.2e.zsh:m-many-04]]
+== pass:c[m-many-04]
+
+[%unbreakable]
+--
+....
+m-many-04
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[calls.zsh]:270[[end:calls.2e.zsh:m-many-04]]
+--
+
+[[fn:calls.2e.zsh:m-many-05]]
+== pass:c[m-many-05]
+
+[%unbreakable]
+--
+....
+m-many-05
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[calls.zsh]:271[[end:calls.2e.zsh:m-many-05]]
+--
+
+[[fn:calls.2e.zsh:m-many-06]]
+== pass:c[m-many-06]
+
+[%unbreakable]
+--
+....
+m-many-06
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[calls.zsh]:272[[end:calls.2e.zsh:m-many-06]]
+--
+
+[[fn:calls.2e.zsh:m-many-07]]
+== pass:c[m-many-07]
+
+[%unbreakable]
+--
+....
+m-many-07
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[calls.zsh]:273[[end:calls.2e.zsh:m-many-07]]
+--
+
+[[fn:calls.2e.zsh:m-many-08]]
+== pass:c[m-many-08]
+
+[%unbreakable]
+--
+....
+m-many-08
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[calls.zsh]:274[[end:calls.2e.zsh:m-many-08]]
+--
+
+[[fn:calls.2e.zsh:m-many-09]]
+== pass:c[m-many-09]
+
+[%unbreakable]
+--
+....
+m-many-09
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[calls.zsh]:275[[end:calls.2e.zsh:m-many-09]]
+--
+
+[[fn:calls.2e.zsh:m-many-10]]
+== pass:c[m-many-10]
+
+[%unbreakable]
+--
+....
+m-many-10
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[calls.zsh]:276[[end:calls.2e.zsh:m-many-10]]
+--
+
+[[fn:calls.2e.zsh:m-many-11]]
+== pass:c[m-many-11]
+
+[%unbreakable]
+--
+....
+m-many-11
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[calls.zsh]:277[[end:calls.2e.zsh:m-many-11]]
+--
+
+[[fn:calls.2e.zsh:m-many-12]]
+== pass:c[m-many-12]
+
+[%unbreakable]
+--
+....
+m-many-12
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[calls.zsh]:278[[end:calls.2e.zsh:m-many-12]]
+--
+
+[[fn:calls.2e.zsh:m-many-13]]
+== pass:c[m-many-13]
+
+[%unbreakable]
+--
+....
+m-many-13
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[calls.zsh]:279[[end:calls.2e.zsh:m-many-13]]
+--
+
+[[fn:calls.2e.zsh:t-many]]
+== pass:c[t-many]
+
+[%unbreakable]
+--
+....
+t-many $1
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+Return::
+pass:c[stdout: Unknown]
+Calls::
+. xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-01[``pass:c[m-many-01]``]
+
++
+Unknown callee: the command word ``pass:c["m-many-${1}"]`` is computed at run time
+Notes::
+pass:c[why stdout is Unknown: run-time command word: ]``pass:c["m-many-${1}"]``
+None:: explicit status, options, callers
+Source:: pass:c[calls.zsh]:280[[end:calls.2e.zsh:t-many]]
 --
 

@@ -454,7 +454,7 @@ passed by name in: xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.body.[Script bod
 Hook:: ``pass:c[preexec]``
 Notes::
 pass:c[sets: ]``pass:c[_ZSH_HIGHLIGHT_PRIOR_BUFFER]``pass:c[ (scalar), ]``pass:c[_ZSH_HIGHLIGHT_PRIOR_CURSOR]``pass:c[ (integer)]
-None:: arguments, explicit status, options, calls, callers
+None:: arguments, explicit status, options, calls, direct callers
 Source:: pass:c[real-zsyh.zsh]:398[[end:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.preexec.5f.hook]]
 --
 

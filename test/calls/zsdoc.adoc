@@ -5,7 +5,7 @@
 [cols="4,>1",options="header"]
 |===
 |File |Functions
-|xref:calls.zsh.adoc#file:calls.2e.zsh[pass:c[calls.zsh]] |59
+|xref:calls.zsh.adoc#file:calls.2e.zsh[pass:c[calls.zsh]] |73
 |===
 
 See also the xref:#index:alphabetical[alphabetical index].
@@ -35,6 +35,19 @@ include::calls.zsh.adoc[leveloffset=+1]
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:.2d.h.5f.dash[``pass:c[-h_dash]``] |pass:c[calls.zsh] |15
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:inner1[``pass:c[inner1]``] |pass:c[calls.zsh] |120
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:inner2[``pass:c[inner2]``] |pass:c[calls.zsh] |124
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-01[``pass:c[m-many-01]``] |pass:c[calls.zsh] |267
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-02[``pass:c[m-many-02]``] |pass:c[calls.zsh] |268
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-03[``pass:c[m-many-03]``] |pass:c[calls.zsh] |269
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-04[``pass:c[m-many-04]``] |pass:c[calls.zsh] |270
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-05[``pass:c[m-many-05]``] |pass:c[calls.zsh] |271
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-06[``pass:c[m-many-06]``] |pass:c[calls.zsh] |272
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-07[``pass:c[m-many-07]``] |pass:c[calls.zsh] |273
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-08[``pass:c[m-many-08]``] |pass:c[calls.zsh] |274
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-09[``pass:c[m-many-09]``] |pass:c[calls.zsh] |275
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-10[``pass:c[m-many-10]``] |pass:c[calls.zsh] |276
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-11[``pass:c[m-many-11]``] |pass:c[calls.zsh] |277
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-12[``pass:c[m-many-12]``] |pass:c[calls.zsh] |278
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-13[``pass:c[m-many-13]``] |pass:c[calls.zsh] |279
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-altsyntax[``pass:c[t-altsyntax]``] |pass:c[calls.zsh] |42
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-always-anon[``pass:c[t-always-anon]``] |pass:c[calls.zsh] |178
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-arith-in-subst[``pass:c[t-arith-in-subst]``] |pass:c[calls.zsh] |245
@@ -61,6 +74,7 @@ include::calls.zsh.adoc[leveloffset=+1]
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-groups[``pass:c[t-groups]``] |pass:c[calls.zsh] |27
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-heredoc-fd[``pass:c[t-heredoc-fd]``] |pass:c[calls.zsh] |239
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-heredoc-subst[``pass:c[t-heredoc-subst]``] |pass:c[calls.zsh] |111
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-many[``pass:c[t-many]``] |pass:c[calls.zsh] |280
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-math-with-subst[``pass:c[t-math-with-subst]``] |pass:c[calls.zsh] |170
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-multiline-subst[``pass:c[t-multiline-subst]``] |pass:c[calls.zsh] |151
 |xref:calls.zsh.adoc#fn:calls.2e.zsh:t-nested[``pass:c[t-nested]``] |pass:c[calls.zsh] |119

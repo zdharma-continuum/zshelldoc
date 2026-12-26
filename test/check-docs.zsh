@@ -533,7 +533,7 @@ read-doc() {
                         (( ${+E_CALLS[$cur]} )) && fail c "$doc: entry $cur lists calls and states that there are none"
                         E_CALLS[$cur]=
                     }
-                    [[ ", ${l#None:: }," == *', callers,'* ]] && {
+                    [[ ", ${l#None:: }," == *', '(direct |)'callers,'* ]] && {
                         (( ${+E_BY[$cur]} )) && fail c "$doc: entry $cur lists callers and states that there are none"
                         E_BY[$cur]=
                     } ;;
