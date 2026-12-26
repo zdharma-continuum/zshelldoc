@@ -21,3 +21,7 @@ Unreleased
 * zsdoc/data has the new directories analysis and calls-legacy. It no longer
   has call_tree.zsd, rev_call_tree.zsd and trees.
 * New test/check-docs.zsh checks the documents against the sources.
+* A comment at the top of a file, with an empty line after it, now describes
+  the script body and not the first function.
+* The text of a here-document no longer adds Uses, Exports, Hook and autoload
+  entries.

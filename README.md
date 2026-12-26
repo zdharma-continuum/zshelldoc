@@ -157,11 +157,11 @@ gem install asciidoctor asciidoctor-pdf
 ```
 
 `zsd` runs `asciidoctor` and `asciidoctor-pdf` from `PATH`. Set `ZSD_ASCIIDOCTOR` or `ZSD_ASCIIDOCTOR_PDF` to run
-another program. `zsd` stops with an error on any Asciidoctor message.
+another program. `zsd` stops with an error on an Asciidoctor message. Characters that no PDF font has give only a
+warning.
 
 The theme keeps each entry on one PDF page. To build a PDF without `zsd --pdf`, pass the theme to `asciidoctor-pdf` with
-`-a pdf-themesdir=share -a pdf-theme=zsd`. An entry that is longer than a page splits without a message. Check e of
-`test/check-docs.zsh` finds it.
+`-a pdf-themesdir=share -a pdf-theme=zsd`. `zsd --pdf` names each entry that is longer than a page.
 
 The PDF theme is `share/zsd-theme.yml`. The HTML styles are in `share/docinfo.html`. `zsd` looks for both in `share`
 next to the `zsd` program, then in `../share/zshelldoc`, in the `datadir` of `make install`, in
@@ -234,7 +234,10 @@ is 0 for success, 1 for a failed check and 2 for a usage error.
 
 Here are a few rules helping to use `Zshelldoc` in your project:
 
-1. Write function comments before the function. Empty lines between comments and functions are allowed.
+1. Write function comments before the function. Empty lines between comments and functions are allowed. A comment at the
+   top of the file with an empty line after it describes the file. `zsd` shows its first paragraph at `Script body`.
+
+1. A file can call a function of another file. A function inside another function is known to its own file only.
 
 1. If you use special comments, e.g., `vim` (or `emacs-origami`) folds, you can ignore these lines with `--cignore` (see
    [Usage](#usage)). Quote the pattern, for example `--cignore '\#*FUNCTION:*{{{*'`.
