@@ -28,6 +28,30 @@ local MATCH
 local buf=${1:-$BUFFER}
 local cursor=${2:-$CURSOR}
 
+# the lexer does not know here-documents: empty their lines, the text is no code
+if [[ $buf = *'<<'* ]]; then
+    local -a lines before tokens
+    local delim
+    integer l k n end
+    lines=("${(@f)buf}")
+    for ((l=1; l<=${#lines}; l++ )); do
+        [[ ${lines[l]} = *'<<'(-|)[[:blank:]]#[^\<[:blank:]]* ]] || continue
+        # a "<<" in a string, a comment or arithmetic adds no "<<" word
+        before=(${(Z+cn+)${(F)lines[1,l-1]}}) tokens=(${(Z+cn+)${(F)lines[1,l]}})
+        n=${#${(M)before:#([0-9]|)('<<'|'<<-')}} end=$l
+        for ((k=1; k<${#tokens}; k++ )); do
+            [[ ${tokens[k]} = ([0-9]|)('<<'|'<<-') ]] && (( n -- <= 0 )) || continue
+            delim=${(Q)tokens[k+1]}
+            while (( ++ end <= ${#lines} )); do
+                [[ ${lines[end]} = $delim || ( ${tokens[k]} = *- && ${lines[end]##$'\t'##} = $delim ) ]] && break
+                lines[end]=
+            done
+        done
+        l=$end
+    done
+    buf=${(F)lines}
+fi
+
 ZSD_PB_WORDS=(${(Z+cn+)buf})
 ZSD_PB_SPACES=()
 ZSD_PB_WORDS_BEGINNINGS=()
