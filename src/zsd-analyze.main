@@ -74,6 +74,7 @@
 typeset -ga ZSD_AN_FILES ZSD_AN_ENTITIES ZSD_AN_HDOC ZSD_AN_HSUB ZSD_AN_WORDS
 typeset -gA ZSD_AN_KIND ZSD_AN_NAME ZSD_AN_LINE ZSD_AN_END ZSD_AN_TEXT ZSD_AN_DESC
 typeset -gA ZSD_AN_CALLS ZSD_AN_FILETEXT
+typeset -ga ZSD_AN_WIDE
 
 # core only
 typeset -ga ZSD_AN_CLINE ZSD_AN_DTL ZSD_AN_TL
@@ -298,7 +299,8 @@ zsd-an-record() {
 }
 
 # Known functions that the run-time command word $3 can name: each expansion in it
-# stands for any text. Below 4 literal characters or above 12 matches it says nothing
+# stands for any text. Below 4 literal characters it says nothing. Above 12 matches it can
+# be the prefix of the whole project: only functions without a caller keep the reference
 zsd-an-dynref() {
     local file=$1 owners=$2 w=${(Q)3} name pat
     local -a segs hits match mbegin mend
@@ -314,10 +316,13 @@ zsd-an-dynref() {
     for name in "${(@ko)ZSD_AN_ISKNOWN}"; do
         [[ $name == ${~pat} ]] && hits+=( "$name" )
     done
-    (( ${#hits} >= 1 && ${#hits} <= 12 )) || return
     for name in "${hits[@]}"; do
-        zsd-an-known "$name" $file &&
+        zsd-an-known "$name" $file || continue
+        if (( ${#hits} > 12 )); then
+            ZSD_AN_WIDE+=( $file "$owners" "$REPLY" "$name" "$3" )
+        else
             zsd-an-record $file "$owners" dynref "${REPLY%/*}" "${REPLY##*/}" "$name" "$3"
+        fi
     done
 }
 
@@ -968,6 +973,15 @@ zsd-an-main() {
         zsd-an-finish && ret=0
     } always {
         command rm -f $ZSD_AN_TMP/__zsd_f $ZSD_AN_TMP/err
+        local -A called
+        local file owners key word
+        for key in "${(@Q)${(z)ZSD_AN_CALLS}}"; do
+            called[$key]=1
+        done
+        for file owners key name word in "${ZSD_AN_WIDE[@]}"; do
+            (( ${+called[$key]} )) ||
+                zsd-an-record $file "$owners" dynref "${key%/*}" "${key##*/}" "$name" "$word"
+        done
         command rmdir $ZSD_AN_TMP
     }
     [[ -n $OPT_VERBOSE ]] && printf "${blue}==>${off} Analysis took %.1f s\n" $(( EPOCHREALTIME - t0 ))
