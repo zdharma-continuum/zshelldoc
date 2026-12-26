@@ -6,22 +6,28 @@
 # the entity, writes the rows and the signature and takes the comment lines it used.
 #
 # ZSD_AN_ARGS_F, the facts of the entity in work. P = a number, "@", "*" or "#" (count):
-#   [bef/P]       1: P is read before any change of the argument list
-#   [aft/P]       the first change that a read of P follows, as the row shows it
+#   [bef/P]       1: P is read where the argument list can be unchanged
+#   [aft/P]       the first change that a read of P can follow, as the row shows it
 #   [name/P]      parameters that take P in an assignment, each followed by NUL
 #   [nameaft/P]   1: the first of them is assigned after the change
 #   [nameword/P]  the word assigned to the first of them when it is not the whole list
 #   [def/P]       default words, each followed by NUL        [sdef/P]     1: one stands before any change
 #   [pasg/P]      1: P names a parameter that the entity assigns
 #   [doc/P]       text of the header comment for P
-#   [chg]         first shift, set, argv= or zparseopts -D   [nchg]       first N= before it
 #   [loop]        1: a loop body shifts the arguments
-#   [pch/N]       N= when it stands before [chg]
 #   [opts]        option names of zparseopts, each followed by NUL
 #   [eval]        1: eval runs run-time text that sees the arguments
 #   [unk]         names of "shift NAME" with no declaration in reach, each followed by NUL
+#
+# ZSD_AN_ARGS_S, the changes on the way to the line in work: [chg] a shift, set, argv= or
+# zparseopts -D, [nchg] the first N= before it, [pch/N] that N=. The value is "=" and the
+# change when it always runs before the line, "?" and the change when it runs on some ways
+#
+# b* arrays, one element per open block: kind (if case arm loop subsh group cgroup, the last
+# one runs on a condition), depth, state at its start, joined states at the ends of its
+# branches ("-" none, else "+" and the state), 1 when one of the branches always runs
 
-typeset -gA ZSD_AN_ARGS_SEP ZSD_AN_ARGS_DECL ZSD_AN_ARGS_BODY ZSD_AN_ARGS_F
+typeset -gA ZSD_AN_ARGS_SEP ZSD_AN_ARGS_DECL ZSD_AN_ARGS_BODY ZSD_AN_ARGS_F ZSD_AN_ARGS_S
 typeset -ga ZSD_AN_ARGS_RP ZSD_AN_ARGS_RT ZSD_AN_ARGS_RF ZSD_AN_ARGS_RD
 typeset -g ZSD_AN_ARGS_HINT ZSD_AN_ARGS_REF ZSD_AN_ARGS_REDIR
 
@@ -31,9 +37,8 @@ ZSD_AN_ARGS_SEP=( ';' 1 '&&' 1 '||' 1 '|' 1 '|&' 1 '&' 1 '&|' 1 '&!' 1 '(' 1 ')'
     coproc 1 always 1 )
 # commands whose words can be assignments
 ZSD_AN_ARGS_DECL=( local 1 typeset 1 declare 1 readonly 1 private 1 export 1 integer 1 float 1 )
-# Patterns for $~NAME: a backslash before "$" or "{" stays a backslash there, so they
-# stand in brackets. Only a logical line that matches HINT can hold a read, a change or
-# an eval; only a word that matches REF can expand a positional parameter
+# for $~NAME, where a backslash before "$" or "{" stays a backslash: brackets instead.
+# HINT matches all lines with a read, a change or an eval, REF all words with a read
 ZSD_AN_ARGS_HINT='*([$]|shift|set|zparseopts|getopts|eval|for|select|argv|ARGC|[0-9](+|)=)*'
 ZSD_AN_ARGS_REF='*[$]([0-9@*#=~^+]|argv|ARGC|[{]([(][^)]#[)]|)[#+^=~]#([0-9@*}]|argv|ARGC))*'
 ZSD_AN_ARGS_REDIR='(|[0-9]##|[{][[:IDENT:]]##[}])[<>&][<>&|!-]#'
@@ -265,31 +270,121 @@ zsd-an-args-refs() {
 }
 
 # Record a read of the parameter $1 ($2 = form, $3 = default word). REPLY = its key.
-# Status 0: before any change, 1: after a change, 2: $0, never an argument.
+# Status 0: the list can be unchanged, 1: after a change, 2: $0, never an argument.
 # N=value replaces only $N, so it marks $N and the list, not the other numbers
 zsd-an-args-read() {
     local p=$1 mark
     if [[ $p == <-> ]]; then
         p=$(( 10#$p ))
         (( p )) || return 2
-        mark=${ZSD_AN_ARGS_F[pch/$p]:-${ZSD_AN_ARGS_F[chg]}}
-    elif [[ $p == '#' ]]; then
-        mark=${ZSD_AN_ARGS_F[chg]}
-    else
-        mark=${ZSD_AN_ARGS_F[nchg]:-${ZSD_AN_ARGS_F[chg]}}
+        mark=${ZSD_AN_ARGS_S[pch/$p]}
+    elif [[ $p != '#' ]]; then
+        mark=${ZSD_AN_ARGS_S[nchg]}
     fi
+    # a sure N= counts, a possible one only without another change
+    [[ $mark == \=* ]] || mark=${ZSD_AN_ARGS_S[chg]:-$mark}
     REPLY=$p
     if [[ $2 == passign ]]; then
         ZSD_AN_ARGS_F[pasg/$p]=1
     elif [[ $2 == default && $p == <-> ]]; then
         [[ $'\0'${ZSD_AN_ARGS_F[def/$p]} == *$'\0'"$3"$'\0'* ]] || ZSD_AN_ARGS_F[def/$p]+=$3$'\0'
-        [[ -z $mark ]] && ZSD_AN_ARGS_F[sdef/$p]=1
+        [[ $mark == \=* ]] || ZSD_AN_ARGS_F[sdef/$p]=1
     fi
-    if [[ -n $mark ]]; then
-        : ${ZSD_AN_ARGS_F[aft/$p]:=$mark}
-        return 1
-    fi
+    [[ -n $mark ]] && : ${ZSD_AN_ARGS_F[aft/$p]:=${mark[2,-1]}}
+    [[ $mark == \=* ]] && return 1
     ZSD_AN_ARGS_F[bef/$p]=1
+}
+
+zsd-an-args-save() {
+    REPLY=${(pj:\0:)${(@kv)ZSD_AN_ARGS_S}}
+}
+
+zsd-an-args-load() {
+    ZSD_AN_ARGS_S=( ${(ps:\0:)1} )
+}
+
+# Two ways meet: the running one and the one with the saved state $1
+zsd-an-args-join() {
+    local k
+    local -A o
+    o=( ${(ps:\0:)1} )
+    for k in ${(ku)ZSD_AN_ARGS_S} ${(k)o}; do
+        [[ ${ZSD_AN_ARGS_S[$k]} == \=* && ${o[$k]} == \=* ]] ||
+            ZSD_AN_ARGS_S[$k]="?${${ZSD_AN_ARGS_S[$k]:-${o[$k]}}[2,-1]}"
+    done
+}
+
+# Open a block of the kind $1
+zsd-an-args-open() {
+    zsd-an-args-save
+    bk+=( $1 ) bd+=( $depth ) bs+=( "$REPLY" ) bm+=( - ) bx+=( 0 )
+}
+
+# A branch of the innermost block ends. The next one starts like the block
+zsd-an-args-branch() {
+    if (( ! dead )); then
+        [[ ${bm[-1]} == - ]] || zsd-an-args-join "${bm[-1][2,-1]}"
+        zsd-an-args-save
+        bm[-1]=+$REPLY
+    fi
+    zsd-an-args-load "${bs[-1]}"
+}
+
+# The first word of the line starts a branch or ends a block. dead = 1: no way leads on
+zsd-an-args-block() {
+    local first=${toks[1]} fork=${(M)toks[2]:#(\||\|\&|\&|\&\!|\&\|)}
+    case $first in
+        ('(')
+            [[ ${bk[-1]} == (case|arm) && $n -gt 1 && $depth -eq $(( bd[-1] + 1 )) ]] || return
+            if [[ ${bk[-1]} == arm ]]; then
+                zsd-an-args-save
+                first=$REPLY
+                zsd-an-args-branch
+                # ";&" and ";|" go on in this arm
+                [[ ${words[c-1]} == *$'\0;'[\&\|] ]] && zsd-an-args-join "$first"
+            fi
+            bk[-1]=arm dead=0
+            [[ ${toks[2]} == '*' ]] && bx[-1]=1
+            return
+            ;;
+        (then)
+            # after "elif" the block is open
+            [[ ${bk[-1]} == if && $depth -eq ${bd[-1]} ]] || zsd-an-args-open if
+            return
+            ;;
+        (elif|else)
+            zsd-an-args-branch
+            dead=0
+            [[ $first == else ]] && bx[-1]=1
+            return
+            ;;
+        (fi|esac)
+            zsd-an-args-branch
+            dead=0
+            if [[ -n $fork ]]; then
+                :
+            elif [[ ${bm[-1]} == - ]]; then
+                dead=${bx[-1]}
+            elif (( bx[-1] )); then
+                zsd-an-args-load "${bm[-1][2,-1]}"
+            else
+                zsd-an-args-join "${bm[-1][2,-1]}"
+            fi
+            ;;
+        (done|'}'|')')
+            # what runs in another shell or ends in a return does not reach the next line
+            if [[ $first == ')' || -n $fork || ( $dead -eq 1 && ${bk[-1]} != group ) ]]; then
+                zsd-an-args-load "${bs[-1]}"
+                dead=0
+            elif [[ ${bk[-1]} != group ]]; then
+                zsd-an-args-join "${bs[-1]}"
+            fi
+            ;;
+        (*)
+            return
+            ;;
+    esac
+    bk[-1]=() bd[-1]=() bs[-1]=() bm[-1]=() bx[-1]=()
 }
 
 # reply = name and kind (a: array, s: other) of every parameter that the given logical
@@ -334,12 +429,13 @@ zsd-an-args-decl() {
 # anonymous function is another scope; the words after its closing brace are read here
 zsd-an-args-walk() {
     local key=$1 tok cmd name val asg aval aname skip pk a
-    local -a words hsub toks args opts open match mbegin mend reply chunks
+    local -a words hsub toks args opts open match mbegin mend reply chunks bk bd bs bm bx
     local -A decl
-    local REPLY
+    local REPLY line0
     integer c k j i n nc anon=0 cmdpos pat redir pend ph hidden=0 aarr aft depth hdepth loop=0
+    integer dead=0 chain maybe
 
-    ZSD_AN_ARGS_F=()
+    ZSD_AN_ARGS_F=() ZSD_AN_ARGS_S=()
     zsd-an-chunks "${ZSD_AN_TEXT[$key]}"
     chunks=( "${reply[@]}" )
     words=( "${ZSD_AN_WORDS[@]}" ) hsub=( "${ZSD_AN_HSUB[@]}" )
@@ -356,14 +452,22 @@ zsd-an-args-walk() {
         if (( hidden )) && { (( depth < hdepth )) || [[ $depth -eq $hdepth && $n -gt 1 && ${toks[1]} == '(' ]] }; then
             hidden=0
         fi
+        # the next definition of the name starts with the call arguments again
+        [[ ${toks[2]} == __zsdB__ ]] && ZSD_AN_ARGS_S=() hidden=0 dead=0
         # a line that starts with "}" closes a block
         if [[ ${toks[1]} == '}' ]] && (( ${#open} )); then
-            (( anon -= open[-1] ))
+            i=${open[-1]}
+            (( anon -= i ))
             open[-1]=()
             k=2 cmdpos=0
+            (( anon + i )) || zsd-an-args-block
+        elif (( ! anon )); then
+            zsd-an-args-block
         fi
         if (( ! anon )) && [[ ${words[c]} == $~ZSD_AN_ARGS_HINT || -n ${hsub[c]} ]]; then
-            pat=0 redir=0 pend=0 cmd= skip= aname=
+            pat=0 redir=0 pend=0 cmd= skip= aname= chain=0 maybe=0
+            zsd-an-args-save
+            line0=$REPLY
             # a line that starts with "(" and goes on is the pattern of a case arm
             if [[ $k -eq 1 && $n -gt 1 && ${toks[1]} == '(' ]]; then
                 pat=1 k=2
@@ -392,6 +496,7 @@ zsd-an-args-walk() {
                     fi
                 elif (( ${+ZSD_AN_ARGS_SEP[$tok]} )); then
                     cmdpos=1 cmd=
+                    [[ $tok == ('&&'|'||') ]] && chain=1
                 elif (( redir )); then
                     redir=0
                 elif [[ $tok == $~ZSD_AN_ARGS_REDIR ]]; then
@@ -432,7 +537,7 @@ zsd-an-args-walk() {
                             (( k < n )) && [[ -z ${(M)toks[k+1,-1]:#(in|*[^[:IDENT:]]*)} ]] &&
                                 zsd-an-args-read @
                             ;;
-                        (shift|set|zparseopts|getopts|eval)
+                        (shift|set|zparseopts|getopts|eval|emulate)
                             args=()
                             for (( j = k + 1; j <= n; j++ )); do
                                 a=${toks[j]}
@@ -511,13 +616,22 @@ zsd-an-args-walk() {
                                     # without words of its own it parses the arguments
                                     (( ${#args} == 2 )) && zsd-an-args-read @
                                     ;;
-                                (eval)
+                                (eval|emulate)
+                                    # emulate SHELL -c TEXT runs the text in place as well
+                                    i=${args[(ie)-c]}
+                                    [[ $tok == emulate ]] && args=( "${(@)args[i+1,-1]}" ) a=${args[1]} || i=0
                                     # text that defines a function runs later, with other arguments
                                     if (( ! hidden )) &&
                                         [[ ${${a##[\"\']#}##[[:space:]]#} != (function[[:blank:]]*|[^[:space:]=]##\(\)*) ]]; then
-                                        for a in "${args[@]}"; do
-                                            zsd-an-args-mask "$a"
-                                            [[ $REPLY == *[\$\`]* ]] && ZSD_AN_ARGS_F[eval]=1
+                                        for (( i++, j = 1; j <= ${#args}; i++, j++ )); do
+                                            zsd-an-args-mask "${args[j]}"
+                                            if [[ $REPLY == *[\$\`]* ]]; then
+                                                ZSD_AN_ARGS_F[eval]=1
+                                            elif [[ ${args[j]} != *(\(\)|function[[:blank:]])* ]]; then
+                                                # literal text runs in place. shortcut: not read when it
+                                                # defines a function, walk its scopes when a file needs it
+                                                toks[k+i]=${(Q)args[j]}
+                                            fi
                                         done
                                     fi
                                     ;;
@@ -558,6 +672,8 @@ zsd-an-args-walk() {
                 zsd-an-args-change "$pk"
                 (( ph >= 0 )) && hidden=$ph hdepth=$depth
             fi
+            # a change after "&&" or "||" does not always run
+            (( maybe )) && zsd-an-args-join "$line0"
             # a here-document with a plain delimiter expands like text in double quotes
             if [[ ${hsub[c]} == $~ZSD_AN_ARGS_REF ]]; then
                 zsd-an-args-refs "\"${hsub[c]//\"/}\""
@@ -574,18 +690,31 @@ zsd-an-args-walk() {
                 (( anon++ ))
             else
                 open+=( 0 )
+                (( anon )) || zsd-an-args-open ${${(M)toks:#(\&\&|\|\|)}:+c}group
             fi
+        elif (( ! anon )); then
+            case ${toks[-1]} in
+                (do) zsd-an-args-open loop ;;
+                (in) [[ ${toks[-3]} == case ]] && zsd-an-args-open case ;;
+                ('(') { (( n == 1 )) || (( ${+ZSD_AN_ARGS_SEP[${toks[-2]}]} )) } && zsd-an-args-open subsh ;;
+            esac
+            # the command after the pattern of a case arm is the fourth word
+            i=1
+            [[ ${toks[1]} == '(' ]] && i=4
+            [[ ${toks[i]} == (return|exit) ]] && dead=1
         fi
     done
 }
 
-# The change $1 of the argument list takes effect: only the first one marks the reads
+# The change $1 of the argument list takes effect: only the first sure one marks the reads
 zsd-an-args-change() {
+    (( chain )) && maybe=1
+    [[ ${ZSD_AN_ARGS_S[chg]} == \=* ]] && return
     if [[ $1 == <->= ]]; then
-        [[ -n ${ZSD_AN_ARGS_F[chg]} ]] && return
-        : ${ZSD_AN_ARGS_F[pch/${1%=}]:=$1} ${ZSD_AN_ARGS_F[nchg]:=$1}
+        [[ ${ZSD_AN_ARGS_S[pch/${1%=}]} == \=* ]] || ZSD_AN_ARGS_S[pch/${1%=}]="=$1"
+        [[ ${ZSD_AN_ARGS_S[nchg]} == \=* ]] || ZSD_AN_ARGS_S[nchg]="=$1"
     else
-        : ${ZSD_AN_ARGS_F[chg]:=$1}
+        ZSD_AN_ARGS_S[chg]="=$1"
     fi
 }
 
@@ -607,7 +736,7 @@ zsd-an-args-comment() {
             cls=blank
         elif [[ $txt == (#b)[[:blank:]]#\$(<1->|@|\*|\#)[[:blank:]]#(-|–|—|:)[[:blank:]]##(*) ]]; then
             cls=arg par=$match[1] text=$match[3] col=$(( ${#txt} - ${#text} ))
-        elif [[ $txt == (#b)[[:blank:]]#\$(<1->|@|\*|\#),*[[:blank:]](-|–|—|:)[[:blank:]]* ]]; then
+        elif [[ $txt == (#b)[[:blank:]]#\$(<1->|@|\*|\#),([[:blank:],]|and|...|…|\$(<1->|@|\*|\#))#[[:blank:]](-|–|—|:)[[:blank:]]* ]]; then
             cls=arg par=$match[1] text=${txt#*[[:blank:]](-|–|—|:)[[:blank:]]##}
             col=$(( ${#txt} - ${#text} ))
             list=${${txt##[[:blank:]]##}%%[[:blank:]]#(-|–|—|:)[[:blank:]]*}
@@ -674,6 +803,7 @@ zsd-an-args-scan() {
 
 # Rows of entity $1, in this order:
 #   `$P` [→ `NAME` [or `NAME`]... [= `WORD`]] [(default: `W` [or `W`]...)] [(after `CHANGE`)] [- comment text]
+#     "(also read after `CHANGE`)" when a read can also see the unchanged arguments
 #   `$P` - comment text (the comment names it, the body has no read of `$P`)
 #   options: `-a`, `--all`, ...      the option names of zparseopts
 #   Unknown (cause)                  eval of run-time text, or a shift that is not decidable
@@ -689,7 +819,6 @@ zsd-an-args-emit() {
     zsd-an-args-comment $key
     (( ${#reply} )) && zsd-an-desc-take $key $reply
 
-    # numbers in ascending order, then the list and the count
     nums=( ${(onu)${(M)${(k)ZSD_AN_ARGS_F}:#(bef|aft|doc)/<->}##*/} )
     for p in $nums @ '*' '#'; do
         aft=${ZSD_AN_ARGS_F[aft/$p]}
@@ -746,7 +875,7 @@ zsd-an-args-emit() {
         (( rows++ ))
     fi
     for a in ${(ps:\0:)ZSD_AN_ARGS_F[unk]}; do
-        zsd-an-row $key Arguments "t:Unknown (shift $a shifts the arguments unless $a is an array; $a is not declared in this function or in a script body)"
+        zsd-an-row $key Arguments "t:Unknown (shift $a shifts the arguments or an array. This function and the script bodies do not declare $a)"
         (( rows++ ))
     done
     (( rows )) || zsd-an-row $key Arguments t:none
