@@ -1,4 +1,4 @@
-Unreleased
+## Changes since v1.1
 
 * zsd finds functions and calls with zsh's own parser. It parses the files
   and never runs them. Some files do not parse as zsh. They go to the word
