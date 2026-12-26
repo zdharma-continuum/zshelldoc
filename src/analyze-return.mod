@@ -451,7 +451,7 @@ zsd-an-return-simple() {
         (local|typeset|declare|integer|float|readonly|export|private)
             for (( j = 2; j <= ${#words}; j++ )); do
                 w=${words[j]}
-                [[ $w == (\"[A-Za-z_]*\"|\'[A-Za-z_]*\') ]] && w=${w[2,-2]}
+                [[ $w == (\"[-+A-Za-z_]*\"|\'[-+A-Za-z_]*\') ]] && w=${w[2,-2]}
                 if [[ $w == +*g* ]]; then
                     # "+g" makes a local, with -x as well
                     cmd=local
