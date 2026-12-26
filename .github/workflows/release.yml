@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+jobs:
+  release:
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    uses: zdharma-continuum/.github/.github/workflows/release-job.yml@main
+    secrets:
+      github-token: ${{ secrets.GITHUB_TOKEN }}
+
+  version:
+    needs: release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.new.outputs.sha }}
+      version: ${{ steps.new.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Find the new release
+        id: new
+        run: |
+          version=$(cat VERSION)
+          # without a new release, VERSION names an older commit
+          if [ "$(git rev-parse --quiet --verify "v$version^")" != "$GITHUB_SHA" ]; then
+            echo "::notice::No new release, no image to build"
+            exit 0
+          fi
+          echo "sha=$(git rev-parse "v$version^{commit}")" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  image:
+    needs: version
+    if: needs.version.outputs.version
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/docker.yml
+    with:
+      sha: ${{ needs.version.outputs.sha }}
+      version: ${{ needs.version.outputs.version }}
