@@ -160,6 +160,8 @@ zsd --html --pdf --title 'My project' file1.zsh file2.zsh
 gem install asciidoctor asciidoctor-pdf
 ```
 
+The [Docker image](#run-zsd-in-docker) includes both.
+
 `zsd` runs `asciidoctor` and `asciidoctor-pdf` from `PATH`. Set `ZSD_ASCIIDOCTOR` or `ZSD_ASCIIDOCTOR_PDF` to run
 another program. `zsd` stops with an error on an Asciidoctor message. Characters that no PDF font has give only a
 warning.
@@ -190,6 +192,65 @@ make install prefix=$HOME/opt/local
 `make install` copies `zsd`, `zsd-transform`, `zsd-detect`, `zsd-analyze` and `zsd-to-adoc` to `$(prefix)/bin`. It
 copies `zsd.config`, the PDF theme and the HTML styles to `$(prefix)/share/zshelldoc`. The other `make` variables are
 `bindir` and `datadir`. `make uninstall` removes the installed files.
+
+## Run zsd in Docker
+
+The Docker image contains `zsd`, Zsh 5.9.3, Asciidoctor and Asciidoctor PDF. You need Docker, but no local Zsh or Ruby.
+
+Build the image from a clone of the repository. `make docker` runs `docker build -t zsd .`:
+
+```sh
+make docker
+```
+
+Change to the directory of your scripts and run the image. It takes the same options as `zsd`:
+
+```sh
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" zsd --html --pdf file1.zsh file2.zsh
+```
+
+You get the same files as from a local `zsd`:
+
+- `zsdoc/<file>.adoc` for each script, and `zsdoc/zsdoc.adoc`
+- `zsdoc/html` with `--html`
+- `zsdoc/zsdoc.pdf` with `--pdf`
+
+Ignore the `/tmp` path in the status messages. The documents are in `zsdoc` in your current directory.
+
+To shorten the command, define a function in `~/.zshrc`:
+
+```zsh
+zsd() {
+    docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" zsd "$@"
+}
+```
+
+Then use `zsd` as if it were installed, for example `zsd --html --title 'My project' file1.zsh file2.zsh`.
+
+### Paths
+
+The container sees only your current directory. Give each script as a relative path below it. `zsd` cannot find absolute
+paths from your machine or paths with `../`. It skips them with the warning `not found`.
+
+The container does not read your `$fpath`. To document your own autoload functions, mount their directory and pass it
+with `-f`:
+
+```sh
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -v "$HOME/functions:/fns" zsd -f /fns file1.zsh
+```
+
+### Timestamps
+
+The HTML pages and the PDF contain timestamps. The container uses UTC. To use your time zone, add an option such as
+`-e TZ=America/Chicago` before the image name.
+
+To get identical files from a local run and a container run, set `SOURCE_DATE_EPOCH` to the same value for both. Use the
+same time zone and the same versions of Zsh, Asciidoctor and Asciidoctor PDF.
+
+### Permission errors
+
+`Error: cannot write to /work` means that the container's user has no write access to your directory. Keep the `--user`
+option from the commands above, which runs the container as you.
 
 ## Examples
 
