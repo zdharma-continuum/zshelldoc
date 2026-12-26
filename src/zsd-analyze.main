@@ -23,14 +23,18 @@
 #                          (same status, no effect); the text before it and after it on
 #                          its lines stays. Anonymous functions "() {" ... "} args" and
 #                          here-documents stay. Several definitions of one name: their
-#                          bodies in source order. Generated: the body from the eval
-#                          text. Autoload: the text of the autoload file. Each text
-#                          parses alone. Empty when the entity was not parsed
+#                          bodies in source order, with the line ": __zsdB__" between
+#                          them. Generated: the body from the eval
+#                          text, where $__zsdA_1 is a "$1" that the caller of eval
+#                          expands (zsd-an-row removes the mark). Autoload: the text of
+#                          the autoload file, or the own definition of the function in
+#                          it. Each text parses alone. Empty when not parsed
 #   ZSD_AN_DESC[key]       raw header comment lines joined by newline, or empty
 #   ZSD_AN_CALLS[key]      direct callees, complete before the first hook: (q)-quoted
 #                          keys in order of first appearance. Read them with
 #                          callees=( "${(@Q)${(z)ZSD_AN_CALLS[$key]}}" )
-#   ZSD_AN_FILETEXT[file]  the whole file as zsh prints it back
+#   ZSD_AN_FILETEXT[file]  the whole file as zsh prints it back. [key] of an autoload
+#                          entity: its text as zsh prints it back
 #
 # Helpers:
 #   zsd-an-deparse TEXT [ALIAS=VALUE ...]  REPLY = TEXT as zsh prints it back. Only the
@@ -42,12 +46,13 @@
 #                          valid until the next call:
 #                          ZSD_AN_HDOC[i] = here-document lines of logical line i,
 #                          ZSD_AN_HSUB[i] = their bodies when the delimiter is unquoted,
-#                          ZSD_AN_WORDS[i] = its words joined by NUL, the same words as
-#                          zsd-an-words gives: words=( ${(ps:\0:)ZSD_AN_WORDS[i]} )
-#   zsd-an-words CHUNK     reply = the shell words of one logical line
+#                          ZSD_AN_WORDS[i] = its words joined by NUL:
+#                          words=( ${(ps:\0:)ZSD_AN_WORDS[i]} ). A case pattern is one
+#                          word between "(" and ")"
 #   zsd-an-known NAME FILE REPLY = key of the function NAME as called from FILE: defined
-#                          in FILE, else in another file, else autoload of FILE, else
-#                          autoload of another file. Status 1 when unknown
+#                          in FILE, else in the file that FILE sources last, else in the
+#                          first file, else autoload of FILE, else autoload of another
+#                          file. Status 1 when unknown
 #   zsd-an-embedded WORD [1]  reply = the code inside WORD, in order: $(...), `...`,
 #                          <(...), >(...) and a leading =(...). 1: WORD is text that
 #                          already stands inside double quotes
@@ -58,7 +63,7 @@
 #   zsd-an-desc-take KEY INDEX...       mark lines of ZSD_AN_DESC[key] (first = 1) as
 #                          consumed: they are not written as desc records
 #
-# Hooks, called when defined, for every entity whose text parsed (all five kinds):
+# Hooks, called for every entity whose text parsed (all five kinds):
 #   zsd-an-<field>-scan KEY   field after field (args, return, options), each time all
 #                             entities in output order
 #   zsd-an-<field>-emit KEY   after every scan: entity after entity in output order,
@@ -74,8 +79,8 @@ typeset -gA ZSD_AN_CALLS ZSD_AN_FILETEXT
 typeset -ga ZSD_AN_CLINE ZSD_AN_DTL ZSD_AN_TL
 typeset -gA ZSD_AN_STATUS ZSD_AN_REASON ZSD_AN_SRC ZSD_AN_ENC ZSD_AN_RANK ZSD_AN_SITES
 typeset -gA ZSD_AN_REC ZSD_AN_SEEN ZSD_AN_ROWS ZSD_AN_SIG ZSD_AN_TAKEN ZSD_AN_NOHOOK
-typeset -gA ZSD_AN_ISKNOWN ZSD_AN_DEF ZSD_AN_AUTO ZSD_AN_QUOTED ZSD_AN_GEN ZSD_AN_OF ZSD_AN_AUTOIDS
-typeset -g ZSD_AN_TMP ZSD_AN_TAIL
+typeset -gA ZSD_AN_SOURCED ZSD_AN_ISKNOWN ZSD_AN_DEF ZSD_AN_AUTO ZSD_AN_QUOTED ZSD_AN_GEN ZSD_AN_OF ZSD_AN_AUTOIDS
+typeset -g ZSD_AN_TMP ZSD_AN_TAIL ZSD_AN_CIGNORE
 typeset -gi ZSD_AN_LATE ZSD_AN_NSITE ZSD_AN_NGEN ZSD_AN_TAILLINE
 
 # words after which a new command starts, and commands whose words are not arguments
@@ -88,7 +93,7 @@ ZSD_AN_NOARG=( case 1 for 1 foreach 1 select 1 repeat 1 function 1 typeset 1 dec
 # words before a function name in a definition line: the names start after them
 typeset -ga ZSD_AN_CMDPREV ZSD_AN_OPENPREV
 ZSD_AN_CMDPREV=( ';' '&&' '||' '|' '|&' '&' '{' '(' ')' then do else '!' time coproc if
-    elif while until noglob builtin command exec - always )
+    elif while until )
 # a "{" after one of these opens a block
 ZSD_AN_OPENPREV=( '()' always '&&' '||' '|' '|&' '!' ')' if elif while until time coproc
     '{' '(' then do else ';' )
@@ -128,6 +133,26 @@ zsd-an-parse() {
     return 1
 }
 
+# REPLY = the text $1 as zsh prints it back with the markers. $2 = the same without them.
+# Status 1 when the two differ in more than the markers
+zsd-an-mark() {
+    local clean=${2//__zsd(_(call|dyn|eval)__ |L<->__)/}
+    zsd-an-parse "$1" 1 && [[ ${REPLY//__zsd(_(call|dyn|eval)__ |L<->__)/} == "$clean" ]] && return
+    # zsh reads "$((cmd) 2>&1)" twice, first as arithmetic. An alias inside garbles the
+    # second reading. A blank after "$(" leaves only one reading
+    local out rest=$1 blank=$' \t '
+    while [[ $rest == *'$(('* ]]; do
+        out+=${rest%%'$(('*}'$(' rest='$(('${rest#*'$(('}
+        zsd-an-endof "$rest" && out+=$blank
+        rest=${rest[3,-1]}
+    done
+    zsd-an-parse "$out$rest" 1 || return
+    REPLY=${REPLY//"\$($blank("/'$(('}
+    [[ ${REPLY//__zsd(_(call|dyn|eval)__ |L<->__)/} == "$clean" ]] && return
+    REPLY='zsh prints another text with the markers'
+    return 1
+}
+
 zsd-an-deparse() {
     local text=$1 a
     shift
@@ -143,11 +168,12 @@ zsd-an-deparse() {
 }
 
 # REPLY = index of the paren that closes the case pattern at the start of the printed
-# line $1. Status 1: no pattern, or no subshell or reserved word after it
+# line $1. Status 1: no pattern there
 zsd-an-armend() {
     local c q
     integer i depth=0 n=${#1}
-    [[ $1 == [[:blank:]]#\([^[:blank:]]*\)\ (\(|(if|while|until|for|repeat|select|case)[[:blank:]])* ]] || return 1
+    # "() {" is an anonymous function, and "((" can be arithmetic
+    [[ $1 == [[:blank:]]#\([^\)]* && "${(z)1}" != '(('* ]] || return 1
     for (( i = 1; i <= n; i++ )); do
         c=${1[i]}
         if [[ $c == \\ && $q != \' ]]; then
@@ -160,7 +186,7 @@ zsd-an-armend() {
             (( depth++ ))
         elif [[ $c == ')' ]] && (( --depth == 0 )); then
             REPLY=$i
-            [[ ${1[i+1,-1]} == \ (\(|(if|while|until|for|repeat|select|case)[[:blank:]])* ]]
+            [[ ${1[i+1]} == ' ' ]]
             return
         fi
     done
@@ -175,31 +201,33 @@ zsd-an-chunks() {
     while (( i <= n )); do
         cline+=( $i )
         chunk=${lines[i++]} arm=
-        # after the pattern of a case arm the lexer expects no command and reads
-        # "(a) (" up to the closing paren as one word: lex the command alone
+        # after the pattern of a case arm the lexer expects no command, and it takes the
+        # glob flag of a pattern ((#i)x) for a comment: lex the command alone
         if zsd-an-armend "$chunk"; then
             arm=${chunk[1,REPLY]} chunk=${chunk[REPLY+1,-1]}
         fi
         while :; do
+            # printed code has comments only in the raw text of $( ), where one can hold a
+            # quote or a paren. A pattern that goes on in the next line is not cut
             probe=$chunk$'\n__zsd_end__'
-            toks=( "${(@z)probe}" )
+            toks=( "${(@Z+C+)probe}" )
+            [[ -z $arm && $chunk == [[:blank:]]#\(*\(\#* ]] && toks=( "${(@z)probe}" )
             [[ ${toks[-1]} == __zsd_end__ ]] && break
-            # a comment in raw $( ) text can hold a quote: only the comment-aware lexer copes.
-            # It also takes the glob flag of a pattern ((#i)x) for a comment: then read on
-            toks=( "${(@Z+c+)probe}" )
-            [[ ${toks[-1]} == __zsd_end__ && -z ${(M)toks:#\#*} ]] && break
             (( i > n )) && break
-            chunk+=$'\n'${lines[i++]}
+            # only a line with one of these characters can end the word
+            until chunk+=$'\n'${lines[i++]}; (( i > n )) || [[ ${lines[i-1]} == *[\'\"\`\)\}\]]* ]]; do :; done
         done
         [[ ${toks[-1]} == __zsd_end__ ]] && toks[-1]=()
         [[ ${toks[-1]} == ';' ]] && toks[-1]=()
+        # the lexer takes the brace of "{a,b}_x () {" for a block
+        [[ $chunk == [[:blank:]]#\{[^[:blank:]]*' () {' ]] && toks=( ${=chunk% \(\) \{} '()' '{' )
         if [[ -n $arm ]]; then
             probe=${arm##[[:blank:]]#}
             toks=( '(' "${probe[2,-2]}" ')' "${toks[@]}" ) chunk=$arm$chunk
         fi
         hd= hs=
         for (( k = 1; k < ${#toks}; k++ )); do
-            [[ ${toks[k]} == ('<<'|'<<-') ]] || continue
+            [[ ${toks[k]} == ([0-9]|)('<<'|'<<-') ]] || continue
             delim=${(Q)toks[k+1]} body=
             while (( i <= n )); do
                 line=${lines[i++]}
@@ -216,21 +244,17 @@ zsd-an-chunks() {
     reply=( "${out[@]}" )
 }
 
-zsd-an-words() {
-    local probe=$1$'\n__zsd_end__'
-    reply=( "${(@z)probe}" )
-    [[ ${reply[-1]} == __zsd_end__ ]] || reply=( "${(@Z+c+)probe}" )
-    [[ ${reply[-1]} == __zsd_end__ ]] && reply[-1]=()
-    [[ ${reply[-1]} == ';' ]] && reply[-1]=()
-}
-
 zsd-an-known() {
     zsd-an-enc "$1"
-    local id=$REPLY kind=${ZSD_AN_KIND[$2/$REPLY]}
+    local id=$REPLY kind=${ZSD_AN_KIND[$2/$REPLY]} f
     if [[ $kind == (function|nested) ]]; then
         REPLY=$2/$id
     elif (( ${+ZSD_AN_DEF[$1]} )); then
         REPLY=${ZSD_AN_DEF[$1]}
+        # the file that the caller sources last wins over the command-line order
+        for f in ${=ZSD_AN_SOURCED[$2]}; do
+            [[ ${ZSD_AN_KIND[$f/$id]} != (function|nested) ]] || REPLY=$f/$id
+        done
     elif [[ $kind == autoload ]]; then
         REPLY=$2/$id
     elif (( ${+ZSD_AN_AUTO[$1]} )); then
@@ -243,7 +267,7 @@ zsd-an-known() {
 zsd-an-row() {
     local -a w
     w=( row "${1#*/}" "${@[2,-1]}" )
-    ZSD_AN_ROWS[$1]+=${(j: :)${(@q)w}}$'\n'
+    ZSD_AN_ROWS[$1]+=${(j: :)${(@q)w//__zsdA_/}}$'\n'
     ZSD_AN_SEEN[$1/row/$2]=1
 }
 
@@ -297,50 +321,45 @@ zsd-an-dynref() {
     done
 }
 
-# $1 starts with "$(". REPLY = index of its closing paren, status 1 when the lexer finds
-# none. A prefix is a whole word when the lexer returns the sentinel as its own word
+# $1 starts with "$(". REPLY = index of its closing paren. Status 1: there is none,
+# 2: it is $(( arithmetic )). A prefix is a whole word when the lexer returns the sentinel
+# as its own word
 zsd-an-endof() {
-    local s=$1 pre probe
-    integer e=2 n=${#1} en=0 ec=0
+    local s=$1 pre probe c
+    integer e=2 n=${#1} i depth=0
     local -a w
-    while (( e < n && ( en == 0 || ec == 0 ) )); do
+    if [[ $s == '$(('* ]]; then
+        # zsh tries arithmetic first: there the second paren closes right before the first.
+        # shortcut: quotes are not tracked, track them when a quoted paren in arithmetic shows up
+        for (( i = 3; i < n; i++ )); do
+            c=$s[i]
+            if [[ $c == \\ ]]; then
+                (( i++ ))
+            elif [[ $c == '(' ]]; then
+                (( depth++ ))
+            elif [[ $c == ')' ]] && (( --depth == 0 )); then
+                [[ $s[i+1] == ')' ]] || break
+                REPLY=$(( i + 1 ))
+                return 2
+            fi
+        done
+    fi
+    while (( e < n )); do
         pre=${s[e+1,-1]}
         [[ $pre == *\)* ]] || break
         pre=${pre%%\)*}
         (( e += ${#pre} + 1 ))
         pre=${s[1,e]}
         probe=$pre$'\n__zsd_end__'
-        if (( en == 0 )); then
-            w=( "${(@z)probe}" )
-            [[ ${#w} -eq 3 && ${w[1]} == $pre && ${w[3]} == __zsd_end__ ]] && en=$e
-        fi
-        if (( ec == 0 )); then
-            w=( "${(@Z+c+)probe}" )
-            [[ ${#w} -eq 3 && ${w[1]} == $pre && ${w[3]} == __zsd_end__ ]] && ec=$e
-        fi
+        w=( "${(@Z+C+)probe}" )
+        [[ ${#w} -eq 3 && ${w[1]} == $pre && ${w[3]} == __zsd_end__ ]] || continue
+        # zsh loses characters when it reads an unfinished "((" a second time, as a
+        # command. It then takes a paren of the arithmetic for the closing one
+        [[ $pre != ??*'(('* ]] || zsd-an-parse "${pre[3,-2]}" 0 || continue
+        REPLY=$e
+        return 0
     done
-    # the comment-aware result is right when a comment hides a paren or a quote
-    (( REPLY = ec ? ec : en ))
-    return $(( REPLY == 0 ))
-}
-
-# $1 = text between "$(" and ")", itself in parens. It is $(( arithmetic )) when the
-# first paren closes at the last character (the rule of zsh's lexer).
-# shortcut: quotes are not tracked, track them when a quoted paren in arithmetic shows up
-zsd-an-ismath() {
-    local s=$1 c
-    integer i depth=0 n=${#1}
-    for (( i = 1; i <= n; i++ )); do
-        c=$s[i]
-        if [[ $c == \\ ]]; then
-            (( i++ ))
-        elif [[ $c == '(' ]]; then
-            (( depth++ ))
-        elif [[ $c == ')' ]]; then
-            (( --depth == 0 && i < n )) && return 1
-        fi
-    done
-    return 0
+    return 1
 }
 
 # reply = the code inside the word $1: $(...), `...`, <(...), >(...) and a leading
@@ -395,18 +414,23 @@ zsd-an-embedded() {
                     (( lv[-1]++ ))
                     (( i += 2 ))
                     continue
-                elif [[ $d == '(' ]] && zsd-an-endof "${s[i,-1]}"; then
-                    j=$REPLY
-                    inner=${s[i+2,i+j-2]}
-                    if [[ $inner == '('*')' ]] && zsd-an-ismath "$inner"; then
-                        # only the substitutions inside arithmetic are code
-                        zsd-an-embedded "${inner[2,-2]}" 1
-                        out+=( "${reply[@]}" )
-                    else
-                        out+=( "$inner" )
-                    fi
-                    (( i += j ))
-                    continue
+                elif [[ $d == '(' ]]; then
+                    zsd-an-endof "${s[i,-1]}"
+                    case $? in
+                        (0)
+                            out+=( "${s[i+2,i+REPLY-2]}" )
+                            (( i += REPLY ))
+                            continue
+                            ;;
+                        (2)
+                            # only the substitutions inside arithmetic are code
+                            j=$REPLY
+                            zsd-an-embedded "${s[i+3,i+j-3]}" 1
+                            out+=( "${reply[@]}" )
+                            (( i += j ))
+                            continue
+                            ;;
+                    esac
                 fi
                 ;;
             ('`')
@@ -433,9 +457,10 @@ zsd-an-embedded() {
                 ;;
             ('<'|'>'|'=')
                 if (( ! ${#lv} )) && [[ $s[i+1] == '(' && $s[1,2] != '((' ]] &&
-                    [[ $c != '=' || $i -eq 1 ]] &&
-                    [[ $c != '>' || ${s[1,i-1]} != *'<'[0-9]#-[0-9]# ]] && zsd-an-endof "\$${s[i+1,-1]}"; then
-                    j=$REPLY
+                    [[ $c != '=' || ${s[1,i-1]} == (|[[:IDENT:]]##(\[*\]|)(|+)=) ]] &&
+                    [[ $c != '>' || ${s[1,i-1]} != *'<'[0-9]#-[0-9]# ]] && zsd-an-endof "\$( ${s[i+2,-1]}"; then
+                    # the blank: "<((a; b) | c)" is never arithmetic
+                    j=$(( REPLY - 1 ))
                     out+=( "${s[i+2,i+j-2]}" )
                     (( i += j ))
                     continue
@@ -468,7 +493,7 @@ zsd-an-tag() {
         rest+=$out
         # only where a command or a code string starts, and only before a word:
         # "[[ $x == function ]]" and the pattern "(function | alias)" must stay whole
-        if [[ $rest == (#b)((|*[\;\&\|\{\(\)\"\'])[[:blank:]]#function[[:blank:]]##)([^[:space:]\;\&\|\(\)\<\>\{\}\]=][^[:space:]]#)(*) &&
+        if [[ $rest == (#b)((|*[\;\&\|\{\(\)\"\'])[[:blank:]]#function[[:blank:]]##)([^[:space:]\;\&\|\(\)\<\>\{\}\]=][^[:space:]\;\&\|\(\)\<\>]#)(*) &&
             $match[3] != *__zsdL* ]]; then
             rest=$match[1]$match[3]$tag$match[4]
         fi
@@ -509,7 +534,8 @@ zsd-an-defline() {
 # Walk text that zsh printed back. $1 text, $2 file, $3 owner ids at the start,
 # $4 = 0: definitions, entity text, alias names; 1: uses, from text with markers,
 # $5 = what a named definition makes: file (entity by name), eval (generated entity),
-# empty (nothing: its content is dropped). A case arm indents its closing brace
+# autoload (the entity $3 when it has that name), empty (nothing: its content is dropped).
+# A case arm indents its closing brace
 # deeper than its header, so blocks are matched by first and last word
 zsd-an-walk() {
     local text=$1 file=$2 cur=$3 kind=$5
@@ -518,7 +544,7 @@ zsd-an-walk() {
     zsd-an-chunks "$text"
     chunks=( "${reply[@]}" ) hdoc=( "${ZSD_AN_HDOC[@]}" ) hsub=( "${ZSD_AN_HSUB[@]}" )
     cline=( $ZSD_AN_CLINE ) words=( "${ZSD_AN_WORDS[@]}" )
-    integer c nc=${#chunks} nt hs k j incond inarr pat redir line
+    integer c nc=${#chunks} nt hs k j incond inarr pat redir line own=0
     local chunk shown tok word cmd unq name id key parent o inner
     for (( c = 1; c <= nc; c++ )); do
         chunk=${chunks[c]}
@@ -543,16 +569,23 @@ zsd-an-walk() {
             names=( ${toks[hs,nt-2]:#__zsd_(call|dyn)__} )
         fi
 
+        if (( ! pass )); then
+            k=${toks[(I)(source|.)]}
+            (( k )) && ZSD_AN_SOURCED[$file]+="${${(Q)toks[k+1]}:t} "
+        fi
         if (( pass )); then
             cmd= incond=0 inarr=0 pat=0 redir=0
             for (( k = 1; k < hs; k++ )); do
                 tok=${toks[k]}
                 if [[ $tok == __zsd_(call|dyn)__ ]]; then
-                    word=${toks[k+1]}
+                    # a definition in a string keeps its line tag
+                    word=${toks[k+1]//__zsd(L<->__|A_)/}
                     # "command f" and "builtin f" never run the function f
                     if (( k == 1 )) || [[ ${toks[k-1]} != (builtin|command) ]]; then
                         if [[ $tok == __zsd_dyn__ ]]; then
-                            zsd-an-record $file "$cur" dynamic "$word" && zsd-an-dynref $file "$cur" "$word"
+                            # eval "$name=value" assigns, only the name comes at run time
+                            [[ $word == ([[:IDENT:]]|\$[[:IDENT:]]##|\$\{[^\{\}]#\})##(\[*\]|)(|+)=* ]] ||
+                                { zsd-an-record $file "$cur" dynamic "$word" && zsd-an-dynref $file "$cur" "$word" }
                         elif zsd-an-known "${(Q)word}" $file; then
                             key=$REPLY
                             zsd-an-record $file "$cur" call "${key%/*}" "${key##*/}" "${(Q)word}" &&
@@ -565,10 +598,14 @@ zsd-an-walk() {
                     cmd=$word tok=$word
                     (( k++ ))
                 elif [[ $tok == __zsd_eval__ ]]; then
-                    args=()
-                    for (( j = k + 2; j < hs; j++ )); do
+                    args=() j=$(( k + 2 ))
+                    [[ ${toks[j]} == -- ]] && (( j++ ))
+                    for (( ; j < hs; j++ )); do
                         (( ${+ZSD_AN_SEP[${toks[j]}]} )) && break
-                        args+=( "${(Q)toks[j]}" )
+                        # the caller of eval expands "$1", a generated function reads "\$1"
+                        word=${toks[j]//\\\$/$'\x01'}
+                        [[ $word != \"([^\"\\]|\\?)#\" && $word == *\'* ]] || word=${word//(#b)\$(|\{(|\([^\)]#\)))([0-9@*#])/\$$match[1]__zsdA_$match[3]}
+                        args+=( "${(Q)word//$'\x01'/\\\$}" )
                     done
                     # no entities from an eval inside a substitution or an autoload text
                     zsd-an-unit "${(j: :)args}" $file "$cur" ${kind:+eval}
@@ -599,7 +636,13 @@ zsd-an-walk() {
                 elif [[ $tok == (|[0-9]##|\{[[:IDENT:]]##\})[\<\>\&][\<\>\&\|\!-]# ]]; then
                     redir=1
                 elif [[ -z $cmd ]]; then
-                    [[ $tok == [[:IDENT:]]##(\[*\]|)(|+)=* ]] || cmd=$tok
+                    if [[ $tok == (noglob|exec|-|builtin|command) ]]; then
+                        # the next word is a command word as well: zsh prints redirections last
+                        word=${aliases[${toks[k+1]}]}
+                        [[ $word == __zsd_* ]] && toks[k+1]=( ${word%% *} "${toks[k+1]}" ) && (( hs++ ))
+                    elif [[ $tok != [[:IDENT:]]##(\[*\]|)(|+)=* ]]; then
+                        cmd=$tok
+                    fi
                 elif (( ! ${+ZSD_AN_NOARG[$cmd]} )) && [[ $tok != *[\$\`]* ]]; then
                     # a known name as a plain argument: a reference, never a call
                     unq=$tok
@@ -608,7 +651,7 @@ zsd-an-walk() {
                         zsd-an-record $file "$cur" nameref "${REPLY%/*}" "${REPLY##*/}" "$unq"
                     fi
                 fi
-                if [[ $tok == (*('$('|'`'|'<('|'>(')*|'=('*) ]]; then
+                if [[ $tok == (*('$('|'`'|'<('|'>(')*|(|*=)'=('*) ]]; then
                     zsd-an-embedded "$tok"
                     for inner in "${reply[@]}"; do
                         zsd-an-unit "$inner" $file "$cur"
@@ -669,6 +712,7 @@ zsd-an-walk() {
                     cur+="$id "
                     (( ZSD_AN_NSITE++ ))
                     (( pass )) && continue
+                    [[ -n ${ZSD_AN_TEXT[$key]} ]] && ZSD_AN_TEXT[$key]+=$': __zsdB__\n'
                     if (( ! ${+ZSD_AN_KIND[$key]} )); then
                         ZSD_AN_KIND[$key]=nested ZSD_AN_NAME[$key]=$name
                         ZSD_AN_LINE[$key]=${word% *} ZSD_AN_END[$key]=${word#* }
@@ -683,6 +727,10 @@ zsd-an-walk() {
                     fi
                 done
                 cur=${cur% }
+            elif [[ $kind == autoload && "${names[*]}" == "${ZSD_AN_NAME[$file/$3]}" ]]; then
+                # zsh keeps this definition, the rest of the file runs once when it loads
+                (( own++ )) || ow=( "${(@)ow/*/}" ) ZSD_AN_TEXT[$file/$3]=
+                cur=$3
             elif [[ $kind != eval ]]; then
                 cur=
             elif (( pass )); then
@@ -690,7 +738,7 @@ zsd-an-walk() {
             else
                 ZSD_AN_GEN[$file/$base]=$(( ${ZSD_AN_GEN[$file/$base]:-0} + 1 ))
                 id=$base.gen.${ZSD_AN_GEN[$file/$base]} key=$file/$id
-                ZSD_AN_KIND[$key]=generated ZSD_AN_NAME[$key]="${names[*]}"
+                ZSD_AN_KIND[$key]=generated ZSD_AN_NAME[$key]="${names[*]//__zsdA_/}"
                 ZSD_AN_LINE[$key]=$line ZSD_AN_END[$key]=0
                 ZSD_AN_RANK[$key]=$(( ZSD_AN_NSITE * 100000 + ++ZSD_AN_NGEN ))
                 ZSD_AN_SITES[$key]="$line 0 ${(q)${${parent:-$base}:#.body.}}"$'\n'
@@ -713,9 +761,12 @@ zsd-an-unit() {
         print -u2 -r -- "zsd-analyze: $2: substitutions deeper than 100 levels are not read"
         return 1
     fi
+    # "function $name" with no body: the run-time text holds the definition
+    [[ $4 == eval && $1 == [[:space:]]#function([[:space:]]##[^[:space:]\{\(][^[:space:]]#)##[[:space:]]# ]] && return 1
     zsd-an-parse "$1" 0 || return 1
-    zsd-an-walk "$REPLY" $2 '' 0 $4
-    zsd-an-parse "$1" 1 || return 1
+    local clean=$REPLY
+    zsd-an-walk "$clean" $2 '' 0 $4
+    zsd-an-mark "$1" "$clean" || return 1
     zsd-an-walk "$REPLY" $2 "$3" 1 $4
 }
 
@@ -763,9 +814,11 @@ zsd-an-file() {
         (( ${+ZSD_AN_AUTO[$fname]} )) || ZSD_AN_AUTO[$fname]=$key
         text="$(<$f)"
         if [[ ${ZSD_AN_STATUS[$name]} == parser ]] && zsd-an-parse "$text" 0; then
-            ZSD_AN_SRC[$key]=$text
             ZSD_AN_AUTOIDS[$name]+="$id "
-            zsd-an-walk "$REPLY" $name $id 0
+            zsd-an-walk "$REPLY" $name $id 0 autoload
+            ZSD_AN_SRC[$key]=${ZSD_AN_TEXT[$key]}
+            zsd-an-parse "${ZSD_AN_TEXT[$key]}" 0
+            ZSD_AN_FILETEXT[$key]=$REPLY
         else
             ZSD_AN_NOHOOK[$key]=1
         fi
@@ -774,15 +827,16 @@ zsd-an-file() {
 
 # Second pass over the file $1: calls, run-time command words, names passed as arguments
 zsd-an-uses() {
-    local name=$1 line id
+    local name=$1 line id key
     local -a w
     if [[ ${ZSD_AN_STATUS[$name]} == parser ]]; then
         ZSD_AN_NSITE=0 ZSD_AN_NGEN=0
-        if zsd-an-parse "${ZSD_AN_SRC[$name]}" 1; then
+        if zsd-an-mark "${ZSD_AN_SRC[$name]}" "${ZSD_AN_FILETEXT[$name]}"; then
             zsd-an-walk "$REPLY" $name .body. 1 file
             # the autoload texts that parsed in the first pass
             for id in ${=ZSD_AN_AUTOIDS[$name]}; do
-                zsd-an-parse "${ZSD_AN_SRC[$name/$id]}" 1 && zsd-an-walk "$REPLY" $name $id 1
+                zsd-an-mark "${ZSD_AN_SRC[$name/$id]}" "${ZSD_AN_FILETEXT[$name/$id]}" &&
+                    zsd-an-walk "$REPLY" $name $id 1
             done
             return
         fi
@@ -796,7 +850,10 @@ zsd-an-uses() {
         id=.body.
         [[ ${w[2]} == zsd_script_body ]] || { zsd-an-enc "${w[2]}"; id=$REPLY }
         zsd-an-enc "${w[4]}"
-        zsd-an-record $name $id call "${w[3]}" "$REPLY" "${w[4]}"
+        key=${w[3]}/$REPLY
+        # the word scanner also knows functions of earlier runs and of here-documents
+        (( ${+ZSD_AN_KIND[$key]} )) || { zsd-an-known "${w[4]}" $name || continue; key=$REPLY }
+        zsd-an-record $name $id call "${key%/*}" "${key##*/}" "${w[4]}"
     done
 }
 
@@ -817,7 +874,7 @@ zsd-an-hook() {
 zsd-an-write() {
     local name=$1 key id line
     local -a keys lines
-    integer i
+    integer i left
     keys=( ${(ps:\0:)ZSD_AN_OF[$name]} )
     {
         print -r -- file "${(@q)name}" ${ZSD_AN_STATUS[$name]} "${(@q)ZSD_AN_REASON[$name]}"
@@ -831,30 +888,29 @@ zsd-an-write() {
                 [[ -n $line ]] && print -r -- defsite $id $line
             done
             (( ${+ZSD_AN_SIG[$key]} )) && print -r -- sig $id "${(@q)ZSD_AN_SIG[$key]}"
-            lines=( "${(@f)ZSD_AN_DESC[$key]}" )
-            [[ -n ${ZSD_AN_DESC[$key]} ]] && for (( i = 1; i <= ${#lines}; i++ )); do
-                [[ ${ZSD_AN_TAKEN[$key]} == *" $i "* ]] || print -r -- desc $id "${(@q)lines[i]}"
-            done
+            if [[ -n ${ZSD_AN_DESC[$key]} ]]; then
+                lines=( "${(@f)ZSD_AN_DESC[$key]}" ) left=0
+                for (( i = 1; i <= ${#lines}; i++ )); do
+                    [[ ${ZSD_AN_TAKEN[$key]} == *" $i "* ]] && continue
+                    print -r -- desc $id "${(@q)lines[i]}"
+                    left=1
+                done
+                # every line went into a row: the reader still has to know the comment
+                (( left )) || print -r -- desc $id "''"
+            fi
             print -rn -- "${ZSD_AN_ROWS[$key]}${ZSD_AN_REC[$key]}"
         done
     } >| zsdoc/data/analysis/$name.rec
 }
 
-# The reader splits a record with (z) and (Q): the words must survive that
-zsd-an-selfcheck() {
-    local -a w r
-    w=( '' 'a b' $'c\nd' "'\"" '$x' 'b\s' '#h' '~t' '∞' '→' )
-    r=( "${(@Q)${(z)${(j: :)${(@q)w}}}}" )
-    [[ ${#r} -eq ${#w} && "${(pj:\0:)r}" == "${(pj:\0:)w}" ]]
-}
-
 zsd-an-main() {
     local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_NOANSI
     local -A opthash
-    zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noansi || {
+    zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noansi -cignore: || {
         print "Improper options given, see help (-h/--help)"
         return 1
     }
+    ZSD_AN_CIGNORE=${opthash[--cignore]}
     (( ${+opthash[-h]} + ${+opthash[--help]} )) && OPT_HELP=-h
     (( ${+opthash[-v]} + ${+opthash[--verbose]} )) && OPT_VERBOSE=-v
     (( ${+opthash[-q]} + ${+opthash[--quiet]} + ${+opthash[-r]} + ${+opthash[--really-quiet]} )) && OPT_QUIET=-q
@@ -872,10 +928,6 @@ zsd-an-main() {
         print -r -- "${red}Error:${off} Argument needed, see help (-h/--help)"
         return 1
     fi
-    zsd-an-selfcheck || {
-        print -u2 -r -- "${red}Error:${off} this zsh does not read back the records that it writes"
-        return 1
-    }
     [[ -z $OPT_QUIET ]] && print -r -- "${cyan}==>${off} zsd-analyze analysis pass - ${green}${@:t}${off}"
 
     local f name
@@ -906,9 +958,6 @@ zsd-an-main() {
         for name in "${(@k)ZSD_AN_QUOTED}"; do
             (( ${+ZSD_AN_ISKNOWN[${(Q)name}]} )) && aliases[$name]="__zsd_call__ $name"
         done
-        # a trailing blank lets the next word be marked as well
-        aliases[noglob]='noglob ' aliases[exec]='exec ' aliases[-]='- '
-        aliases[builtin]='builtin ' aliases[command]='command '
         aliases[eval]='__zsd_eval__ eval'
         for name in $ZSD_AN_FILES; do
             zsd-an-uses $name
@@ -923,10 +972,24 @@ zsd-an-main() {
     return ret
 }
 
+# REPLY = the comment block above line $1 of the array "src" of the caller, without the lines
+# that match --cignore. Empty lines and a guard such as "(( ${+functions[f]} )) ||" may stand
+# between the block and the line
+zsd-an-comment() {
+    integer i=$1
+    REPLY=
+    while (( --i > 0 )) && [[ ${src[i]} != [[:blank:]]#\#* && ${src[i]} == ([[:blank:]]#|*(\|\||\&\&)[[:blank:]]#) ]]; do :; done
+    while (( i > 0 )) && [[ ${src[i]} == [[:blank:]]#\#* && ( $i -gt 1 || ${src[i]} != \#!* ) ]]; do
+        [[ -n $ZSD_AN_CIGNORE && ${${src[i]##[[:blank:]]##}%% ##} == ${~ZSD_AN_CIGNORE} ]] || REPLY=${src[i]}$'\n'$REPLY
+        (( i-- ))
+    done
+    REPLY=${${REPLY##[[:blank:]]##}%%$'\n'##}
+}
+
 # Entity order, header comments, module hooks, default rows, output
 zsd-an-finish() {
-    local f name key field why
-    local -a keys
+    local f name key field why line REPLY
+    local -a keys src described
     local -A ranked
     # output order: body, then by first definition, then autoload by name
     for key in "${(@k)ZSD_AN_KIND}"; do
@@ -934,13 +997,27 @@ zsd-an-finish() {
     done
     for name in $ZSD_AN_FILES; do
         keys=()
+        src=( "${(@f)${ZSD_AN_SRC[$name]//__zsdL<->__/}}" )
+        described=( zsdoc/data/descriptions/$name/**/*(DN.) )
         for key in "${(@of)${ranked[$name]%$'\n'}}"; do
             key=${key#* }
             keys+=( $key )
             ZSD_AN_TEXT[$key]=${ZSD_AN_TEXT[$key]%$'\n'}
+            if [[ ${ZSD_AN_KIND[$key]} == (function|nested) ]] && (( ${ZSD_AN_LINE[$key]} )); then
+                # the last definition that has a comment wins, as in pass 2
+                for line in ${(f)ZSD_AN_SITES[$key]}; do
+                    # "f() { g() { ... } }" on one line: the comment is about f
+                    [[ ${ZSD_AN_LINE[$name/${(Q)line##* }]} == ${line%% *} ]] && continue
+                    zsd-an-comment ${line%% *}
+                    [[ -n $REPLY ]] && ZSD_AN_DESC[$key]=$REPLY
+                done
+                # pass 2 also knows a comment elsewhere that names the function: {function:NAME}.
+                # For a name that the file autoloads too, it has the comment of the autoload file
+                [[ -n ${ZSD_AN_DESC[$key]} || -f zsdoc/data/autoload/$name/${ZSD_AN_NAME[$key]} ]] && continue
+            fi
             f=zsdoc/data/descriptions/$name/${ZSD_AN_NAME[$key]}
-            # a function name with ".." must not lead out of the data directory
-            [[ ${ZSD_AN_KIND[$key]} != body && /$f/ != */../* && -f $f ]] && ZSD_AN_DESC[$key]="$(<$f)"
+            # the list has no path with ".." and tells "f" from "F" on every file system
+            [[ ${ZSD_AN_KIND[$key]} != body ]] && (( ${described[(Ie)$f]} )) && ZSD_AN_DESC[$key]="$(<$f)"
         done
         ZSD_AN_ENTITIES+=( $keys )
         ZSD_AN_OF[$name]=${(pj:\0:)keys}
@@ -951,14 +1028,13 @@ zsd-an-finish() {
         [[ ${ZSD_AN_STATUS[${key%/*}]} == parser ]] && (( ! ${+ZSD_AN_NOHOOK[$key]} )) && keys+=( $key )
     done
     for field in args return options; do
-        (( ${+functions[zsd-an-$field-scan]} )) || continue
         for key in $keys; do
             zsd-an-hook zsd-an-$field-scan $key
         done
     done
     for key in $keys; do
         for field in args return options; do
-            (( ${+functions[zsd-an-$field-emit]} )) && zsd-an-hook zsd-an-$field-emit $key
+            zsd-an-hook zsd-an-$field-emit $key
         done
     done
     for key in $ZSD_AN_ENTITIES; do
