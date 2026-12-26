@@ -1003,7 +1003,9 @@ zsd-an-header() {
     REPLY=
     while (( i <= ${#src} )) && [[ ${src[i]} == ([[:blank:]]#|\#(!|compdef|autoload)*) ]]; do (( i++ )); done
     while (( i <= ${#src} )) && [[ ${src[i]} == [[:blank:]]#\#* ]]; do
-        if [[ -z $ZSD_AN_CIGNORE || ${${src[i]##[[:blank:]]##}%% ##} != ${~ZSD_AN_CIGNORE} ]]; then
+        if [[ ${src[i]} == [[:blank:]]#\##[[:blank:]]#(-\*-|(vi|vim|ex):)* ]]; then
+            : # editor settings
+        elif [[ -z $ZSD_AN_CIGNORE || ${${src[i]##[[:blank:]]##}%% ##} != ${~ZSD_AN_CIGNORE} ]]; then
             all+=${src[i]}$'\n'
             if [[ ${src[i]} != *[[:alnum:]]* ]]; then
                 [[ -n $text ]] && more=0
