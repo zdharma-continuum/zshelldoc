@@ -32,7 +32,7 @@ Options::
 pass:c[Unknown (the file does not parse as zsh)]
 Calls::
 . xref:fallback.bash.adoc#fn:fallback.2e.bash:main[``pass:c[main]``]
-Called by:: none
+None:: callers
 Source:: pass:c[fallback.bash]:1[[end:fallback.2e.bash:.body.]]
 --
 
@@ -50,11 +50,11 @@ Return::
 pass:c[Unknown (the file does not parse as zsh)]
 Options::
 pass:c[Unknown (the file does not parse as zsh)]
-Calls:: none
 Called by::
 pass:c[fallback.bash]:
 xref:fallback.bash.adoc#fn:fallback.2e.bash:main[``pass:c[main]``],
 xref:fallback.bash.adoc#fn:fallback.2e.bash:other[``pass:c[other]``]
+None:: calls
 Source:: pass:c[fallback.bash] (line Unknown)[[end:fallback.2e.bash:helper]]
 --
 

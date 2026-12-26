@@ -25,15 +25,12 @@ pass:c[Second file of the test.]
 pass:c[# It calls the first one.]
 
 [horizontal]
-Arguments:: none
 Return::
-pass:c[status: status of the last command] +
 pass:c[stdout: yes, via ]``pass:c[myfun1]``pass:c[, ]``pass:c[myfun2]``
-Options:: none
 Calls::
 . xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun1[``pass:c[myfun1]``]
 . xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:myfun2[``pass:c[myfun2]``] (pass:c[cross-calls1.zsh])
-Called by:: none
+None:: arguments, explicit status, options, callers
 Source:: pass:c[cross-calls2.zsh]:1[[end:cross-calls2.2e.zsh:.body.]]
 --
 
@@ -49,15 +46,12 @@ myfun1
 No header comment.
 
 [horizontal]
-Arguments:: none
 Return::
-pass:c[status: status of the last command] +
 pass:c[stdout: yes]
-Options:: none
-Calls:: none
 Called by::
 pass:c[cross-calls2.zsh]:
 xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:.body.[Script body]
+None:: arguments, explicit status, options, calls
 Source:: pass:c[cross-calls2.zsh]:6[[end:cross-calls2.2e.zsh:myfun1]]
 --
 
@@ -73,15 +67,12 @@ myfun3
 No header comment.
 
 [horizontal]
-Arguments:: none
 Return::
-pass:c[status: status of the last command] +
 pass:c[stdout: yes]
-Options:: none
-Calls:: none
 Called by::
 pass:c[cross-calls1.zsh]:
 xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:.body.[Script body]
+None:: arguments, explicit status, options, calls
 Source:: pass:c[cross-calls2.zsh]:10[[end:cross-calls2.2e.zsh:myfun3]]
 --
 
@@ -97,14 +88,13 @@ uses-command
 No header comment.
 
 [horizontal]
-Arguments:: none
 Return::
-pass:c[status: status of the last command] +
-pass:c[stdout: Unknown (external or undefined command: ]``pass:c[uname]``pass:c[)]
-Options:: none
+pass:c[stdout: Unknown]
 Calls::
 . xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:mock[``pass:c[mock]``] (pass:c[cross-calls1.zsh])
-Called by:: none
+Notes::
+pass:c[why stdout is Unknown: external or undefined command: ]``pass:c[uname]``
+None:: arguments, explicit status, options, callers
 Source:: pass:c[cross-calls2.zsh]:14[[end:cross-calls2.2e.zsh:uses-command]]
 --
 

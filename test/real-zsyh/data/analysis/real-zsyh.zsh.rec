@@ -20,9 +20,10 @@ entity is-at-least autoload is-at-least 0 0
 desc .body. \#\ Copyright\ \(c\)\ 2010-2016\ zsh-syntax-highlighting\ contributors
 desc .body. \#\ All\ rights\ reserved.
 row .body. Arguments t:Unknown\ \(eval\ runs\ a\ string\ built\ at\ run\ time\)
+row .body. Return t:stdout:\ Unknown
 row .body. Return t:status:\  c:1 t:\;\  t:status\ of\ the\ last\ command t:\ when\ no\ return\ runs
-row .body. Return t:stdout:\ Unknown\ \( t:code\ read\ at\ run\ time t::\  c:eval t:\;\  t:callee t::\  c:_zsh_highlight_bind_widgets t:,\  c:_zsh_highlight_load_highlighters t:,\  c:add-zsh-hook t:\)
-row .body. Return t:sets:\  c:zsh_highlight__aliases t:\ \(scalar\) t:,\  c:ZSH_HIGHLIGHT_VERSION t:\ \(scalar\) t:,\  c:ZSH_HIGHLIGHT_REVISION t:\ \(scalar\) t:,\  c:zsh_highlight__pat_static_bug t:\ \(scalar\) t:,\  c:ZSH_HIGHLIGHT_HIGHLIGHTERS t:\ \(array\) t:,\  c:ZSH_HIGHLIGHT_STYLES t:\ \(associative\)
+row .body. Notes t:sets:\  c:zsh_highlight__aliases t:\ \(scalar\) t:,\  c:ZSH_HIGHLIGHT_VERSION t:\ \(scalar\) t:,\  c:ZSH_HIGHLIGHT_REVISION t:\ \(scalar\) t:,\  c:zsh_highlight__pat_static_bug t:\ \(scalar\) t:,\  c:ZSH_HIGHLIGHT_HIGHLIGHTERS t:\ \(array\) t:,\  c:ZSH_HIGHLIGHT_STYLES t:\ \(associative\)
+row .body. Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:eval t:\;\  t:callee t::\  c:_zsh_highlight_bind_widgets t:,\  c:_zsh_highlight_load_highlighters t:,\  c:add-zsh-hook
 row .body. Options t:none
 call .body. real-zsyh.zsh is-at-least is-at-least
 call .body. real-zsyh.zsh .5f.zsh.5f.highlight.5f.bind.5f.widgets _zsh_highlight_bind_widgets
@@ -37,10 +38,11 @@ desc .5f.zsh.5f.highlight \#
 desc .5f.zsh.5f.highlight \#\ Invokes\ each\ highlighter\ that\ needs\ updating.
 desc .5f.zsh.5f.highlight \#\ This\ function\ is\ supposed\ to\ be\ called\ whenever\ the\ ZLE\ state\ changes.
 row .5f.zsh.5f.highlight Arguments t:Unknown\ \(eval\ runs\ a\ string\ built\ at\ run\ time\)
+row .5f.zsh.5f.highlight Return t:stdout:\ Unknown
 row .5f.zsh.5f.highlight Return t:status:\  c:ret t:\ \(holds\  c:\$\? t:\ of\ the\ preceding\ command,\ or\ a\ value\ set\ elsewhere\)
-row .5f.zsh.5f.highlight Return t:stdout:\ Unknown\ \( t:run-time\ command\ word t::\  c:\$zsh_highlight__pat_static_bug t:,\  c:\"_zsh_highlight_highlighter_\$\{highlighter\}_predicate\" t:,\  c:\"_zsh_highlight_highlighter_\$\{highlighter\}_paint\" t:\;\  t:builtin\ that\ can\ print t::\  c:typeset t:\;\  t:code\ read\ at\ run\ time t::\  c:eval t:\)
-row .5f.zsh.5f.highlight Return t:sets:\  c:region_highlight t:\ \(array\) t:,\  c:ZSH_HIGHLIGHT_HIGHLIGHTERS t:\ \(array\) t:,\  c:_ZSH_HIGHLIGHT_PRIOR_BUFFER t:\ \(scalar\) t:,\  c:_ZSH_HIGHLIGHT_PRIOR_CURSOR t:\ \(integer\)
-row .5f.zsh.5f.highlight Return t:sets\ the\ parameter\ named\ by:\  c:\$cache_place t:\ \(array\;\ name\ Unknown\ \(computed\ at\ run\ time\)\)
+row .5f.zsh.5f.highlight Notes t:sets:\  c:region_highlight t:\ \(array\) t:,\  c:ZSH_HIGHLIGHT_HIGHLIGHTERS t:\ \(array\) t:,\  c:_ZSH_HIGHLIGHT_PRIOR_BUFFER t:\ \(scalar\) t:,\  c:_ZSH_HIGHLIGHT_PRIOR_CURSOR t:\ \(integer\)
+row .5f.zsh.5f.highlight Notes t:sets\ the\ parameter\ named\ by:\  c:\$cache_place t:\ \(array\;\ name\ Unknown\ \(computed\ at\ run\ time\)\)
+row .5f.zsh.5f.highlight Notes t:why\ stdout\ is\ Unknown:\  t:run-time\ command\ word t::\  c:\$zsh_highlight__pat_static_bug t:,\  c:\"_zsh_highlight_highlighter_\$\{highlighter\}_predicate\" t:,\  c:\"_zsh_highlight_highlighter_\$\{highlighter\}_paint\" t:\;\  t:builtin\ that\ can\ print t::\  c:typeset t:\;\  t:code\ read\ at\ run\ time t::\  c:eval
 row .5f.zsh.5f.highlight Options t:set:\  c:localoptions t:,\  c:warncreateglobal
 row .5f.zsh.5f.highlight Options t:unset:\  c:ksharrays
 row .5f.zsh.5f.highlight Options t:scope:\ local\ to\ the\ function\ \( c:setopt\ localoptions t:\)
@@ -62,7 +64,7 @@ row .5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight Arguments c:\$2 t:\ →\  
 row .5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight Arguments c:\$3 t:\ →\  c:first
 row .5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight Arguments c:\$4 t:\ →\  c:second
 row .5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight Return t:status:\  c:0 t:\;\  t:status\ of\ the\ last\ command t:\ when\ no\ return\ runs
-row .5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight Return t:sets:\  c:region_highlight t:\ \(array\)
+row .5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight Notes t:sets:\  c:region_highlight t:\ \(array\)
 row .5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight Options t:none
 defsite .5f.zsh.5f.highlight.5f.buffer.5f.modified 228 231 ''
 sig .5f.zsh.5f.highlight.5f.buffer.5f.modified _zsh_highlight_buffer_modified
@@ -90,52 +92,58 @@ row .5f.zsh.5f.highlight.5f.add.5f.highlight Arguments c:\$1 t:\ →\  c:start
 row .5f.zsh.5f.highlight.5f.add.5f.highlight Arguments c:\$2 t:\ →\  c:end
 row .5f.zsh.5f.highlight.5f.add.5f.highlight Arguments c:\$@ t:\ \(after\  c:shift t:\)
 row .5f.zsh.5f.highlight.5f.add.5f.highlight Return t:status:\  t:status\ of\ the\ last\ command
-row .5f.zsh.5f.highlight.5f.add.5f.highlight Return t:sets:\  c:region_highlight t:\ \(array\)
+row .5f.zsh.5f.highlight.5f.add.5f.highlight Notes t:sets:\  c:region_highlight t:\ \(array\)
 row .5f.zsh.5f.highlight.5f.add.5f.highlight Options t:none
 defsite .5f.zsh.5f.highlight.5f.call.5f.widget 266 270 ''
 sig .5f.zsh.5f.highlight.5f.call.5f.widget _zsh_highlight_call_widget\ \"\$@\"
 desc .5f.zsh.5f.highlight.5f.call.5f.widget \#\ Helper\ for\ _zsh_highlight_bind_widgets
 desc .5f.zsh.5f.highlight.5f.call.5f.widget \#\ \$1\ is\ name\ of\ widget\ to\ call
 row .5f.zsh.5f.highlight.5f.call.5f.widget Arguments c:\$@
+row .5f.zsh.5f.highlight.5f.call.5f.widget Return t:stdout:\ Unknown
 row .5f.zsh.5f.highlight.5f.call.5f.widget Return t:status:\  t:status\ of\ the\ last\ command
-row .5f.zsh.5f.highlight.5f.call.5f.widget Return t:stdout:\ Unknown\ \( t:builtin\ that\ can\ print t::\  c:zle t:\;\  t:callee t::\  c:_zsh_highlight t:\)
+row .5f.zsh.5f.highlight.5f.call.5f.widget Notes t:why\ stdout\ is\ Unknown:\  t:builtin\ that\ can\ print t::\  c:zle t:\;\  t:callee t::\  c:_zsh_highlight
 row .5f.zsh.5f.highlight.5f.call.5f.widget Options t:none
 call .5f.zsh.5f.highlight.5f.call.5f.widget real-zsyh.zsh .5f.zsh.5f.highlight _zsh_highlight
 defsite .5f.zsh.5f.highlight.5f.bind.5f.widgets 273 337 ''
 sig .5f.zsh.5f.highlight.5f.bind.5f.widgets _zsh_highlight_bind_widgets
 desc .5f.zsh.5f.highlight.5f.bind.5f.widgets \#\ Rebind\ all\ ZLE\ widgets\ to\ make\ them\ invoke\ _zsh_highlights.
 row .5f.zsh.5f.highlight.5f.bind.5f.widgets Arguments t:none
+row .5f.zsh.5f.highlight.5f.bind.5f.widgets Return t:stdout:\ Unknown
 row .5f.zsh.5f.highlight.5f.bind.5f.widgets Return t:status:\  c:1 t:\;\  t:status\ of\ the\ last\ command t:\ when\ no\ return\ runs
-row .5f.zsh.5f.highlight.5f.bind.5f.widgets Return t:stdout:\ Unknown\ \( t:builtin\ that\ can\ print t::\  c:zle t:\;\  t:code\ read\ at\ run\ time t::\  c:eval t:\)
+row .5f.zsh.5f.highlight.5f.bind.5f.widgets Notes t:why\ stdout\ is\ Unknown:\  t:builtin\ that\ can\ print t::\  c:zle t:\;\  t:code\ read\ at\ run\ time t::\  c:eval
 row .5f.zsh.5f.highlight.5f.bind.5f.widgets Options t:set:\  c:localoptions
 row .5f.zsh.5f.highlight.5f.bind.5f.widgets Options t:unset:\  c:ksharrays
 row .5f.zsh.5f.highlight.5f.bind.5f.widgets Options t:scope:\ local\ to\ the\ function\ \( c:setopt\ localoptions t:\)
 defsite .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1 313 0 .5f.zsh.5f.highlight.5f.bind.5f.widgets
 sig .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1 _zsh_highlight_widget_\$\{\(q\)prefix\}-\$\{\(q\)cur_widget\}\ \"\$@\"
 row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1 Arguments c:\$@
+row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1 Return t:stdout:\ Unknown
 row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1 Return t:status:\  t:status\ of\ the\ last\ command
-row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1 Return t:stdout:\ Unknown\ \( t:callee t::\  c:_zsh_highlight_call_widget t:\)
+row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1 Notes t:why\ stdout\ is\ Unknown:\  t:callee t::\  c:_zsh_highlight_call_widget
 row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1 Options t:none
 call .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1 real-zsyh.zsh .5f.zsh.5f.highlight.5f.call.5f.widget _zsh_highlight_call_widget
 defsite .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2 318 0 .5f.zsh.5f.highlight.5f.bind.5f.widgets
 sig .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2 _zsh_highlight_widget_\$\{\(q\)prefix\}-\$\{\(q\)cur_widget\}\ \"\$@\"
 row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2 Arguments c:\$@
+row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2 Return t:stdout:\ Unknown
 row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2 Return t:status:\  t:status\ of\ the\ last\ command
-row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2 Return t:stdout:\ Unknown\ \( t:callee t::\  c:_zsh_highlight_call_widget t:\)
+row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2 Notes t:why\ stdout\ is\ Unknown:\  t:callee t::\  c:_zsh_highlight_call_widget
 row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2 Options t:none
 call .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2 real-zsyh.zsh .5f.zsh.5f.highlight.5f.call.5f.widget _zsh_highlight_call_widget
 defsite .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3 322 0 .5f.zsh.5f.highlight.5f.bind.5f.widgets
 sig .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3 _zsh_highlight_widget_\$\{\(q\)prefix\}-\$\{\(q\)cur_widget\}\ \"\$@\"
 row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3 Arguments c:\$@
+row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3 Return t:stdout:\ Unknown
 row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3 Return t:status:\  t:status\ of\ the\ last\ command
-row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3 Return t:stdout:\ Unknown\ \( t:callee t::\  c:_zsh_highlight_call_widget t:\)
+row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3 Notes t:why\ stdout\ is\ Unknown:\  t:callee t::\  c:_zsh_highlight_call_widget
 row .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3 Options t:none
 call .5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3 real-zsyh.zsh .5f.zsh.5f.highlight.5f.call.5f.widget _zsh_highlight_call_widget
 defsite .5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d. 328 328 .5f.zsh.5f.highlight.5f.bind.5f.widgets
 sig .5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d. _zsh_highlight_widget_\$\{cur_widget\}
 row .5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d. Arguments t:none
+row .5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d. Return t:stdout:\ Unknown
 row .5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d. Return t:status:\  t:status\ of\ the\ last\ command
-row .5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d. Return t:stdout:\ Unknown\ \( t:callee t::\  c:_zsh_highlight t:\)
+row .5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d. Notes t:why\ stdout\ is\ Unknown:\  t:callee t::\  c:_zsh_highlight
 row .5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d. Options t:none
 call .5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d. real-zsyh.zsh .5f.zsh.5f.highlight _zsh_highlight
 defsite .5f.zsh.5f.highlight.5f.load.5f.highlighters 343 378 ''
@@ -145,23 +153,26 @@ desc .5f.zsh.5f.highlight.5f.load.5f.highlighters \#
 desc .5f.zsh.5f.highlight.5f.load.5f.highlighters \#\ Arguments:
 desc .5f.zsh.5f.highlight.5f.load.5f.highlighters \#\ \ \ 1\)\ Path\ to\ the\ highlighters\ directory.
 row .5f.zsh.5f.highlight.5f.load.5f.highlighters Arguments c:\$1
+row .5f.zsh.5f.highlight.5f.load.5f.highlighters Return t:stdout:\ Unknown
 row .5f.zsh.5f.highlight.5f.load.5f.highlighters Return t:status:\  c:1 t:\;\  t:status\ of\ the\ last\ command t:\ when\ no\ return\ runs
-row .5f.zsh.5f.highlight.5f.load.5f.highlighters Return t:stdout:\ Unknown\ \( t:code\ read\ at\ run\ time t::\  c:source t:,\  c:eval t:\)
+row .5f.zsh.5f.highlight.5f.load.5f.highlighters Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:source t:,\  c:eval
 row .5f.zsh.5f.highlight.5f.load.5f.highlighters Options t:set:\  c:localoptions
 row .5f.zsh.5f.highlight.5f.load.5f.highlighters Options t:unset:\  c:ksharrays
 row .5f.zsh.5f.highlight.5f.load.5f.highlighters Options t:scope:\ local\ to\ the\ function\ \( c:setopt\ localoptions t:\)
 defsite .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.1 372 0 .5f.zsh.5f.highlight.5f.load.5f.highlighters
 sig .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.1 _zsh_highlight_highlighter_\$\{\(q\)highlighter\}_paint\ \"\$@\"
 row .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.1 Arguments c:\$@
+row .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.1 Return t:stdout:\ Unknown
 row .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.1 Return t:status:\  t:status\ of\ the\ last\ command
-row .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.1 Return t:stdout:\ Unknown\ \( t:run-time\ command\ word t::\  c:_zsh_highlight_\$\{\(q\)highlighter\}_highlighter t:\)
+row .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.1 Notes t:why\ stdout\ is\ Unknown:\  t:run-time\ command\ word t::\  c:_zsh_highlight_\$\{\(q\)highlighter\}_highlighter
 row .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.1 Options t:none
 dynamic .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.1 _zsh_highlight_\$\{\(q\)highlighter\}_highlighter
 defsite .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.2 373 0 .5f.zsh.5f.highlight.5f.load.5f.highlighters
 sig .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.2 _zsh_highlight_highlighter_\$\{\(q\)highlighter\}_predicate\ \"\$@\"
 row .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.2 Arguments c:\$@
+row .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.2 Return t:stdout:\ Unknown
 row .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.2 Return t:status:\  t:status\ of\ the\ last\ command
-row .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.2 Return t:stdout:\ Unknown\ \( t:run-time\ command\ word t::\  c:_zsh_highlight_\$\{\(q\)highlighter\}_highlighter_predicate t:\)
+row .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.2 Notes t:why\ stdout\ is\ Unknown:\  t:run-time\ command\ word t::\  c:_zsh_highlight_\$\{\(q\)highlighter\}_highlighter_predicate
 row .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.2 Options t:none
 dynamic .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.2 _zsh_highlight_\$\{\(q\)highlighter\}_highlighter_predicate
 defsite .5f.zsh.5f.highlight.5f.preexec.5f.hook 398 402 ''
@@ -169,7 +180,7 @@ sig .5f.zsh.5f.highlight.5f.preexec.5f.hook _zsh_highlight_preexec_hook
 desc .5f.zsh.5f.highlight.5f.preexec.5f.hook \#\ Reset\ scratch\ variables\ when\ commandline\ is\ done.
 row .5f.zsh.5f.highlight.5f.preexec.5f.hook Arguments t:none
 row .5f.zsh.5f.highlight.5f.preexec.5f.hook Return t:status:\  t:status\ of\ the\ last\ command
-row .5f.zsh.5f.highlight.5f.preexec.5f.hook Return t:sets:\  c:_ZSH_HIGHLIGHT_PRIOR_BUFFER t:\ \(scalar\) t:,\  c:_ZSH_HIGHLIGHT_PRIOR_CURSOR t:\ \(integer\)
+row .5f.zsh.5f.highlight.5f.preexec.5f.hook Notes t:sets:\  c:_ZSH_HIGHLIGHT_PRIOR_BUFFER t:\ \(scalar\) t:,\  c:_ZSH_HIGHLIGHT_PRIOR_CURSOR t:\ \(integer\)
 row .5f.zsh.5f.highlight.5f.preexec.5f.hook Options t:none
 sig add-zsh-hook add-zsh-hook\ \"\$@\"
 desc add-zsh-hook \#\ Add\ to\ HOOK\ the\ given\ FUNCTION.
@@ -186,9 +197,10 @@ row add-zsh-hook Arguments c:\$1 t:\ \(default:\  c:\$\{\(@j:\|:\)hooktypes\} t:
 row add-zsh-hook Arguments c:\$2 t:\ →\  c:fn t:\ \(after\  c:shift t:\)
 row add-zsh-hook Arguments c:\$@
 row add-zsh-hook Arguments c:\$\# t:\ \(after\  c:shift t:\) t:\ -\ the\ argument\ count\ is\ read
+row add-zsh-hook Return t:stdout:\ Unknown
 row add-zsh-hook Return t:status:\  c:1 t:,\  t:status\ of\ the\ preceding\ command t:,\  c:\$\(\(\ 1\ -\ help\ \)\) t:\ \(expression\) t:\;\  t:status\ of\ the\ last\ command t:\ when\ no\ return\ runs
-row add-zsh-hook Return t:stdout:\ Unknown\ \( t:builtin\ that\ can\ print t::\  c:typeset t:,\  c:autoload t:\;\  t:output\ to\ a\ run-time\ file\ descriptor t:\)
-row add-zsh-hook Return t:sets\ the\ parameter\ named\ by:\  c:\$hook t:\ \(array\;\ name\ Unknown\ \(computed\ at\ run\ time\)\)
+row add-zsh-hook Notes t:sets\ the\ parameter\ named\ by:\  c:\$hook t:\ \(array\;\ name\ Unknown\ \(computed\ at\ run\ time\)\)
+row add-zsh-hook Notes t:why\ stdout\ is\ Unknown:\  t:builtin\ that\ can\ print t::\  c:typeset t:,\  c:autoload t:\;\  t:output\ to\ a\ run-time\ file\ descriptor
 row add-zsh-hook Options t:emulate:\  c:emulate\ -L\ zsh t:\ \(resets\ only\ the\ options\ that\ affect\ portability\)
 row add-zsh-hook Options t:scope:\ local\ to\ the\ function\ \( c:emulate\ -L t:\)
 sig is-at-least is-at-least\ \$1\ \[\$2\]

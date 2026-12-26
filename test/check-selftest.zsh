@@ -80,16 +80,17 @@ link() { REPLY="xref:h.zsh.adoc#fn:h.2e.zsh:${1}[\`pass:c[$1]\`]" }
 #   CALLS, CALLERS  lists of ids; FIELDS  lines between Called by and Source
 entry() {
     local id=$1 t
-    local -a l
+    local -a l none
     print -r -- "[[fn:h.2e.zsh:$id]]${NL}== pass:c[$id]${NL}${NL}[%unbreakable]${NL}--${NL}....${NL}$id \"\$@\"${NL}....${NL}"
     print -r -- "pass:c[Summary.]${NL}${NL}[%hardbreaks]${NL}pass:c[Calls:: in a description is no field]${NL}"
-    print -r -- "[horizontal]${NL}Arguments:: none${NL}Return:: none${NL}Options:: none"
+    print -r -- "[horizontal]${NL}Arguments::${NL}\`pass:c[\$1]\`"
     for t in ${=2}; do link $t; l+=( ". $REPLY" ); done
-    if (( $#l )); then print -r -- "Calls::"; print -rl -- $l; else print -r -- "Calls:: none"; fi
+    if (( $#l )); then print -r -- "Calls::"; print -rl -- $l; else none+=( calls ); fi
     [[ $id == dyn ]] && print -r -- "${NL}+${NL}Unknown callee: the command word \`pass:c[\$1]\` is computed at run time"
     l=(); for t in ${=3}; do link $t; l+=( $REPLY ); done
-    if (( $#l )); then print -r -- "Called by::${NL}pass:c[h.zsh]:${NL}${(pj:,\n:)l}"; else print -r -- "Called by:: none"; fi
+    if (( $#l )); then print -r -- "Called by::${NL}pass:c[h.zsh]:${NL}${(pj:,\n:)l}"; else none+=( callers ); fi
     [[ -n $5 ]] && print -r -- $5
+    (( $#none )) && print -r -- "None:: options, ${(j:, :)none}"
     print -r -- "Source:: $4[[end:h.2e.zsh:$id]]${NL}--${NL}"
 }
 
@@ -177,14 +178,14 @@ expect 'a: an entry is removed' a 'h.zsh/withgen: defined at line 19, but it has
 fixture; link inner; t=". $REPLY"; link .2e.helper; change "$t$NL. $REPLY" ". $REPLY$NL$t"; mkpdf
 expect 'b: two callees are swapped' b 'h.zsh/nested-outer: .helper (first at line 38) is listed before inner (first at line 36)'
 
-fixture; link .2192.other; change "Calls::$NL. $REPLY${NL}Called by:: none${NL}Uses::" "Calls:: none${NL}Called by:: none${NL}Uses::"
+fixture; link .2192.other; change "Calls::$NL. $REPLY${NL}Uses:: \`builtin\`, \`command\`${NL}None:: options, callers" "Uses:: \`builtin\`, \`command\`${NL}None:: options, calls, callers"
 link usesbuiltin; change "$REPLY,$NL" ''; mkpdf
 expect 'b: a callee is missing' b 'h.zsh/usesbuiltin: calls →other at line 16, but the entry does not list it'
 
 fixture; link dyn; change "$REPLY,$NL" ''; mkpdf
 expect 'c: a caller is removed' c 'h.zsh/dyn calls h.zsh/.helper, but h.zsh/.helper does not list it under Called by'
 
-fixture; change "Called by:: none${NL}Source:: pass:c[h.zsh]:28" ". xref:h.zsh.adoc#fn:h.2e.zsh:print[print]${NL}Called by:: none${NL}Source:: pass:c[h.zsh]:28"; mkpdf
+fixture; change "None:: options, callers${NL}Source:: pass:c[h.zsh]:28" ". xref:h.zsh.adoc#fn:h.2e.zsh:print[print]${NL}None:: options, callers${NL}Source:: pass:c[h.zsh]:28"; mkpdf
 expect 'd: a callee is no function' 'b, d' 'h.zsh/passer: the callee h.2e.zsh:print has no entry'
 
 fixture; entry zmodload '' '' 'autoload function (loaded from $fpath, not defined in pass:c[h.zsh])' >> $doc; mkpdf
@@ -204,6 +205,9 @@ expect 'b: a generated entry states a wrong line' b 'eval defines the function a
 
 fixture; link dyn; change "$REPLY,$NL" "$REPLY,$NL$REPLY,$NL"; mkpdf
 expect 'c: a caller is listed twice' c 'more than once'
+
+fixture; link passer; change "None:: options, callers${NL}Source:: pass:c[h.zsh]:28" "None:: options, calls, callers${NL}Source:: pass:c[h.zsh]:28"; mkpdf
+expect 'c: calls are listed and stated as none' 'b, c' 'lists calls and states that there are none'
 
 fixture; mkpdf; print > $tmp/repo/new-file; git -C $tmp/repo add new-file
 expect 'f: the repository has a new file' f 'not in the baseline: A  new-file'

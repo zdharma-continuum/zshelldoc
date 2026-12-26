@@ -21,15 +21,12 @@ Documentation automatically generated with `zshelldoc'
 [%unbreakable]
 --
 [horizontal]
-Arguments:: none
 Return::
-pass:c[status: status of the last command] +
 pass:c[stdout: yes, via ]``pass:c[myfun1]``pass:c[, ]``pass:c[myfun3]``
-Options:: none
 Calls::
 . xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:myfun1[``pass:c[myfun1]``]
 . xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun3[``pass:c[myfun3]``] (pass:c[cross-calls2.zsh])
-Called by:: none
+None:: arguments, explicit status, options, callers
 Source:: pass:c[cross-calls1.zsh]:1[[end:cross-calls1.2e.zsh:.body.]]
 --
 
@@ -45,15 +42,12 @@ myfun1
 No header comment.
 
 [horizontal]
-Arguments:: none
 Return::
-pass:c[status: status of the last command] +
 pass:c[stdout: yes]
-Options:: none
-Calls:: none
 Called by::
 pass:c[cross-calls1.zsh]:
 xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:.body.[Script body]
+None:: arguments, explicit status, options, calls
 Source:: pass:c[cross-calls1.zsh]:1[[end:cross-calls1.2e.zsh:myfun1]]
 --
 
@@ -69,15 +63,12 @@ myfun2
 No header comment.
 
 [horizontal]
-Arguments:: none
 Return::
-pass:c[status: status of the last command] +
 pass:c[stdout: yes]
-Options:: none
-Calls:: none
 Called by::
 pass:c[cross-calls2.zsh]:
 xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:.body.[Script body]
+None:: arguments, explicit status, options, calls
 Source:: pass:c[cross-calls1.zsh]:5[[end:cross-calls1.2e.zsh:myfun2]]
 --
 
@@ -93,15 +84,12 @@ mock
 No header comment.
 
 [horizontal]
-Arguments:: none
-Return::
-pass:c[status: status of the last command]
-Options:: none
 Calls::
 . xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:uname[``pass:c[uname]``]
 Called by::
 pass:c[cross-calls2.zsh]:
 xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:uses-command[``pass:c[uses-command]``]
+None:: arguments, explicit status, options
 Source:: pass:c[cross-calls1.zsh]:9[[end:cross-calls1.2e.zsh:mock]]
 --
 
@@ -117,14 +105,10 @@ uname
 Defined inside ``pass:c[mock]``
 
 [horizontal]
-Arguments:: none
-Return::
-pass:c[status: status of the last command]
-Options:: none
-Calls:: none
 Called by::
 pass:c[cross-calls1.zsh]:
 xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:mock[``pass:c[mock]``]
+None:: arguments, explicit status, options, calls
 Source:: pass:c[cross-calls1.zsh]:10[[end:cross-calls1.2e.zsh:uname]]
 --
 

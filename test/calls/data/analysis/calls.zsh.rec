@@ -155,7 +155,7 @@ defsite t-control 32 41 ''
 sig t-control t-control
 row t-control Arguments t:none
 row t-control Return t:status:\  t:status\ of\ the\ last\ command
-row t-control Return t:sets:\  c:x t:\ \(scalar\)
+row t-control Notes t:sets:\  c:x t:\ \(scalar\)
 row t-control Options t:none
 call t-control calls.zsh h1 h1
 call t-control calls.zsh h2 h2
@@ -167,7 +167,7 @@ defsite t-altsyntax 42 47 ''
 sig t-altsyntax t-altsyntax\ \$1
 row t-altsyntax Arguments c:\$1
 row t-altsyntax Return t:status:\  t:status\ of\ the\ last\ command
-row t-altsyntax Return t:sets:\  c:x t:\ \(scalar\)
+row t-altsyntax Notes t:sets:\  c:x t:\ \(scalar\)
 row t-altsyntax Options t:none
 call t-altsyntax calls.zsh h1 h1
 call t-altsyntax calls.zsh h2 h2
@@ -177,8 +177,8 @@ call t-altsyntax calls.zsh h5 h5
 defsite t-subst 48 52 ''
 sig t-subst t-subst
 row t-subst Arguments t:none
-row t-subst Return t:status:\  t:status\ of\ the\ last\ command
 row t-subst Return t:stdout:\ yes
+row t-subst Return t:status:\  t:status\ of\ the\ last\ command
 row t-subst Options t:none
 call t-subst calls.zsh h1 h1
 call t-subst calls.zsh h2 h2
@@ -201,15 +201,16 @@ call t-precommand calls.zsh h4 h4
 defsite t-bypass 59 63 ''
 sig t-bypass t-bypass
 row t-bypass Arguments t:none
-row t-bypass Return t:status:\  t:status\ of\ the\ last\ command
 row t-bypass Return t:stdout:\ yes
+row t-bypass Return t:status:\  t:status\ of\ the\ last\ command
 row t-bypass Options t:none
 nameref t-bypass calls.zsh h3 h3
 defsite t-eval 64 70 ''
 sig t-eval t-eval
 row t-eval Arguments t:Unknown\ \(eval\ runs\ a\ string\ built\ at\ run\ time\)
+row t-eval Return t:stdout:\ Unknown
 row t-eval Return t:status:\  t:status\ of\ the\ last\ command
-row t-eval Return t:stdout:\ Unknown\ \( t:code\ read\ at\ run\ time t::\  c:eval t:\)
+row t-eval Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:eval
 row t-eval Options t:none
 call t-eval calls.zsh h1 h1
 call t-eval calls.zsh h2 h2
@@ -236,9 +237,9 @@ call t-prefix calls.zsh h3 h3
 defsite t-not-calls 81 110 ''
 sig t-not-calls t-not-calls
 row t-not-calls Arguments t:none
-row t-not-calls Return t:status:\  t:status\ of\ the\ last\ command
 row t-not-calls Return t:stdout:\ yes
-row t-not-calls Return t:sets:\  c:h2 t:\ \(scalar\) t:,\  c:functions t:\ \(associative\)
+row t-not-calls Return t:status:\  t:status\ of\ the\ last\ command
+row t-not-calls Notes t:sets:\  c:h2 t:\ \(scalar\) t:,\  c:functions t:\ \(associative\)
 row t-not-calls Options t:none
 nameref t-not-calls calls.zsh h1 h1
 nameref t-not-calls calls.zsh h2 h2
@@ -246,8 +247,9 @@ nameref t-not-calls calls.zsh h3 h3
 defsite t-heredoc-subst 111 118 ''
 sig t-heredoc-subst t-heredoc-subst
 row t-heredoc-subst Arguments t:none
+row t-heredoc-subst Return t:stdout:\ Unknown
 row t-heredoc-subst Return t:status:\  t:status\ of\ the\ last\ command
-row t-heredoc-subst Return t:stdout:\ Unknown\ \( t:external\ or\ undefined\ command t::\  c:cat t:\)
+row t-heredoc-subst Notes t:why\ stdout\ is\ Unknown:\  t:external\ or\ undefined\ command t::\  c:cat
 row t-heredoc-subst Options t:none
 call t-heredoc-subst calls.zsh h1 h1
 call t-heredoc-subst calls.zsh h2 h2
@@ -302,8 +304,9 @@ call t-empty-array calls.zsh h3 h3
 defsite t-eval-def 141 144 ''
 sig t-eval-def t-eval-def\ \$1
 row t-eval-def Arguments c:\$1
+row t-eval-def Return t:stdout:\ Unknown
 row t-eval-def Return t:status:\  t:status\ of\ the\ last\ command
-row t-eval-def Return t:stdout:\ Unknown\ \( t:code\ read\ at\ run\ time t::\  c:eval t:\)
+row t-eval-def Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:eval
 row t-eval-def Options t:none
 defsite t-eval-def.gen.1 142 0 t-eval-def
 sig t-eval-def.gen.1 gen_\$1
@@ -327,8 +330,8 @@ call t-case-glob calls.zsh h2 h2
 defsite t-multiline-subst 151 156 ''
 sig t-multiline-subst t-multiline-subst
 row t-multiline-subst Arguments t:none
-row t-multiline-subst Return t:status:\  t:status\ of\ the\ last\ command
 row t-multiline-subst Return t:stdout:\ yes
+row t-multiline-subst Return t:status:\  t:status\ of\ the\ last\ command
 row t-multiline-subst Options t:none
 call t-multiline-subst calls.zsh h1 h1
 call t-multiline-subst calls.zsh h2 h2
@@ -344,8 +347,8 @@ call t-comment-in-subst calls.zsh h3 h3
 defsite t-proc-redirect 162 164 ''
 sig t-proc-redirect t-proc-redirect
 row t-proc-redirect Arguments t:none
-row t-proc-redirect Return t:status:\  t:status\ of\ the\ last\ command
 row t-proc-redirect Return t:stdout:\ yes
+row t-proc-redirect Return t:status:\  t:status\ of\ the\ last\ command
 row t-proc-redirect Options t:none
 call t-proc-redirect calls.zsh h1 h1
 call t-proc-redirect calls.zsh h2 h2
@@ -390,8 +393,9 @@ call t-continuation calls.zsh h3 h3
 defsite t-dynamic 189 194 ''
 sig t-dynamic t-dynamic
 row t-dynamic Arguments t:none
+row t-dynamic Return t:stdout:\ Unknown
 row t-dynamic Return t:status:\  t:status\ of\ the\ last\ command
-row t-dynamic Return t:stdout:\ Unknown\ \( t:run-time\ command\ word t::\  c:\$f t:,\  c:\"\$f\" t:,\  c:\$\{f\} t:\)
+row t-dynamic Notes t:why\ stdout\ is\ Unknown:\  t:run-time\ command\ word t::\  c:\$f t:,\  c:\"\$f\" t:,\  c:\$\{f\}
 row t-dynamic Options t:none
 dynamic t-dynamic \$f
 dynamic t-dynamic \"\$f\"
@@ -399,8 +403,8 @@ dynamic t-dynamic \$\{f\}
 defsite t-nested-quotes 196 201 ''
 sig t-nested-quotes t-nested-quotes
 row t-nested-quotes Arguments t:none
-row t-nested-quotes Return t:status:\  t:status\ of\ the\ last\ command
 row t-nested-quotes Return t:stdout:\ yes
+row t-nested-quotes Return t:status:\  t:status\ of\ the\ last\ command
 row t-nested-quotes Options t:none
 call t-nested-quotes calls.zsh h1 h1
 call t-nested-quotes calls.zsh h2 h2
@@ -416,8 +420,9 @@ call t-case-subshell calls.zsh h4 h4
 defsite t-eval-anon 208 210 ''
 sig t-eval-anon t-eval-anon
 row t-eval-anon Arguments t:none
+row t-eval-anon Return t:stdout:\ Unknown
 row t-eval-anon Return t:status:\  t:status\ of\ the\ last\ command
-row t-eval-anon Return t:stdout:\ Unknown\ \( t:code\ read\ at\ run\ time t::\  c:eval t:\)
+row t-eval-anon Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:eval
 row t-eval-anon Options t:none
 call t-eval-anon calls.zsh h1 h1
 defsite t-case-negated-subshell 215 221 ''
@@ -454,15 +459,16 @@ call t-comments-in-subst calls.zsh h4 h4
 defsite t-heredoc-fd 239 244 ''
 sig t-heredoc-fd t-heredoc-fd
 row t-heredoc-fd Arguments t:none
+row t-heredoc-fd Return t:stdout:\ Unknown
 row t-heredoc-fd Return t:status:\  t:status\ of\ the\ last\ command
-row t-heredoc-fd Return t:stdout:\ Unknown\ \( t:external\ or\ undefined\ command t::\  c:cat t:\)
+row t-heredoc-fd Notes t:why\ stdout\ is\ Unknown:\  t:external\ or\ undefined\ command t::\  c:cat
 row t-heredoc-fd Options t:none
 call t-heredoc-fd calls.zsh h2 h2
 defsite t-arith-in-subst 245 247 ''
 sig t-arith-in-subst t-arith-in-subst
 row t-arith-in-subst Arguments t:none
-row t-arith-in-subst Return t:status:\  t:status\ of\ the\ last\ command
 row t-arith-in-subst Return t:stdout:\ yes
+row t-arith-in-subst Return t:status:\  t:status\ of\ the\ last\ command
 row t-arith-in-subst Options t:none
 call t-arith-in-subst calls.zsh h1 h1
 defsite t-function-in-string 248 252 ''
@@ -480,8 +486,9 @@ call t-assign-process-subst calls.zsh h1 h1
 defsite t-eval-dashes 256 258 ''
 sig t-eval-dashes t-eval-dashes
 row t-eval-dashes Arguments t:none
+row t-eval-dashes Return t:stdout:\ Unknown
 row t-eval-dashes Return t:status:\  t:status\ of\ the\ last\ command
-row t-eval-dashes Return t:stdout:\ Unknown\ \( t:code\ read\ at\ run\ time t::\  c:eval t:\)
+row t-eval-dashes Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:eval
 row t-eval-dashes Options t:none
 call t-eval-dashes calls.zsh h1 h1
 call t-eval-dashes calls.zsh h2 h2
@@ -489,8 +496,9 @@ defsite t-eval-assign 259 261 ''
 sig t-eval-assign t-eval-assign\ \$1
 row t-eval-assign Arguments c:\$1
 row t-eval-assign Arguments t:Unknown\ \(eval\ runs\ a\ string\ built\ at\ run\ time\)
+row t-eval-assign Return t:stdout:\ Unknown
 row t-eval-assign Return t:status:\  t:status\ of\ the\ last\ command
-row t-eval-assign Return t:stdout:\ Unknown\ \( t:code\ read\ at\ run\ time t::\  c:eval t:\)
+row t-eval-assign Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:eval
 row t-eval-assign Options t:none
 dynamic t-eval-assign \$1
 defsite .7b.t-brace-a.2c.t-brace-b.7d. 262 264 ''

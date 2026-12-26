@@ -528,6 +528,15 @@ read-doc() {
             case $field in
                 (Calls) E_CALLS[$cur]= ;;
                 ('Called by') E_BY[$cur]= ;;
+                (None)
+                    [[ ", ${l#None:: }," == *', calls,'* ]] && {
+                        (( ${+E_CALLS[$cur]} )) && fail c "$doc: entry $cur lists calls and states that there are none"
+                        E_CALLS[$cur]=
+                    }
+                    [[ ", ${l#None:: }," == *', callers,'* ]] && {
+                        (( ${+E_BY[$cur]} )) && fail c "$doc: entry $cur lists callers and states that there are none"
+                        E_BY[$cur]=
+                    } ;;
                 (Source) src=${l#Source::} ;;
             esac
         elif [[ $field == Source ]]; then
