@@ -613,7 +613,8 @@ zsd-an-walk() {
                         args+=( "${(Q)word//$'\x01'/\\\$}" )
                     done
                     # no entities from an eval inside a substitution or an autoload text
-                    zsd-an-unit "${(j: :)args}" $file "$cur" ${kind:+eval}
+                    zsd-an-unit "${(j: :)args}" $file "$cur" ${kind:+eval} ||
+                        zsd-an-record $file "$cur" unread eval
                     cmd=eval
                     (( k++ ))
                     continue
@@ -757,7 +758,8 @@ zsd-an-walk() {
 }
 
 # Analyse code found inside a word of file $2: a substitution ($4 empty) or the text
-# of an eval ($4 = eval). $3 = ids of the entities that own the word
+# of an eval ($4 = eval). $3 = ids of the entities that own the word. Status 1: the text
+# does not parse
 zsd-an-unit() {
     local base=${3%% *}
     local -a genids
@@ -769,12 +771,13 @@ zsd-an-unit() {
         return 1
     fi
     # "function $name" with no body: the run-time text holds the definition
-    [[ $4 == eval && $1 == [[:space:]]#function([[:space:]]##[^[:space:]\{\(][^[:space:]]#)##[[:space:]]# ]] && return 1
+    [[ $4 == eval && $1 == [[:space:]]#function([[:space:]]##[^[:space:]\{\(][^[:space:]]#)##[[:space:]]# ]] && return 0
     zsd-an-parse "$1" 0 || return 1
     local clean=$REPLY
     zsd-an-walk "$clean" $2 '' 0 $4
     zsd-an-mark "$1" "$clean" || return 1
     zsd-an-walk "$REPLY" $2 "$3" 1 $4
+    return 0
 }
 
 # First pass over the source file $1: entities, their lines, their text
@@ -970,9 +973,6 @@ zsd-an-main() {
             zsd-an-uses $name
         done
         unalias -m '*'
-        zsd-an-finish && ret=0
-    } always {
-        command rm -f $ZSD_AN_TMP/__zsd_f $ZSD_AN_TMP/err
         local -A called
         local file owners key word
         for key in "${(@Q)${(z)ZSD_AN_CALLS}}"; do
@@ -982,6 +982,9 @@ zsd-an-main() {
             (( ${+called[$key]} )) ||
                 zsd-an-record $file "$owners" dynref "${key%/*}" "${key##*/}" "$name" "$word"
         done
+        zsd-an-finish && ret=0
+    } always {
+        command rm -f $ZSD_AN_TMP/__zsd_f $ZSD_AN_TMP/err
         command rmdir $ZSD_AN_TMP
     }
     [[ -n $OPT_VERBOSE ]] && printf "${blue}==>${off} Analysis took %.1f s\n" $(( EPOCHREALTIME - t0 ))
