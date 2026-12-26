@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 #
-# install.zsh - zsd finds its programs and files in any bindir and datadir, also through a symlink
+# install.zsh - zsd finds its programs, files and version in any bindir and datadir, also through a symlink
 #
 # usage: zsh -f test/install.zsh
 
@@ -28,6 +28,8 @@ do
     out=$($prog in.zsh 2>&1)
     [[ -f zsdoc/in.zsh.adoc ]] || { print -r -- "FAIL  no document: $prog: $out"; (( bad++ )) }
     [[ ${${(M)${(f)out}:#Reading configuration from: *}#*: } -ef $config ]] || { print -r -- "FAIL  config not read: $prog"; (( bad++ )) }
+    out=$($prog --version 2>&1)
+    [[ $out == "zsd $(<$here/../VERSION)" ]] || { print -r -- "FAIL  --version: $prog: $out"; (( bad++ )) }
 done
 (( bad )) && exit 1
 print -r -- "install: ok - 3 ways to start zsd"

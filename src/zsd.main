@@ -2,9 +2,9 @@
 
 ### Options ###
 
-local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_RQUIET OPT_NOANSI OPT_CIGNORE OPT_FPATH OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_BASH OPT_TITLE OPT_HTML OPT_PDF
+local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_RQUIET OPT_NOANSI OPT_CIGNORE OPT_FPATH OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_BASH OPT_TITLE OPT_HTML OPT_PDF OPT_VERSION
 local -A opthash
-zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noansi -cignore: f: -fpath: -synopsis: -blocka: -blockb: -scomm -bash -title: -html -pdf || {
+zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noansi -cignore: f: -fpath: -synopsis: -blocka: -blockb: -scomm -bash -title: -html -pdf -version || {
     print "$fg[red]Error: Improper options given, see help (-h/--help)$reset_color"
     return 1
 }
@@ -27,6 +27,7 @@ zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noans
 (( ${+opthash[--title]} )) && OPT_TITLE=${opthash[--title]}
 (( ${+opthash[--html]} )) && OPT_HTML=--html
 (( ${+opthash[--pdf]} )) && OPT_PDF=--pdf
+(( ${+opthash[--version]} )) && OPT_VERSION=--version
 [[ -n $OPT_NOANSI ]] && {
     colors=()
     fg=()
@@ -53,6 +54,11 @@ local TRANSFORM=${ZERO:h}/zsd-transform DETECT=${ZERO:h}/zsd-detect ANALYZE=${ZE
 
 if [[ -n $OPT_HELP ]]; then
     zsd::usage
+    return 0
+fi
+
+if [[ -n $OPT_VERSION ]]; then
+    print -r -- "zsd $ZSD_VERSION"
     return 0
 fi
 

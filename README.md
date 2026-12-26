@@ -49,6 +49,7 @@ Options:
       --scomm      Strip comment char # from function comments
       --synopsis   Synopsis text of every file document. Line break \"... +\n\", paragraph \"...\n\n\"
       --title      Title of the master document, default: Code documentation
+      --version    Print the version of zsd
 
 Environment variables:
   ZSD_ASCIIDOCTOR      Program to run instead of asciidoctor

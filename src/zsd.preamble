@@ -27,7 +27,7 @@ ZSD_DIR="${ZERO%/*}"
   fi
 
   [ "x$ZSD_CONFIG" != "x" ] && {
-    [ "$1" != -q ] && [ "$2" != -q ] && [ "$3" != -q ] && [ "$1" != -r ] && [ "$2" != -r ] && [ "$3" != -r ] && echo "Reading configuration from: $ZSD_CONFIG"
+    [ "$1" != --version ] && [ "$1" != -q ] && [ "$2" != -q ] && [ "$3" != -q ] && [ "$1" != -r ] && [ "$2" != -r ] && [ "$3" != -r ] && echo "Reading configuration from: $ZSD_CONFIG"
     export ZSD_CONFIG
     [ -f "$ZSD_CONFIG" ] && . "$ZSD_CONFIG"
   }
@@ -71,7 +71,8 @@ zsd::usage () {
         '      --pdf        Build zsdoc/zsdoc.pdf with asciidoctor-pdf'
         '      --scomm      Strip comment char # from function comments'
         '      --synopsis   Synopsis text of every file document. Line break \"... +\n\", paragraph \"...\n\n\"'
-        '      --title      Title of the master document, default: Code documentation' " " 'Environment variables:'
+        '      --title      Title of the master document, default: Code documentation'
+        '      --version    Print the version of zsd' " " 'Environment variables:'
         '  ZSD_ASCIIDOCTOR      Program to run instead of asciidoctor'
         '  ZSD_ASCIIDOCTOR_PDF  Program to run instead of asciidoctor-pdf' " " 'Example --cignore values:'
         '  --cignore (\\#*FUNCTION:*{{{*|\\#*FUN:*{{{*)  Ignore comments like:# FUN: usage {{{'

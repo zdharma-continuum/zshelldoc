@@ -3,13 +3,13 @@ prefix = /usr/local
 bindir = $(prefix)/bin
 datadir = $(prefix)/share
 
-VERSION = 0.1.0
 bin_PROGRAMS = zsd zsd-transform zsd-detect zsd-analyze zsd-to-adoc
 
 all: $(bin_PROGRAMS)
 
-# each program is its sources in this order; a source without a suffix is a function body
-zsd: src/zsd.preamble src/noansi.mod src/pdf-dests.mod src/zsd.main
+# each program is its sources in this order; a source without a suffix is a function body,
+# VERSION becomes an assignment
+zsd: src/zsd.preamble VERSION src/noansi.mod src/pdf-dests.mod src/zsd.main
 zsd-transform: src/zsd-transform.preamble src/noansi.mod src/zsd-process-buffer src/zsd-trim-indent src/token-types.mod src/zsd-transform.main
 zsd-detect: src/zsd-detect.preamble src/noansi.mod src/zsd-process-buffer src/token-types.mod src/zsd-detect.main
 zsd-analyze: src/zsd-analyze.preamble src/analyze-args.mod src/analyze-options.mod src/analyze-return.mod src/zsd-analyze.main
@@ -18,6 +18,7 @@ zsd-to-adoc: src/zsd-to-adoc.preamble src/noansi.mod src/zsd-to-adoc.main
 $(bin_PROGRAMS):
 	@for f in $^; do \
 		case $$f in \
+			VERSION) echo "ZSD_VERSION=$$(cat $$f)" ;; \
 			*.*) cat $$f ;; \
 			*) echo "$${f##*/}() {" && cat $$f && echo "}" ;; \
 		esac || exit 1; \
