@@ -214,9 +214,40 @@ if [[ -n $OPT_HTML ]]; then
 fi
 if [[ -n $OPT_PDF ]]; then
     [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f asciidoctor-pdf builds zsdoc/zsdoc.pdf"
-    $adocpdf $strict -a pdf-themesdir=${sharedir[zsd-theme.yml]} -a pdf-theme=zsd -a toc -a toclevels=2 -a outlinelevels=2 -a compress -o zsdoc/zsdoc.pdf zsdoc/zsdoc.adoc || {
-        print -u2 -P -- "%F{red}Error:%f asciidoctor-pdf reported a problem with zsdoc/zsdoc.pdf, see its messages above."
-        return 1
+    setopt extended_glob
+    local msgs=zsdoc/data/asciidoctor-pdf.log line
+    local -a match mbegin mend
+    local -a glyphs long
+    local -A page
+    command rm -f zsdoc/zsdoc.pdf
+    $adocpdf $strict -a pdf-themesdir=${sharedir[zsd-theme.yml]} -a pdf-theme=zsd -a toc -a toclevels=2 -a outlinelevels=2 -a compress -o zsdoc/zsdoc.pdf zsdoc/zsdoc.adoc 2>| $msgs
+    if (( $? )); then
+        glyphs=( ${(f)"$(<$msgs)"} )
+        # a character without a glyph costs one box in the text, not the document
+        if [[ ! -s zsdoc/zsdoc.pdf || $#glyphs -eq 0 || -n ${glyphs:#*Could not locate the character*} ]]; then
+            print -u2 -r -- "$(<$msgs)"
+            print -u2 -P -- "%F{red}Error:%f asciidoctor-pdf reported a problem with zsdoc/zsdoc.pdf, see its messages above."
+            return 1
+        fi
+        print -u2 -Pn -- "%F{yellow}Warning:%f "
+        print -u2 -r -- "The PDF fonts lack these characters, they print as empty boxes: ${(uj:, :)${glyphs#*character \`}%%\'*}"
+    fi
+    # an entry that is longer than a page splits without a message
+    for line in ${(f)"$(pdf-dests zsdoc/zsdoc.pdf)"}; do
+        page[${line% *}]=${line##* }
+    done
+    for line in ${(ko)page}; do
+        [[ $line = fn:* && $page[$line] != $page[end:${line#fn:}] ]] || continue
+        line=${${line#fn:}/:/\/}
+        # ".2e." is the character with that code
+        while [[ $line = (#b)(*).([0-9a-f]##).(*) ]]; do
+            line=$match[1]${(#):-0x$match[2]}$'\0'$match[3]
+        done
+        long+=( ${line//$'\0'/} )
+    done
+    (( $#long )) && {
+        print -u2 -Pn -- "%F{yellow}Warning:%f "
+        print -u2 -r -- "These entries do not fit on one PDF page: ${(j:, :)long}"
     }
 fi
 
