@@ -27,7 +27,7 @@ OPT_TITLE=${opthash[--title]:-Code documentation}
 # analysis records, key = "<file>/<id>"; lists hold one item per line
 local -aU ZFILES
 local -A ZFID ZSTATUS ZREASON ZENT
-local -A ZKIND ZNAME ZLINE ZDEFLINES ZDEFPARENTS ZSIG ZDESC ZROWS ZCALLS ZDYN ZNAMEREF ZDYNREF
+local -A ZKIND ZNAME ZLINE ZDEFLINES ZDEFPARENTS ZSIG ZDESC ZROWS ZCALLS ZDYN ZUNREAD ZNAMEREF ZDYNREF
 # inverse relations, callers in file and source order
 local -A ZBY ZREFBY ZDYNBY
 
@@ -117,6 +117,7 @@ adoc-load() {
                 (row) ZROWS[$key/$w[3]]+=$line$'\n' ;;
                 (call) ZCALLS[$key]+=$line$'\n' ;;
                 (dynamic) ZDYN[$key]+=$line$'\n' ;;
+                (unread) ZUNREAD[$key]=1 ;;
                 (nameref) ZNAMEREF[$key]+=$line$'\n' ;;
                 (dynref) ZDYNREF[$key]+=$line$'\n' ;;
             esac
@@ -405,6 +406,7 @@ adoc-entry() {
     elif (( $#words )); then
         unk="Unknown callee: the command words ${(j:, :)words} are computed at run time"
     fi
+    [[ -n ${ZUNREAD[$key]} ]] && unk+="${unk:+ +$nl}Unknown callee: the text of \`\`eval\`\` does not parse before run time"
     if (( $#lst == 0 )); then
         [[ -n $unk ]] && print -r -- "Calls::$nl$unk" || nones+=( calls )
     elif (( $#lst < 13 )); then
