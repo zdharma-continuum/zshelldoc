@@ -4,10 +4,20 @@
 
 local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_RQUIET OPT_NOANSI OPT_CIGNORE OPT_FPATH OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_BASH OPT_TITLE OPT_HTML OPT_PDF OPT_MAN OPT_VERSION
 local -A opthash
-zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noansi -cignore: f: -fpath: -synopsis: -blocka: -blockb: -scomm -bash -title: -html -pdf -man -version || {
-    print "$fg[red]Error: Improper options given, see help (-h/--help)$reset_color"
+local -a optspec=( h -help v -verbose q -quiet r -really-quiet n -noansi -cignore: f: -fpath: -synopsis: -blocka: -blockb:
+    -scomm -bash -title: -html -pdf -man -version )
+# -F: without it, a misspelled option counts as a file
+zparseopts -D -E -F -A opthash $optspec 2>/dev/null || {
+    print -u2 -r -- "Error: ${$(zparseopts -D -E -F -A opthash $optspec 2>&1)##*zparseopts:<->: }. See zsd --help."
     return 1
 }
+# with -E, zparseopts keeps the "--" that ends the options
+argv[(i)--]=()
+# zparseopts reads --title=T as the value "=T"
+local key
+for key in ${(M)${(k)opthash}:#--*}; do
+    opthash[$key]=${opthash[$key]#=}
+done
 (( ${+opthash[-h]} + ${+opthash[--help]} )) && OPT_HELP=-h
 (( ${+opthash[-v]} + ${+opthash[--verbose]} )) && OPT_VERBOSE=-v
 (( ${+opthash[-q]} + ${+opthash[--quiet]} )) && OPT_QUIET=-q
@@ -64,7 +74,7 @@ if [[ -n $OPT_VERSION ]]; then
 fi
 
 if [[ $# -le 0 || $* = [[:space:]]## ]]; then
-    print -P -- "%F{red}Error:%f Argument needed, see help (-h/--help)"
+    print -u2 -P -- "%F{red}Error:%f No file to document. See zsd --help."
     return 1
 fi
 
@@ -144,6 +154,8 @@ for fname; do
     why=
     if [[ -z $fname ]]; then
         why='has no name'
+    elif [[ -d $fname ]]; then
+        why='is a directory'
     elif [[ ! -f $fname ]]; then
         why='not found'
     elif [[ ! -r $fname ]]; then
