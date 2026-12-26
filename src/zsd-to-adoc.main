@@ -146,7 +146,7 @@ adoc-summary() {
     local key=$1 raw text t head tail sum= sep p
     local -a rest parents lines
     # 0 before the summary, 1 inside it, 2 after it
-    integer state=0
+    integer state=0 usage=0
 
     for raw in "${(@f)ZDESC[$key]}"; do
         raw=${raw##[[:blank:]]##}
@@ -170,7 +170,8 @@ adoc-summary() {
         # an indented line or a list item is new text; so is a capital after "etc." or "..." at the line end
         if (( state == 1 || state == 3 )); then
             if [[ $text = ([[:blank:]]|(<->.|[-*])[[:blank:]])* ]] || { (( state == 3 )) && [[ $text != [[:blank:]]#[[:lower:]]* ]] }; then
-                state=2
+                # a lone "Usage:" names nothing: the line below it completes the summary
+                [[ $sum = (#i)usage: ]] && usage=1 || state=2
             fi
         fi
         if (( state == 2 )); then
@@ -208,6 +209,7 @@ adoc-summary() {
         else
             sum+="${sum:+$sep}$head$tail"
         fi
+        (( usage )) && usage=0 state=2
     done
     while (( $#rest )) && [[ -z $rest[1] ]]; do shift rest; done
     while (( $#rest )) && [[ -z $rest[-1] ]]; do rest[-1]=(); done
