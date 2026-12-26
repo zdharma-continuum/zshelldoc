@@ -8,7 +8,7 @@ Documentation automatically generated with `zshelldoc'
 [cols="5,9,>1",options="header"]
 |===
 |Function |Summary |Line
-|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.body.[Script body] | |1
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.body.[Script body] |pass:c[Copyright (c) 2010-2016 zsh-syntax-highlighting contributors All rights reserved.] |1
 |xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight[``pass:c[_zsh_highlight]``] |pass:c[Update ZLE buffer syntax highlighting.] |74
 |xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight[``pass:c[_zsh_highlight_apply_zle_highlight]``] |pass:c[Apply highlighting based on entries in the zle_highlight array.] |188
 |xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.buffer.5f.modified[``pass:c[_zsh_highlight_buffer_modified]``] |pass:c[Whether the command line buffer has been modified or not.] |228
@@ -33,6 +33,8 @@ Documentation automatically generated with `zshelldoc'
 
 [%unbreakable]
 --
+pass:c[Copyright (c) 2010-2016 zsh-syntax-highlighting contributors All rights reserved.]
+
 [horizontal]
 Arguments::
 pass:c[Unknown (eval runs a string built at run time)]

@@ -8,7 +8,7 @@ Documentation automatically generated with `zshelldoc'
 [cols="5,9,>1",options="header"]
 |===
 |Function |Summary |Line
-|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body.[Script body] | |1
+|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body.[Script body] |pass:c[Fish-like fast/unobtrusive autosuggestions for zsh.] |1
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.escape.5f.command[``pass:c[_zsh_autosuggest_escape_command]``] |No header comment. |109
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.feature.5f.detect.5f.zpty.5f.returns.5f.fd[``pass:c[_zsh_autosuggest_feature_detect_zpty_returns_fd]``] |No header comment. |120
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.incr.5f.bind.5f.count[``pass:c[_zsh_autosuggest_incr_bind_count]``] |No header comment. |139
@@ -50,6 +50,14 @@ Documentation automatically generated with `zshelldoc'
 
 [%unbreakable]
 --
+pass:c[Fish-like fast/unobtrusive autosuggestions for zsh.]
+
+[%hardbreaks]
+pass:c[https://github.com/zsh-users/zsh-autosuggestions]
+pass:c[v0.4.0]
+pass:c[Copyright (c) 2013 Thiago de Arruda]
+pass:c[Copyright (c) 2016-2017 Eric Freese]
+
 [horizontal]
 Arguments:: none
 Return::
