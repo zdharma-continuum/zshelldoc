@@ -146,3 +146,5 @@ add-zsh-hook precmd s_heredoc
 END
     export S_REAL=1
 }
+'builtin' 'local' '-a' 'quoted_opts'
+quoted_opts=( a )

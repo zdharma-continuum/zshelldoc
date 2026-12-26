@@ -115,7 +115,7 @@ pass:c[set: ]``pass:c[extendedglob]`` +
 pass:c[scope: changes stay in the shell that sources the file]
 Uses:: ``pass:c[add-zsh-hook]``, ``pass:c[setopt]``
 Notes::
-pass:c[sets: ]``pass:c[GLOB]``pass:c[ (associative)]
+pass:c[sets: ]``pass:c[GLOB]``pass:c[ (associative), ]``pass:c[quoted_opts]``pass:c[ (array)]
 None:: explicit status, calls, callers
 Source:: pass:c[fields.zsh]:1[[end:fields.2e.zsh:.body.]]
 --

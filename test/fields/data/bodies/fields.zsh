@@ -14,3 +14,5 @@ add-zsh-hook chpwd c_reads
 if [[ -n $x ]]; then
 else
 fi
+'builtin' 'local' '-a' 'quoted_opts'
+quoted_opts=( a )

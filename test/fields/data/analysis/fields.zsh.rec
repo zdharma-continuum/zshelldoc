@@ -1,5 +1,5 @@
 file fields.zsh parser ''
-entity .body. body fields.zsh 1 148
+entity .body. body fields.zsh 1 150
 entity a.5f.names function a_names 15 18
 entity a.5f.list function a_list 20 20
 entity a.5f.shift function a_shift 21 21
@@ -89,7 +89,7 @@ row .body. Arguments c:\$1
 row .body. Arguments c:\$@
 row .body. Return t:stdout:\ yes
 row .body. Return t:status:\  t:status\ of\ the\ last\ command
-row .body. Notes t:sets:\  c:GLOB t:\ \(associative\)
+row .body. Notes t:sets:\  c:GLOB t:\ \(associative\) t:,\  c:quoted_opts t:\ \(array\)
 row .body. Options t:set:\  c:extendedglob
 row .body. Options t:scope:\ changes\ stay\ in\ the\ shell\ that\ sources\ the\ file
 nameref .body. fields.zsh c.5f.reads c_reads
