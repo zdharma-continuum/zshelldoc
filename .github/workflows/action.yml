@@ -18,6 +18,7 @@ jobs:
             test/nested.zsh
             test/cross-calls*.zsh
           html: true
+          man: true
           pdf: true
           output: docs/api
           options: --scomm --title 'My project'
@@ -28,5 +29,6 @@ jobs:
           test -s zsdoc.pdf
           test -s nested.zsh.adoc
           test -s html/cross-calls2.zsh.html
+          grep -q '^.SH "NAME"' man/nested.zsh.1
           grep -q '<title>My project' html/zsdoc.html
           test ! -e data

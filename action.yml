@@ -1,5 +1,5 @@
 name: Zshelldoc
-description: Build AsciiDoc, HTML and PDF documents from Zsh and Bash scripts
+description: Build AsciiDoc, HTML, man page and PDF documents from Zsh and Bash scripts
 
 inputs:
   files:
@@ -7,6 +7,9 @@ inputs:
     required: true
   html:
     description: Set to true to build HTML pages
+    default: "false"
+  man:
+    description: Set to true to build man pages
     default: "false"
   pdf:
     description: Set to true to build a PDF
@@ -28,6 +31,7 @@ runs:
       env:
         FILES: ${{ inputs.files }}
         HTML: ${{ inputs.html }}
+        MAN: ${{ inputs.man }}
         PDF: ${{ inputs.pdf }}
         OUTPUT: ${{ inputs.output }}
         OPTIONS: ${{ inputs.options }}
@@ -53,6 +57,7 @@ runs:
         args=()
         [ -z "$words" ] || mapfile -t args <<< "$words"
         [ "$HTML" != true ] || args+=(--html)
+        [ "$MAN" != true ] || args+=(--man)
         [ "$PDF" != true ] || args+=(--pdf)
 
         # links to the workspace, so that zsd cannot change it or mix in an older zsdoc

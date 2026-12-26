@@ -52,7 +52,7 @@ colors
 
 zsd::usage () {
     local -a usage=(
-        'Usage: zsd [-hnqv] [--cignore pattern] [--noansi] [--verbose] [--html] [--pdf] file [...]'
+        'Usage: zsd [-hnqv] [--cignore pattern] [--noansi] [--verbose] [--html] [--pdf] [--man] file [...]'
         ' '
         '   The files will be processed and their documentation will be generated'
         '   in subdirectory zsdoc (with meta-data in subdirectory data). Each file'
@@ -68,6 +68,7 @@ zsd::usage () {
         '      --blockb     String used as block-end, default: }}}'
         '      --cignore    Specify which comment lines should be ignored'
         '      --html       Build HTML pages in zsdoc/html with asciidoctor'
+        '      --man        Build man pages in zsdoc/man with asciidoctor'
         '      --pdf        Build zsdoc/zsdoc.pdf with asciidoctor-pdf'
         '      --scomm      Strip comment char # from function comments'
         '      --synopsis   Synopsis text of every file document. Line break \"... +\n\", paragraph \"...\n\n\"'
