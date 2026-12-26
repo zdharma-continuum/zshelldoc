@@ -501,7 +501,10 @@ adoc-file() {
     if [[ -n $OPT_SYNOPSIS ]]; then
         print -- "$OPT_SYNOPSIS"
     else
-        body=${(S)body_comments/(#bi)*synopsis*${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}*/${match[1]}}
+        # without this test, (S) retries a missing block at every character
+        body=$body_comments
+        [[ $body_comments = (#i)*synopsis*${OPT_BLOCKA:-\{\{\{}*${OPT_BLOCKB:-\}\}\}}* ]] \
+            && body=${(S)body_comments/(#bi)*synopsis*${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}*/${match[1]}}
         if [[ $body_comments != $body ]]; then
             print -r -- "${match[1]//((#s)|$nl)[[:blank:]]#\#[[:blank:]]#/$nl}"
         else
@@ -522,7 +525,9 @@ adoc-file() {
 
     # PREPARE ENVIRONMENT VARS DESCRIPTIONS
     local work_comments=$body_comments
-    local env_desc=${(S)work_comments/(#bi)*env-vars*${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}/${match[1]}};
+    local env_desc=$work_comments
+    [[ $work_comments = (#i)*env-vars*${OPT_BLOCKA:-\{\{\{}*${OPT_BLOCKB:-\}\}\}}* ]] \
+        && env_desc=${(S)work_comments/(#bi)*env-vars*${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}/${match[1]}}
     integer fixed_envs_offset=0
     local -a fixed_env_descs
     while [[ $work_comments != $env_desc ]]; do
@@ -550,7 +555,8 @@ adoc-file() {
         fixed_envs_offset=${#fixed_env_descs}
         # any following env-vars section?
         work_comments=$env_desc
-        env_desc=${(S)work_comments/(#bi)*env-vars*${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}(*)/${match[1]}};
+        [[ $work_comments = (#i)*env-vars*${OPT_BLOCKA:-\{\{\{}*${OPT_BLOCKB:-\}\}\}}* ]] \
+            && env_desc=${(S)work_comments/(#bi)*env-vars*${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}(*)/${match[1]}}
     done
 
     if (( ${#fixed_env_descs} > 0 )); then
