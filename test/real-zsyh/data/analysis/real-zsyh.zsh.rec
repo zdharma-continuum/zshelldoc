@@ -17,6 +17,8 @@ entity .5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.2 generated _zsh_highlig
 entity .5f.zsh.5f.highlight.5f.preexec.5f.hook function _zsh_highlight_preexec_hook 398 402
 entity add-zsh-hook autoload add-zsh-hook 0 0
 entity is-at-least autoload is-at-least 0 0
+desc .body. \#\ Copyright\ \(c\)\ 2010-2016\ zsh-syntax-highlighting\ contributors
+desc .body. \#\ All\ rights\ reserved.
 row .body. Arguments t:Unknown\ \(eval\ runs\ a\ string\ built\ at\ run\ time\)
 row .body. Return t:status:\  c:1 t:\;\  t:status\ of\ the\ last\ command t:\ when\ no\ return\ runs
 row .body. Return t:stdout:\ Unknown\ \( t:code\ read\ at\ run\ time t::\  c:eval t:\;\  t:callee t::\  c:_zsh_highlight_bind_widgets t:,\  c:_zsh_highlight_load_highlighters t:,\  c:add-zsh-hook t:\)

@@ -30,7 +30,6 @@ call t-not-calls calls.zsh h1
 call t-not-calls calls.zsh h2
 call t-not-calls calls.zsh h3
 call t-not-calls calls.zsh h5
-call t-not-calls calls.zsh h4
 call t-nested calls.zsh h3
 call t-self calls.zsh t-self
 call t-self calls.zsh h1
@@ -54,3 +53,8 @@ call t-always-anon calls.zsh h2
 call t-always-anon calls.zsh h3
 call t-continuation calls.zsh h1
 call t-continuation calls.zsh h3
+call t-case-subshell calls.zsh h2
+call t-case-subshell calls.zsh h4
+call zsd_script_body calls.zsh h1
+call zsd_script_body calls.zsh h2
+call t-case-negated-subshell calls.zsh h2

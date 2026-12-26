@@ -1338,6 +1338,7 @@ Options:: none
 Calls::
 . xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``]
 Called by:: none
+Uses:: ``pass:c[eval]``
 Source:: pass:c[calls.zsh]:208[[end:calls.2e.zsh:t-eval-anon]]
 --
 

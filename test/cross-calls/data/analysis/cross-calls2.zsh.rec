@@ -1,22 +1,31 @@
 file cross-calls2.zsh parser ''
-entity .body. body cross-calls2.zsh 1 10
-entity myfun1 function myfun1 1 3
-entity myfun3 function myfun3 5 7
+entity .body. body cross-calls2.zsh 1 17
+entity myfun1 function myfun1 3 5
+entity myfun3 function myfun3 7 9
+entity uses-command function uses-command 11 14
+desc .body. \#\ Second\ file\ of\ the\ test.\ It\ calls\ the\ first\ one.
 row .body. Arguments t:none
 row .body. Return t:status:\  t:status\ of\ the\ last\ command
 row .body. Return t:stdout:\ yes t:,\ via\  c:myfun1 t:,\  c:myfun2
 row .body. Options t:none
 call .body. cross-calls2.zsh myfun1 myfun1
 call .body. cross-calls1.zsh myfun2 myfun2
-defsite myfun1 1 3 ''
+defsite myfun1 3 5 ''
 sig myfun1 myfun1
 row myfun1 Arguments t:none
 row myfun1 Return t:status:\  t:status\ of\ the\ last\ command
 row myfun1 Return t:stdout:\ yes
 row myfun1 Options t:none
-defsite myfun3 5 7 ''
+defsite myfun3 7 9 ''
 sig myfun3 myfun3
 row myfun3 Arguments t:none
 row myfun3 Return t:status:\  t:status\ of\ the\ last\ command
 row myfun3 Return t:stdout:\ yes
 row myfun3 Options t:none
+defsite uses-command 11 14 ''
+sig uses-command uses-command
+row uses-command Arguments t:none
+row uses-command Return t:status:\  t:status\ of\ the\ last\ command
+row uses-command Return t:stdout:\ Unknown\ \( t:external\ or\ undefined\ command t::\  c:uname t:\)
+row uses-command Options t:none
+call uses-command cross-calls1.zsh mock mock

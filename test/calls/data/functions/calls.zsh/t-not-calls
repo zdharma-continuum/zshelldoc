@@ -21,7 +21,7 @@
     print "
 h3 in a string"
     cat <<EOF
-h4 in a here-document
+
 EOF
     functions[h1]="h2"
     (( h3 ))

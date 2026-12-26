@@ -1,6 +1,6 @@
     cat <<EOF
-text $(h1) and `h2`
+
 EOF
     cat <<'EOF'
-raw $(h3)
+
 EOF

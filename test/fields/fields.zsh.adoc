@@ -90,6 +90,9 @@ Documentation automatically generated with `zshelldoc'
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.list[``pass:c[r_list]``] |No header comment. |132
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.anon[``pass:c[o_anon]``] |No header comment. |133
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.assoc[``pass:c[o_assoc]``] |No header comment. |134
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.box[``pass:c[c_box]``] |pass:c[Title in a box.] |138
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.rule[``pass:c[c_rule]``] |No header comment. |140
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:s.5f.heredoc[``pass:c[s_heredoc]``] |No header comment. |141
 |===
 
 [[fn:fields.2e.zsh:.body.]]
@@ -2031,5 +2034,71 @@ pass:c[scope: not scoped by this function: changes stay after return unless the 
 Calls:: none
 Called by:: none
 Source:: pass:c[fields.zsh]:134[[end:fields.2e.zsh:o.5f.assoc]]
+--
+
+[[fn:fields.2e.zsh:c.5f.box]]
+== pass:c[c_box]
+
+[%unbreakable]
+--
+....
+c_box
+....
+
+pass:c[Title in a box.]
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:138[[end:fields.2e.zsh:c.5f.box]]
+--
+
+[[fn:fields.2e.zsh:c.5f.rule]]
+== pass:c[c_rule]
+
+[%unbreakable]
+--
+....
+c_rule
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command]
+Options:: none
+Calls:: none
+Called by:: none
+Source:: pass:c[fields.zsh]:140[[end:fields.2e.zsh:c.5f.rule]]
+--
+
+[[fn:fields.2e.zsh:s.5f.heredoc]]
+== pass:c[s_heredoc]
+
+[%unbreakable]
+--
+....
+s_heredoc
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[sets: ]``pass:c[S_REAL]``pass:c[ (scalar)]
+Options:: none
+Calls:: none
+Called by:: none
+Uses:: ``pass:c[export]``
+Exports:: ``pass:c[S_REAL]``
+Source:: pass:c[fields.zsh]:141[[end:fields.2e.zsh:s.5f.heredoc]]
 --
 

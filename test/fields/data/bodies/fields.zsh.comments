@@ -22,3 +22,7 @@
 # A guard stands below this comment. Splits at \n, \c stays.
     # Inside an anonymous function.
 # The name is quoted.
+# ------------------ #
+# Title in a box.    #
+# ------------------ #
+# ------

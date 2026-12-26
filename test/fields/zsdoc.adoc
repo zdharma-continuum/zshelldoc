@@ -5,7 +5,7 @@
 [cols="4,>1",options="header"]
 |===
 |File |Functions
-|xref:fields.zsh.adoc#file:fields.2e.zsh[pass:c[fields.zsh]] |81
+|xref:fields.zsh.adoc#file:fields.2e.zsh[pass:c[fields.zsh]] |84
 |===
 
 See also the xref:#index:alphabetical[alphabetical index].
@@ -39,10 +39,12 @@ include::fields.zsh.adoc[leveloffset=+1]
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.shift[``pass:c[a_shift]``] |pass:c[fields.zsh] |21
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.subshell[``pass:c[a_subshell]``] |pass:c[fields.zsh] |122
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.anon[``pass:c[c_anon]``] |pass:c[fields.zsh] |112
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.box[``pass:c[c_box]``] |pass:c[fields.zsh] |138
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.guard[``pass:c[c_guard]``] |pass:c[fields.zsh] |109
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.nested[``pass:c[c_nested]``] |pass:c[fields.zsh] |115
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.quoted[``pass:c[c_quoted]``] |pass:c[fields.zsh] |115
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.reads[``pass:c[c_reads]``] |pass:c[fields.zsh] |117
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.rule[``pass:c[c_rule]``] |pass:c[fields.zsh] |140
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.subshell[``pass:c[c_subshell]``] |pass:c[fields.zsh] |116
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.literal.gen.1[``pass:c[h]``] |pass:c[fields.zsh] |101
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.eval.gen.1[``pass:c[$name]``] |pass:c[fields.zsh] |80
@@ -99,4 +101,5 @@ include::fields.zsh.adoc[leveloffset=+1]
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.values[``pass:c[r_values]``] |pass:c[fields.zsh] |87
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.var[``pass:c[r_var]``] |pass:c[fields.zsh] |35
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.via[``pass:c[r_via]``] |pass:c[fields.zsh] |41
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:s.5f.heredoc[``pass:c[s_heredoc]``] |pass:c[fields.zsh] |141
 |===

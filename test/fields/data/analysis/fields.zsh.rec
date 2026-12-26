@@ -1,5 +1,5 @@
 file fields.zsh parser ''
-entity .body. body fields.zsh 1 134
+entity .body. body fields.zsh 1 148
 entity a.5f.names function a_names 15 18
 entity a.5f.list function a_list 20 20
 entity a.5f.shift function a_shift 21 21
@@ -81,6 +81,9 @@ entity r.5f.for function r_for 131 131
 entity r.5f.list function r_list 132 132
 entity o.5f.anon function o_anon 133 133
 entity o.5f.assoc function o_assoc 134 134
+entity c.5f.box function c_box 138 138
+entity c.5f.rule function c_rule 140 140
+entity s.5f.heredoc function s_heredoc 141 148
 sig .body. fields.zsh\ \$1\ \"\$@\"
 row .body. Arguments c:\$1
 row .body. Arguments c:\$@
@@ -636,3 +639,23 @@ row o.5f.assoc Return t:status:\  t:status\ of\ the\ last\ command
 row o.5f.assoc Return t:sets:\  c:options t:\ \(associative\)
 row o.5f.assoc Options t:set:\  c:nullglob
 row o.5f.assoc Options t:scope:\ not\ scoped\ by\ this\ function:\ changes\ stay\ after\ return\ unless\ the\ caller\ has\  c:localoptions t:\ on
+defsite c.5f.box 138 138 ''
+sig c.5f.box c_box
+desc c.5f.box \#\ ------------------\ \#
+desc c.5f.box \#\ Title\ in\ a\ box.\ \ \ \ \#
+desc c.5f.box \#\ ------------------\ \#
+row c.5f.box Arguments t:none
+row c.5f.box Return t:status:\  t:status\ of\ the\ last\ command
+row c.5f.box Options t:none
+defsite c.5f.rule 140 140 ''
+sig c.5f.rule c_rule
+desc c.5f.rule \#\ ------
+row c.5f.rule Arguments t:none
+row c.5f.rule Return t:status:\  t:status\ of\ the\ last\ command
+row c.5f.rule Options t:none
+defsite s.5f.heredoc 141 148 ''
+sig s.5f.heredoc s_heredoc
+row s.5f.heredoc Arguments t:none
+row s.5f.heredoc Return t:status:\  t:status\ of\ the\ last\ command
+row s.5f.heredoc Return t:sets:\  c:S_REAL t:\ \(scalar\)
+row s.5f.heredoc Options t:none

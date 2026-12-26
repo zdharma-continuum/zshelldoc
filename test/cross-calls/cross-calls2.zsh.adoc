@@ -8,9 +8,10 @@ Documentation automatically generated with `zshelldoc'
 [cols="5,9,>1",options="header"]
 |===
 |Function |Summary |Line
-|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:.body.[Script body] | |1
-|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun1[``pass:c[myfun1]``] |No header comment. |1
-|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun3[``pass:c[myfun3]``] |No header comment. |5
+|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:.body.[Script body] |pass:c[Second file of the test.] |1
+|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun1[``pass:c[myfun1]``] |No header comment. |3
+|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun3[``pass:c[myfun3]``] |No header comment. |7
+|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:uses-command[``pass:c[uses-command]``] |No header comment. |11
 |===
 
 [[fn:cross-calls2.2e.zsh:.body.]]
@@ -18,6 +19,11 @@ Documentation automatically generated with `zshelldoc'
 
 [%unbreakable]
 --
+pass:c[Second file of the test.]
+
+[%hardbreaks]
+pass:c[# It calls the first one.]
+
 [horizontal]
 Arguments:: none
 Return::
@@ -52,7 +58,7 @@ Calls:: none
 Called by::
 pass:c[cross-calls2.zsh]:
 xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:.body.[Script body]
-Source:: pass:c[cross-calls2.zsh]:1[[end:cross-calls2.2e.zsh:myfun1]]
+Source:: pass:c[cross-calls2.zsh]:3[[end:cross-calls2.2e.zsh:myfun1]]
 --
 
 [[fn:cross-calls2.2e.zsh:myfun3]]
@@ -76,6 +82,29 @@ Calls:: none
 Called by::
 pass:c[cross-calls1.zsh]:
 xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:.body.[Script body]
-Source:: pass:c[cross-calls2.zsh]:5[[end:cross-calls2.2e.zsh:myfun3]]
+Source:: pass:c[cross-calls2.zsh]:7[[end:cross-calls2.2e.zsh:myfun3]]
+--
+
+[[fn:cross-calls2.2e.zsh:uses-command]]
+== pass:c[uses-command]
+
+[%unbreakable]
+--
+....
+uses-command
+....
+
+No header comment.
+
+[horizontal]
+Arguments:: none
+Return::
+pass:c[status: status of the last command] +
+pass:c[stdout: Unknown (external or undefined command: ]``pass:c[uname]``pass:c[)]
+Options:: none
+Calls::
+. xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:mock[``pass:c[mock]``] (pass:c[cross-calls1.zsh])
+Called by:: none
+Source:: pass:c[cross-calls2.zsh]:11[[end:cross-calls2.2e.zsh:uses-command]]
 --
 

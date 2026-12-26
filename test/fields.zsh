@@ -132,3 +132,17 @@ r_for() { for (( ;; k++ )); do sleep 1; done }
 r_list() { typeset -f showf; typeset -p V; V=5; typeset -gT TP tp : }
 o_anon() { emulate -L zsh; () { setopt nullglob } }
 o_assoc() { options[nullglob]=on }
+# ------------------ #
+# Title in a box.    #
+# ------------------ #
+c_box() { :; }
+# ------
+c_rule() { :; }
+s_heredoc() {
+    cat <<'END' > setup
+autoload -Uz compinit
+export NOT_EXPORTED="it's text"
+add-zsh-hook precmd s_heredoc
+END
+    export S_REAL=1
+}
