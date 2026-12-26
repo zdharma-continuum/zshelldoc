@@ -32,6 +32,7 @@ emulate -R zsh
 setopt extendedglob typesetsilent noaliases
 
 typeset -F SECONDS
+source ${${(%):-%x}:A:h}/../src/pdf-dests.mod || exit 2
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_COMMON_DIR GIT_PREFIX
 typeset -g NL=$'\n' TAB=$'\t' US=$'\x1f' MASK=$'\x01' END=__chk_end__
 # characters that end a word when a name is searched in plain text
@@ -46,8 +47,8 @@ typeset -g DOCDIR OPT_PDF OPT_REPO OPT_BASELINE OPT_ONLY
 
 # definitions outside strings and here-documents: file, name word, line
 typeset -ga D_FILE D_NAME D_LINE
-# literal command words: body, word, position, 1 after builtin or command
 typeset -gA D_TOP
+# literal command words: body, word, position, 1 after builtin or command
 typeset -ga C_KEY C_NAME C_POS C_BYP
 # every word outside comments: body US text, position
 typeset -ga T_TEXT T_POS
@@ -422,9 +423,9 @@ scan() {
                 if [[ $t == '}' ]]; then level=$(( --depth )); else level=p$(( --paren )); fi
                 if (( ${#od} )) && [[ ${od[-1]} == $level ]]; then
                     if (( ol[-1] )); then
-                        D_FILE+=( "$SFILE" ); D_NAME+=( "${ow[-1]#N:}" ); D_LINE+=( ${ol[-1]} )
                         # a function inside another one is known to its own file only
                         [[ ${ow[-2]:-$owner} == B ]] && D_TOP[$SFILE/${ow[-1]#N:}]=1
+                        D_FILE+=( "$SFILE" ); D_NAME+=( "${ow[-1]#N:}" ); D_LINE+=( ${ol[-1]} )
                     fi
                     ow[-1]=(); od[-1]=(); ol[-1]=()
                     cur=${ow[-1]:-$owner}
@@ -795,88 +796,6 @@ check-d() {
         done
     done
     SUMMARY[d]="$(( ndef + nauto )) callees resolve to an entry: $ndef defined functions, $nauto autoload functions"
-}
-
-# pdf-dests FILE: print "pages N", then "NAME PAGE" for every named destination fn:* and end:*.
-# Asciidoctor PDF keeps the id of an anchor as the name of a destination.
-# shortcut: reads what Prawn writes (one classic xref table, an indirect name tree with ASCII
-# names), upgrade when the PDF comes from another producer or is rewritten after the build
-pdf-dests() {
-    setopt localoptions nomultibyte     # byte offsets
-    local LC_ALL=C
-    local data=$(<$1) line name text catalog
-    local -A off next pageno destobj
-    local -a sorted
-    integer xrefoff n=0 root=0 pages=0 i
-    die() { print -r -- "error: $1"; exit 2 }
-    [[ ${data[-1024,-1]} == (#b)*startxref[[:space:]]##(<->)[[:space:]]##%%EOF* ]] || die "no startxref"
-    xrefoff=$match[1]
-    [[ ${data[xrefoff+1,xrefoff+4]} == xref ]] || die "a cross-reference stream is not supported"
-    for line in "${(@f)data[xrefoff+5,-1]}"; do
-        if [[ $line == (#b)(<->)' '(<->)' '([nf])[[:space:]]# ]]; then
-            [[ $match[3] == n ]] && off[$n]=$(( 10#$match[1] ))
-            (( n++ ))
-        elif [[ $line == (#b)(<->)' '<->[[:space:]]# ]]; then n=$match[1]
-        elif [[ $line == */Prev' '* ]]; then die "an incremental update is not supported"
-        elif [[ $line == (#b)*/Root' '(<->)' '<->' R'* ]]; then root=$match[1]
-        fi
-    done
-    (( root )) || die "no /Root in the trailer"
-    sorted=( ${(on)off} $xrefoff )
-    for (( i = 1; i < ${#sorted}; i++ )); do next[${sorted[i]}]=${sorted[i+1]}; done
-    # obj N: REPLY = text of object N
-    obj() {
-        integer o=${off[$1]:--1}
-        (( o >= 0 )) || die "object $1 is missing"
-        REPLY=${data[o+1,${next[$o]}]}
-        [[ $REPLY == $1' '<->' obj'* ]] || die "object $1 is not at its xref offset"
-        REPLY=${${REPLY#*obj}%%endobj*}
-    }
-    # ref KEY TEXT: REPLY = number of the object that /KEY points to
-    ref() {
-        [[ $2 == (#b)*/$1[[:space:]]##(<->)' '<->' R'* ]] && REPLY=$match[1] && return
-        [[ $2 == */$1[[:space:]]#('<<'|'[')* ]] && die "an inline /$1 is not supported"
-        return 1
-    }
-    walk-pages() {
-        local kid text
-        obj $1; text=$REPLY
-        if [[ $text == */Type[[:space:]]#/Pages* ]]; then
-            [[ $text == (#b)*/Kids[[:space:]]#'['([^']']#)']'* ]] || die "page tree node $1 has no /Kids"
-            # "N 0 R": 0 is the generation number
-            for kid in ${(M)${=match[1]}:#<->}; do (( kid )) && walk-pages $kid; done
-        else
-            pageno[$1]=$(( ++pages ))
-        fi
-    }
-    walk-names() {
-        local text arr kid
-        obj $1; text=$REPLY
-        if [[ $text == (#b)*/Kids[[:space:]]#'['([^']']#)']'* ]]; then
-            for kid in ${(M)${=match[1]}:#<->}; do (( kid )) && walk-names $kid; done
-        elif [[ $text == (#b)*/Names[[:space:]]#'['(*)']'* ]]; then
-            arr=$match[1]
-            while [[ $arr == (#b)[[:space:]]#'('([^'()\\']#)')'[[:space:]]#(<->)' '<->' R'(*) ]]; do
-                destobj[$match[1]]=$match[2] arr=$match[3]
-            done
-            [[ $arr == [[:space:]]# ]] || die "unsupported name tree entry: ${arr[1,60]}"
-        fi
-    }
-    obj $root; catalog=$REPLY
-    ref Pages $catalog || die "no /Pages in the catalog"
-    walk-pages $REPLY
-    if ref Names $catalog; then
-        obj $REPLY
-        ref Dests $REPLY && walk-names $REPLY
-    fi
-    (( ${#destobj} )) || die "no named destinations"
-    print -r -- "pages $pages"
-    for name in ${(ok)destobj}; do
-        [[ $name == (fn|end):* ]] || continue
-        obj ${destobj[$name]}
-        [[ $REPLY == (#b)[[:space:]]#'['[[:space:]]#(<->)' '<->' R'* ]] || die "unsupported destination for $name: ${REPLY[1,60]}"
-        print -r -- "$name ${pageno[$match[1]]:-0}"
-    done
 }
 
 check-e() {
