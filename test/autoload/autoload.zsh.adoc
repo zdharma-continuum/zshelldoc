@@ -1,0 +1,161 @@
+[[file:autoload.2e.zsh]]
+= pass:c[autoload.zsh]
+:table-caption!:
+
+Documentation automatically generated with `zshelldoc'
+
+.Functions of pass:c[autoload.zsh] in source order
+[cols="5,9,>1",options="header"]
+|===
+|Function |Summary |Line
+|xref:autoload.zsh.adoc#fn:autoload.2e.zsh:.body.[Script body] | |1
+|xref:autoload.zsh.adoc#fn:autoload.2e.zsh:helper[``pass:c[helper]``] |No header comment. |4
+|xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.own[``pass:c[af_own]``] |pass:c[The own definition wins over the file.] |6
+|xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.loader[``pass:c[af_loader]``] |pass:c[The file defines the function, then calls it.] |-
+|xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.plain[``pass:c[af_plain]``] |Autoload function |-
+|xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.self[``pass:c[af_self]``] |pass:c[The file holds only the definition.] |-
+|===
+
+[[fn:autoload.2e.zsh:.body.]]
+== Script body
+
+[%unbreakable]
+--
+[horizontal]
+Return::
+pass:c[stdout: yes, via ]``pass:c[af_self]``pass:c[, ]``pass:c[af_loader]``pass:c[, ]``pass:c[af_plain]``pass:c[, ]``pass:c[af_own]``
+Calls::
+. xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.self[``pass:c[af_self]``] (autoload)
+. xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.loader[``pass:c[af_loader]``] (autoload)
+. xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.plain[``pass:c[af_plain]``] (autoload)
+. xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.own[``pass:c[af_own]``]
+Uses:: ``pass:c[autoload]``
+None:: arguments, explicit status, options, callers
+Source:: pass:c[autoload.zsh]:1[[end:autoload.2e.zsh:.body.]]
+--
+
+[[fn:autoload.2e.zsh:helper]]
+== pass:c[helper]
+
+[%unbreakable]
+--
+....
+helper
+....
+
+No header comment.
+
+[horizontal]
+Return::
+pass:c[stdout: yes]
+Called by::
+pass:c[autoload.zsh]:
+xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.own[``pass:c[af_own]``],
+xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.loader[``pass:c[af_loader]``],
+xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.plain[``pass:c[af_plain]``],
+xref:autoload.zsh.adoc#fn:autoload.2e.zsh:af.5f.self[``pass:c[af_self]``]
+None:: arguments, explicit status, options, calls
+Source:: pass:c[autoload.zsh]:4[[end:autoload.2e.zsh:helper]]
+--
+
+[[fn:autoload.2e.zsh:af.5f.own]]
+== pass:c[af_own]
+
+[%unbreakable]
+--
+....
+af_own
+....
+
+pass:c[The own definition wins over the file.]
+
+[horizontal]
+Return::
+pass:c[stdout: yes, via ]``pass:c[helper]``
+Calls::
+. xref:autoload.zsh.adoc#fn:autoload.2e.zsh:helper[``pass:c[helper]``]
+Called by::
+pass:c[autoload.zsh]:
+xref:autoload.zsh.adoc#fn:autoload.2e.zsh:.body.[Script body]
+None:: arguments, explicit status, options
+Source:: pass:c[autoload.zsh]:6[[end:autoload.2e.zsh:af.5f.own]]
+--
+
+[[fn:autoload.2e.zsh:af.5f.loader]]
+== pass:c[af_loader]
+
+[%unbreakable]
+--
+....
+af_loader
+....
+
+pass:c[The file defines the function, then calls it.]
+
+[horizontal]
+Return::
+pass:c[stdout: yes, via ]``pass:c[helper]`` +
+pass:c[status: ]``pass:c[3]``
+Calls::
+. xref:autoload.zsh.adoc#fn:autoload.2e.zsh:helper[``pass:c[helper]``]
+Called by::
+pass:c[autoload.zsh]:
+xref:autoload.zsh.adoc#fn:autoload.2e.zsh:.body.[Script body]
+None:: arguments, options
+Source:: autoload function (loaded from $fpath, not defined in pass:c[autoload.zsh])[[end:autoload.2e.zsh:af.5f.loader]]
+--
+
+[[fn:autoload.2e.zsh:af.5f.plain]]
+== pass:c[af_plain]
+
+[%unbreakable]
+--
+....
+af_plain $1
+....
+
+Autoload function
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+Return::
+pass:c[stdout: yes, via ]``pass:c[helper]``
+Calls::
+. xref:autoload.zsh.adoc#fn:autoload.2e.zsh:helper[``pass:c[helper]``]
+Called by::
+pass:c[autoload.zsh]:
+xref:autoload.zsh.adoc#fn:autoload.2e.zsh:.body.[Script body]
+None:: explicit status, options
+Source:: autoload function (loaded from $fpath, not defined in pass:c[autoload.zsh])[[end:autoload.2e.zsh:af.5f.plain]]
+--
+
+[[fn:autoload.2e.zsh:af.5f.self]]
+== pass:c[af_self]
+
+[%unbreakable]
+--
+....
+af_self $1 $2
+....
+
+pass:c[The file holds only the definition.]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ - first word] +
+``pass:c[$2]``
+Return::
+pass:c[stdout: yes] +
+pass:c[status: ]``pass:c[4]``
+Options::
+pass:c[emulate: ]``pass:c[emulate -L zsh]``pass:c[ (resets only the options that affect portability)] +
+pass:c[scope: local to the function (]``pass:c[emulate -L]``pass:c[)]
+Calls::
+. xref:autoload.zsh.adoc#fn:autoload.2e.zsh:helper[``pass:c[helper]``]
+Called by::
+pass:c[autoload.zsh]:
+xref:autoload.zsh.adoc#fn:autoload.2e.zsh:.body.[Script body]
+Source:: autoload function (loaded from $fpath, not defined in pass:c[autoload.zsh])[[end:autoload.2e.zsh:af.5f.self]]
+--
+

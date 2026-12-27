@@ -1,0 +1,33 @@
+file blocks.zsh parser ''
+entity .body. body blocks.zsh 1 26
+entity b.5f.words function b_words 16 16
+entity b.5f.usage function b_usage 23 23
+entity b.5f.inline function b_inline 26 26
+desc .body. \#\ Input\ of\ the\ comment\ block\ test.\ Never\ run:\ parsed\ only.\ The\ golden\ output\ is\ in\ blocks/.
+row .body. Arguments t:none
+row .body. Return t:status:\  t:status\ of\ the\ last\ command
+row .body. Options t:none
+defsite b.5f.words 16 16 ''
+sig b.5f.words b_words
+desc b.5f.words \#\ The\ words\ synopsis\ and\ env-vars,\ without\ a\ block.
+row b.5f.words Arguments t:none
+row b.5f.words Return t:status:\  t:status\ of\ the\ last\ command
+row b.5f.words Options t:none
+defsite b.5f.usage 23 23 ''
+sig b.5f.usage b_usage\ \$1
+desc b.5f.usage \#\ Usage:
+desc b.5f.usage \#\ \ \ b_usage\ \[-q\]\ name
+desc b.5f.usage \#\ \ \ b_usage\ --all
+desc b.5f.usage \#\ Returns:
+desc b.5f.usage \#\ \ \ the\ path
+row b.5f.usage Arguments c:\$1
+row b.5f.usage Return t:stdout:\ yes
+row b.5f.usage Return t:status:\  t:status\ of\ the\ last\ command
+row b.5f.usage Options t:none
+defsite b.5f.inline 26 26 ''
+sig b.5f.inline b_inline\ \$1
+desc b.5f.inline \#\ Usage:\ b_inline\ name
+row b.5f.inline Arguments c:\$1
+row b.5f.inline Return t:stdout:\ yes
+row b.5f.inline Return t:status:\  t:status\ of\ the\ last\ command
+row b.5f.inline Options t:none

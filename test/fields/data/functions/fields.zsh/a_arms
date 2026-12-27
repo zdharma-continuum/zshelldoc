@@ -1,0 +1,1 @@
+case $1 in (add) shift; print "$@" ;; (del) print $2 $3 ;; esac; print $4

@@ -1,0 +1,24 @@
+= pass:c[Code documentation]
+:table-caption!:
+
+.Files
+[cols="4,>1",options="header"]
+|===
+|File |Functions
+|xref:blocks.zsh.adoc#file:blocks.2e.zsh[pass:c[blocks.zsh]] |3
+|===
+
+See also the xref:#index:alphabetical[alphabetical index].
+
+include::blocks.zsh.adoc[leveloffset=+1]
+
+[[index:alphabetical]]
+== Alphabetical index
+
+[cols="5,4,>1",options="header"]
+|===
+|Function |File |Line
+|xref:blocks.zsh.adoc#fn:blocks.2e.zsh:b.5f.inline[``pass:c[b_inline]``] |pass:c[blocks.zsh] |26
+|xref:blocks.zsh.adoc#fn:blocks.2e.zsh:b.5f.usage[``pass:c[b_usage]``] |pass:c[blocks.zsh] |23
+|xref:blocks.zsh.adoc#fn:blocks.2e.zsh:b.5f.words[``pass:c[b_words]``] |pass:c[blocks.zsh] |16
+|===

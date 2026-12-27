@@ -1,0 +1,1 @@
+eval "${(q)func}() { print \$1 }";

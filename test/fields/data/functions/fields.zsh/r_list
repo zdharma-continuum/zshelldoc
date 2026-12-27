@@ -1,0 +1,1 @@
+typeset -f showf; typeset -p V; V=5; typeset -gT TP tp :

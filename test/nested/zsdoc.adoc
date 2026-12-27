@@ -1,0 +1,32 @@
+= pass:c[Code documentation]
+:table-caption!:
+
+.Files
+[cols="4,>1",options="header"]
+|===
+|File |Functions
+|xref:nested.zsh.adoc#file:nested.2e.zsh[pass:c[nested.zsh]] |11
+|===
+
+See also the xref:#index:alphabetical[alphabetical index].
+
+include::nested.zsh.adoc[leveloffset=+1]
+
+[[index:alphabetical]]
+== Alphabetical index
+
+[cols="5,4,>1",options="header"]
+|===
+|Function |File |Line
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:a[``pass:c[a]``] |pass:c[nested.zsh] |4
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:anonSub[``pass:c[anonSub]``] |pass:c[nested.zsh] |35
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:dummy[``pass:c[dummy]``] |pass:c[nested.zsh] |2
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test1[``pass:c[test1]``] |pass:c[nested.zsh] |4
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test2[``pass:c[test2]``] |pass:c[nested.zsh] |7
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test3[``pass:c[test3]``] |pass:c[nested.zsh] |13
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test4[``pass:c[test4]``] |pass:c[nested.zsh] |15
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test5[``pass:c[test5]``] |pass:c[nested.zsh] |18
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test5sub[``pass:c[test5sub]``] |pass:c[nested.zsh] |21
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test5sub2[``pass:c[test5sub2]``] |pass:c[nested.zsh] |24
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test6[``pass:c[test6]``] |pass:c[nested.zsh] |29
+|===

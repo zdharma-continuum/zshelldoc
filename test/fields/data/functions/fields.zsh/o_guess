@@ -1,0 +1,1 @@
+setopt ${opt:#no*:+nullglob}

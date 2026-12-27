@@ -1,0 +1,3 @@
+command h1
+builtin h2
+command -v h3

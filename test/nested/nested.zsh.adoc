@@ -1,158 +1,262 @@
-= nested.zsh(1)
-
-NAME
-
-nested.zsh - a shell script
-
-SYNOPSIS
+[[file:nested.2e.zsh]]
+= pass:c[nested.zsh]
+:table-caption!:
 
 Documentation automatically generated with `zshelldoc'
 
-== FUNCTIONS
+.Functions of pass:c[nested.zsh] in source order
+[cols="5,9,>1",options="header"]
+|===
+|Function |Summary |Line
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:.body.[Script body] | |1
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:dummy[``pass:c[dummy]``] |pass:c[Dummy function] |2
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test1[``pass:c[test1]``] |pass:c[Test1 function] |4
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:a[``pass:c[a]``] |Defined inside ``pass:c[test1]`` |4
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test2[``pass:c[test2]``] |pass:c[Test2 function] |7
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test3[``pass:c[test3]``] |pass:c[Test3 function] |13
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test4[``pass:c[test4]``] |pass:c[Test4 function] |15
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test5[``pass:c[test5]``] |pass:c[Test5 function] |18
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test5sub[``pass:c[test5sub]``] |Defined inside ``pass:c[test5]`` |21
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test5sub2[``pass:c[test5sub2]``] |Defined inside ``pass:c[test5]`` |24
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:test6[``pass:c[test6]``] |pass:c[Test6 function] |29
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:anonSub[``pass:c[anonSub]``] |No header comment. |35
+|===
 
- dummy
- test1
- test2
- test3
- test4
- test5
- test6
+[[fn:nested.2e.zsh:.body.]]
+== Script body
 
-=== DETAILS
+[%unbreakable]
+--
+[horizontal]
+Return::
+pass:c[stdout: yes]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[nested.zsh]:1[[end:nested.2e.zsh:.body.]]
+--
 
-==== Script Body
+[[fn:nested.2e.zsh:dummy]]
+== pass:c[dummy]
 
-Has 6 line(s). No functions are called (may set up e.g. a hook, a Zle widget bound to a key, etc.).
+[%unbreakable]
+--
+....
+dummy
+....
 
-==== dummy
+pass:c[Dummy function]
 
-____
+[horizontal]
+Called by::
+pass:c[nested.zsh]:
+xref:nested.zsh.adoc#fn:nested.2e.zsh:test6[``pass:c[test6]``]
+None:: arguments, explicit status, options, calls
+Source:: pass:c[nested.zsh]:2[[end:nested.2e.zsh:dummy]]
+--
 
- # Dummy function
+[[fn:nested.2e.zsh:test1]]
+== pass:c[test1]
 
-____
+[%unbreakable]
+--
+....
+test1
+....
 
-Has 1 line(s). Doesn't call other functions.
+pass:c[Test1 function]
 
-Called by:
+[horizontal]
+Return::
+pass:c[stdout: yes]
+Calls::
+. xref:nested.zsh.adoc#fn:nested.2e.zsh:test2[``pass:c[test2]``]
+. xref:nested.zsh.adoc#fn:nested.2e.zsh:test6[``pass:c[test6]``]
+None:: arguments, explicit status, options, callers
+Source:: pass:c[nested.zsh]:4[[end:nested.2e.zsh:test1]]
+--
 
- test6
+[[fn:nested.2e.zsh:a]]
+== pass:c[a]
 
-==== test1
+[%unbreakable]
+--
+....
+a
+....
 
-____
+Defined inside ``pass:c[test1]``
 
- # Test1 function
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[nested.zsh]:4[[end:nested.2e.zsh:a]]
+--
 
-____
+[[fn:nested.2e.zsh:test2]]
+== pass:c[test2]
 
-Has 1 line(s). Calls functions:
+[%unbreakable]
+--
+....
+test2
+....
 
- test1
- |-- test2
- |   `-- test3
- |       `-- test4
- |           `-- test5
- |               `-- test6
- |                   `-- dummy
- `-- test6
-     `-- dummy
+pass:c[Test2 function]
 
-Not called by script or any function (may be e.g. a hook, a Zle widget, etc.).
+[horizontal]
+Return::
+pass:c[stdout: yes]
+Calls::
+. xref:nested.zsh.adoc#fn:nested.2e.zsh:test3[``pass:c[test3]``]
+Called by::
+pass:c[nested.zsh]:
+xref:nested.zsh.adoc#fn:nested.2e.zsh:test1[``pass:c[test1]``]
+None:: arguments, explicit status, options
+Source:: pass:c[nested.zsh]:7[[end:nested.2e.zsh:test2]]
+--
 
-==== test2
+[[fn:nested.2e.zsh:test3]]
+== pass:c[test3]
 
-____
+[%unbreakable]
+--
+....
+test3
+....
 
- # Test2 function
+pass:c[Test3 function]
 
-____
+[horizontal]
+Return::
+pass:c[stdout: yes]
+Calls::
+. xref:nested.zsh.adoc#fn:nested.2e.zsh:test4[``pass:c[test4]``]
+Called by::
+pass:c[nested.zsh]:
+xref:nested.zsh.adoc#fn:nested.2e.zsh:test2[``pass:c[test2]``]
+None:: arguments, explicit status, options
+Source:: pass:c[nested.zsh]:13[[end:nested.2e.zsh:test3]]
+--
 
-Has 2 line(s). Calls functions:
+[[fn:nested.2e.zsh:test4]]
+== pass:c[test4]
 
- test2
- `-- test3
-     `-- test4
-         `-- test5
-             `-- test6
-                 `-- dummy
+[%unbreakable]
+--
+....
+test4
+....
 
-Called by:
+pass:c[Test4 function]
 
- test1
+[horizontal]
+Return::
+pass:c[stdout: yes]
+Calls::
+. xref:nested.zsh.adoc#fn:nested.2e.zsh:test5[``pass:c[test5]``]
+Called by::
+pass:c[nested.zsh]:
+xref:nested.zsh.adoc#fn:nested.2e.zsh:test3[``pass:c[test3]``]
+None:: arguments, explicit status, options
+Source:: pass:c[nested.zsh]:15[[end:nested.2e.zsh:test4]]
+--
 
-==== test3
+[[fn:nested.2e.zsh:test5]]
+== pass:c[test5]
 
-____
+[%unbreakable]
+--
+....
+test5
+....
 
- # Test3 function
+pass:c[Test5 function]
 
-____
+[horizontal]
+Return::
+pass:c[stdout: yes]
+Calls::
+. xref:nested.zsh.adoc#fn:nested.2e.zsh:test6[``pass:c[test6]``]
+Called by::
+pass:c[nested.zsh]:
+xref:nested.zsh.adoc#fn:nested.2e.zsh:test4[``pass:c[test4]``]
+None:: arguments, explicit status, options
+Source:: pass:c[nested.zsh]:18[[end:nested.2e.zsh:test5]]
+--
 
-Has 1 line(s). Calls functions:
+[[fn:nested.2e.zsh:test5sub]]
+== pass:c[test5sub]
 
- test3
- `-- test4
-     `-- test5
-         `-- test6
-             `-- dummy
+[%unbreakable]
+--
+....
+test5sub
+....
 
-Called by:
+Defined inside ``pass:c[test5]``
 
- test2
+[horizontal]
+Return::
+pass:c[stdout: yes]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[nested.zsh]:21[[end:nested.2e.zsh:test5sub]]
+--
 
-==== test4
+[[fn:nested.2e.zsh:test5sub2]]
+== pass:c[test5sub2]
 
-____
+[%unbreakable]
+--
+....
+test5sub2
+....
 
- # Test4 function
+Defined inside ``pass:c[test5]``
 
-____
+[horizontal]
+Return::
+pass:c[stdout: yes]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[nested.zsh]:24[[end:nested.2e.zsh:test5sub2]]
+--
 
-Has 1 line(s). Calls functions:
+[[fn:nested.2e.zsh:test6]]
+== pass:c[test6]
 
- test4
- `-- test5
-     `-- test6
-         `-- dummy
+[%unbreakable]
+--
+....
+test6
+....
 
-Called by:
+pass:c[Test6 function]
 
- test3
+[horizontal]
+Return::
+pass:c[stdout: yes]
+Calls::
+. xref:nested.zsh.adoc#fn:nested.2e.zsh:dummy[``pass:c[dummy]``]
+Called by::
+pass:c[nested.zsh]:
+xref:nested.zsh.adoc#fn:nested.2e.zsh:test1[``pass:c[test1]``],
+xref:nested.zsh.adoc#fn:nested.2e.zsh:test5[``pass:c[test5]``]
+None:: arguments, explicit status, options
+Source:: pass:c[nested.zsh]:29[[end:nested.2e.zsh:test6]]
+--
 
-==== test5
+[[fn:nested.2e.zsh:anonSub]]
+== pass:c[anonSub]
 
-____
+[%unbreakable]
+--
+....
+anonSub
+....
 
- # Test5 function
+No header comment.
 
-____
-
-Has 8 line(s). Calls functions:
-
- test5
- `-- test6
-     `-- dummy
-
-Called by:
-
- test4
-
-==== test6
-
-____
-
- # Test6 function
-
-____
-
-Has 2 line(s). Calls functions:
-
- test6
- `-- dummy
-
-Called by:
-
- test1
- test5
+[horizontal]
+Return::
+pass:c[stdout: yes]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[nested.zsh]:35[[end:nested.2e.zsh:anonSub]]
+--
 

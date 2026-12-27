@@ -1,0 +1,38 @@
+= pass:c[Code documentation]
+:table-caption!:
+
+.Files
+[cols="4,>1",options="header"]
+|===
+|File |Functions
+|xref:real-zsyh.zsh.adoc#file:real-zsyh.2e.zsh[pass:c[real-zsyh.zsh]] |17
+|===
+
+See also the xref:#index:alphabetical[alphabetical index].
+
+include::real-zsyh.zsh.adoc[leveloffset=+1]
+
+[[index:alphabetical]]
+== Alphabetical index
+
+[cols="5,4,>1",options="header"]
+|===
+|Function |File |Line
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:add-zsh-hook[``pass:c[add-zsh-hook]``] |pass:c[real-zsyh.zsh] |-
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:is-at-least[``pass:c[is-at-least]``] |pass:c[real-zsyh.zsh] |-
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight[``pass:c[_zsh_highlight]``] |pass:c[real-zsyh.zsh] |74
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.add.5f.highlight[``pass:c[_zsh_highlight_add_highlight]``] |pass:c[real-zsyh.zsh] |245
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight[``pass:c[_zsh_highlight_apply_zle_highlight]``] |pass:c[real-zsyh.zsh] |188
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets[``pass:c[_zsh_highlight_bind_widgets]``] |pass:c[real-zsyh.zsh] |273
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.buffer.5f.modified[``pass:c[_zsh_highlight_buffer_modified]``] |pass:c[real-zsyh.zsh] |228
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.call.5f.widget[``pass:c[_zsh_highlight_call_widget]``] |pass:c[real-zsyh.zsh] |266
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.cursor.5f.moved[``pass:c[_zsh_highlight_cursor_moved]``] |pass:c[real-zsyh.zsh] |236
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.1[``pass:c[_zsh_highlight_highlighter_${(q)highlighter}_paint]``] |pass:c[real-zsyh.zsh] |372
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.2[``pass:c[_zsh_highlight_highlighter_${(q)highlighter}_predicate]``] |pass:c[real-zsyh.zsh] |373
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.load.5f.highlighters[``pass:c[_zsh_highlight_load_highlighters]``] |pass:c[real-zsyh.zsh] |343
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.preexec.5f.hook[``pass:c[_zsh_highlight_preexec_hook]``] |pass:c[real-zsyh.zsh] |398
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1[``pass:c[_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}]``] |pass:c[real-zsyh.zsh] |313
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2[``pass:c[_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}]``] |pass:c[real-zsyh.zsh] |318
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3[``pass:c[_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}]``] |pass:c[real-zsyh.zsh] |322
+|xref:real-zsyh.zsh.adoc#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d.[``pass:c[_zsh_highlight_widget_${cur_widget}]``] |pass:c[real-zsyh.zsh] |328
+|===

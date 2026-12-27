@@ -1,0 +1,8 @@
+# Reads, names and defaults.
+#
+# $1 - the url
+# $2 - mode, one of
+#      a, b or c
+# $4 - never read
+# $REPLY - the result
+# Returns 0 on success

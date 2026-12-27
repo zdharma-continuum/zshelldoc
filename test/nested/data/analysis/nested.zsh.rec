@@ -1,0 +1,95 @@
+file nested.zsh parser ''
+entity .body. body nested.zsh 1 37
+entity dummy function dummy 2 2
+entity test1 function test1 4 4
+entity a nested a 4 4
+entity test2 function test2 7 10
+entity test3 function test3 13 13
+entity test4 function test4 15 15
+entity test5 function test5 18 27
+entity test5sub nested test5sub 21 23
+entity test5sub2 nested test5sub2 24 26
+entity test6 function test6 29 32
+entity anonSub function anonSub 35 35
+row .body. Arguments t:none
+row .body. Return t:stdout:\ yes
+row .body. Return t:status:\  t:status\ of\ the\ last\ command
+row .body. Options t:none
+defsite dummy 2 2 ''
+sig dummy dummy
+desc dummy \#\ Dummy\ function
+row dummy Arguments t:none
+row dummy Return t:status:\  t:status\ of\ the\ last\ command
+row dummy Options t:none
+defsite test1 4 4 ''
+sig test1 test1
+desc test1 \#\ Test1\ function
+row test1 Arguments t:none
+row test1 Return t:stdout:\ yes
+row test1 Return t:status:\  t:status\ of\ the\ last\ command
+row test1 Options t:none
+call test1 nested.zsh test2 test2
+call test1 nested.zsh test6 test6
+defsite a 4 4 test1
+sig a a
+row a Arguments t:none
+row a Return t:status:\  t:status\ of\ the\ last\ command
+row a Options t:none
+defsite test2 7 10 ''
+sig test2 test2
+desc test2 \#\ Test2\ function
+row test2 Arguments t:none
+row test2 Return t:stdout:\ yes
+row test2 Return t:status:\  t:status\ of\ the\ last\ command
+row test2 Options t:none
+call test2 nested.zsh test3 test3
+defsite test3 13 13 ''
+sig test3 test3
+desc test3 \#\ Test3\ function
+row test3 Arguments t:none
+row test3 Return t:stdout:\ yes
+row test3 Return t:status:\  t:status\ of\ the\ last\ command
+row test3 Options t:none
+call test3 nested.zsh test4 test4
+defsite test4 15 15 ''
+sig test4 test4
+desc test4 \#\ Test4\ function
+row test4 Arguments t:none
+row test4 Return t:stdout:\ yes
+row test4 Return t:status:\  t:status\ of\ the\ last\ command
+row test4 Options t:none
+call test4 nested.zsh test5 test5
+defsite test5 18 27 ''
+sig test5 test5
+desc test5 \#\ Test5\ function
+row test5 Arguments t:none
+row test5 Return t:stdout:\ yes
+row test5 Return t:status:\  t:status\ of\ the\ last\ command
+row test5 Options t:none
+call test5 nested.zsh test6 test6
+defsite test5sub 21 23 test5
+sig test5sub test5sub
+row test5sub Arguments t:none
+row test5sub Return t:stdout:\ yes
+row test5sub Return t:status:\  t:status\ of\ the\ last\ command
+row test5sub Options t:none
+defsite test5sub2 24 26 test5
+sig test5sub2 test5sub2
+row test5sub2 Arguments t:none
+row test5sub2 Return t:stdout:\ yes
+row test5sub2 Return t:status:\  t:status\ of\ the\ last\ command
+row test5sub2 Options t:none
+defsite test6 29 32 ''
+sig test6 test6
+desc test6 \#\ Test6\ function
+row test6 Arguments t:none
+row test6 Return t:stdout:\ yes
+row test6 Return t:status:\  t:status\ of\ the\ last\ command
+row test6 Options t:none
+call test6 nested.zsh dummy dummy
+defsite anonSub 35 35 ''
+sig anonSub anonSub
+row anonSub Arguments t:none
+row anonSub Return t:stdout:\ yes
+row anonSub Return t:status:\  t:status\ of\ the\ last\ command
+row anonSub Options t:none

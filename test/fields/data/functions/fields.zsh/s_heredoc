@@ -1,0 +1,6 @@
+    cat <<'END' > setup
+
+
+
+END
+    export S_REAL=1

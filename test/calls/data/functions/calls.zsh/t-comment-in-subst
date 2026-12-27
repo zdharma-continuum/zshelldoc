@@ -1,0 +1,3 @@
+local x=$(h1 # it's a comment ) with a paren
+    h2)
+h3

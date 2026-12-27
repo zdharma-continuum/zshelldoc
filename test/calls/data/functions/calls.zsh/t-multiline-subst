@@ -1,0 +1,4 @@
+local x="$( h1 a | \
+     h2 b )"
+print ${$(h3
+    ):-x}

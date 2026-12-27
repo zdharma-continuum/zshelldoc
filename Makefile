@@ -74,7 +74,7 @@ zsd-to-adoc: src/zsd-to-adoc.preamble src/zsd-to-adoc.main src/noansi.mod
 clean:
 	rm -f $(bin_PROGRAMS)
 
-test:
+test: all
 	$(MAKE) -C test test
 
 install:

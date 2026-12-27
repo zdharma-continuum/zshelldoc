@@ -1,0 +1,3 @@
+local a=$(h1) b="x $(h2 "$(h3)") y" c=`h4`
+print <(h5) >(+h-plus) =(@h-at)
+: $(( 1 + $(:h-colon) )) ${x:-$(.h::dot)}

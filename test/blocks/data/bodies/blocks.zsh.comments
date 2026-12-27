@@ -1,0 +1,23 @@
+# Input of the comment block test. Never run: parsed only. The golden output is in blocks/.
+
+# synopsis {{{blocks.zsh [options],
+# in two lines}}}
+
+# env-vars {{{
+# PATH -> paths to executables
+# MANPATH -> paths to manuals
+# }}}
+
+# Env-Vars {{{
+# FOO -> a second block
+# }}}
+
+# The words synopsis and env-vars, without a block.
+
+# Usage:
+#   b_usage [-q] name
+#   b_usage --all
+# Returns:
+#   the path
+
+# Usage: b_inline name

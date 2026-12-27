@@ -1,0 +1,52 @@
+file autoload.zsh parser ''
+entity .body. body autoload.zsh 1 11
+entity helper function helper 4 4
+entity af.5f.own function af_own 6 6
+entity af.5f.loader autoload af_loader 0 0
+entity af.5f.plain autoload af_plain 0 0
+entity af.5f.self autoload af_self 0 0
+row .body. Arguments t:none
+row .body. Return t:stdout:\ yes t:,\ via\  c:af_self t:,\  c:af_loader t:,\  c:af_plain t:,\  c:af_own
+row .body. Return t:status:\  t:status\ of\ the\ last\ command
+row .body. Options t:none
+call .body. autoload.zsh af.5f.self af_self
+call .body. autoload.zsh af.5f.loader af_loader
+call .body. autoload.zsh af.5f.plain af_plain
+call .body. autoload.zsh af.5f.own af_own
+defsite helper 4 4 ''
+sig helper helper
+row helper Arguments t:none
+row helper Return t:stdout:\ yes
+row helper Return t:status:\  t:status\ of\ the\ last\ command
+row helper Options t:none
+defsite af.5f.own 6 6 ''
+sig af.5f.own af_own
+desc af.5f.own \#\ The\ own\ definition\ wins\ over\ the\ file.
+row af.5f.own Arguments t:none
+row af.5f.own Return t:stdout:\ yes t:,\ via\  c:helper
+row af.5f.own Return t:status:\  t:status\ of\ the\ last\ command
+row af.5f.own Options t:none
+call af.5f.own autoload.zsh helper helper
+sig af.5f.loader af_loader
+desc af.5f.loader \#\ The\ file\ defines\ the\ function,\ then\ calls\ it.
+row af.5f.loader Arguments t:none
+row af.5f.loader Return t:stdout:\ yes t:,\ via\  c:helper
+row af.5f.loader Return t:status:\  c:3
+row af.5f.loader Options t:none
+call af.5f.loader autoload.zsh helper helper
+sig af.5f.plain af_plain\ \$1
+row af.5f.plain Arguments c:\$1
+row af.5f.plain Return t:stdout:\ yes t:,\ via\  c:helper
+row af.5f.plain Return t:status:\  t:status\ of\ the\ last\ command
+row af.5f.plain Options t:none
+call af.5f.plain autoload.zsh helper helper
+sig af.5f.self af_self\ \$1\ \$2
+desc af.5f.self \#\ The\ file\ holds\ only\ the\ definition.
+desc af.5f.self \#
+row af.5f.self Arguments c:\$1 t:\ -\ first\ word
+row af.5f.self Arguments c:\$2
+row af.5f.self Return t:stdout:\ yes
+row af.5f.self Return t:status:\  c:4
+row af.5f.self Options t:emulate:\  c:emulate\ -L\ zsh t:\ \(resets\ only\ the\ options\ that\ affect\ portability\)
+row af.5f.self Options t:scope:\ local\ to\ the\ function\ \( c:emulate\ -L t:\)
+call af.5f.self autoload.zsh helper helper

@@ -1,0 +1,9 @@
+# The file holds only the definition.
+#
+# $1 - first word
+af_self() {
+    emulate -L zsh
+    print -r -- $1 $2
+    helper
+    return 4
+}

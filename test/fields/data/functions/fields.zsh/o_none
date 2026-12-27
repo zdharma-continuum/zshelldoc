@@ -1,0 +1,1 @@
+[[ -o extendedglob ]]; print $options[xtrace]; set -- a b

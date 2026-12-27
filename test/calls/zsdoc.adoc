@@ -1,0 +1,95 @@
+= pass:c[Code documentation]
+:table-caption!:
+
+.Files
+[cols="4,>1",options="header"]
+|===
+|File |Functions
+|xref:calls.zsh.adoc#file:calls.2e.zsh[pass:c[calls.zsh]] |74
+|===
+
+See also the xref:#index:alphabetical[alphabetical index].
+
+include::calls.zsh.adoc[leveloffset=+1]
+
+[[index:alphabetical]]
+== Alphabetical index
+
+[cols="5,4,>1",options="header"]
+|===
+|Function |File |Line
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:always[``pass:c[always]``] |pass:c[calls.zsh] |265
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-def.gen.2[``pass:c[gen2]``] |pass:c[calls.zsh] |143
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-def.gen.1[``pass:c[gen_$1]``] |pass:c[calls.zsh] |142
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:.2192.h-arrow[``pass:c[→h-arrow]``] |pass:c[calls.zsh] |17
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:.40.h-at[``pass:c[@h-at]``] |pass:c[calls.zsh] |12
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:.3a.h-colon[``pass:c[:h-colon]``] |pass:c[calls.zsh] |13
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:.221e.h-inf[``pass:c[∞h-inf]``] |pass:c[calls.zsh] |16
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:.2b.h-plus[``pass:c[+h-plus]``] |pass:c[calls.zsh] |11
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``] |pass:c[calls.zsh] |6
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:h2[``pass:c[h2]``] |pass:c[calls.zsh] |7
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:h3[``pass:c[h3]``] |pass:c[calls.zsh] |8
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:h4[``pass:c[h4]``] |pass:c[calls.zsh] |9
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:h5[``pass:c[h5]``] |pass:c[calls.zsh] |10
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:.2e.h.3a..3a.dot[``pass:c[.h::dot]``] |pass:c[calls.zsh] |14
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:.2d.h.5f.dash[``pass:c[-h_dash]``] |pass:c[calls.zsh] |15
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:inner1[``pass:c[inner1]``] |pass:c[calls.zsh] |120
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:inner2[``pass:c[inner2]``] |pass:c[calls.zsh] |124
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-01[``pass:c[m-many-01]``] |pass:c[calls.zsh] |267
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-02[``pass:c[m-many-02]``] |pass:c[calls.zsh] |268
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-03[``pass:c[m-many-03]``] |pass:c[calls.zsh] |269
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-04[``pass:c[m-many-04]``] |pass:c[calls.zsh] |270
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-05[``pass:c[m-many-05]``] |pass:c[calls.zsh] |271
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-06[``pass:c[m-many-06]``] |pass:c[calls.zsh] |272
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-07[``pass:c[m-many-07]``] |pass:c[calls.zsh] |273
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-08[``pass:c[m-many-08]``] |pass:c[calls.zsh] |274
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-09[``pass:c[m-many-09]``] |pass:c[calls.zsh] |275
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-10[``pass:c[m-many-10]``] |pass:c[calls.zsh] |276
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-11[``pass:c[m-many-11]``] |pass:c[calls.zsh] |277
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-12[``pass:c[m-many-12]``] |pass:c[calls.zsh] |278
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:m-many-13[``pass:c[m-many-13]``] |pass:c[calls.zsh] |279
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-altsyntax[``pass:c[t-altsyntax]``] |pass:c[calls.zsh] |42
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-always-anon[``pass:c[t-always-anon]``] |pass:c[calls.zsh] |178
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-arith-in-subst[``pass:c[t-arith-in-subst]``] |pass:c[calls.zsh] |245
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-arith-ternary[``pass:c[t-arith-ternary]``] |pass:c[calls.zsh] |165
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-assign-process-subst[``pass:c[t-assign-process-subst]``] |pass:c[calls.zsh] |253
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:.7b.t-brace-a.2c.t-brace-b.7d.[``pass:c[{t-brace-a,t-brace-b}]``] |pass:c[calls.zsh] |262
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-bypass[``pass:c[t-bypass]``] |pass:c[calls.zsh] |59
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-glob[``pass:c[t-case-glob]``] |pass:c[calls.zsh] |145
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-negated-subshell[``pass:c[t-case-negated-subshell]``] |pass:c[calls.zsh] |215
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-case-subshell[``pass:c[t-case-subshell]``] |pass:c[calls.zsh] |202
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-chains[``pass:c[t-chains]``] |pass:c[calls.zsh] |24
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-comment-in-subst[``pass:c[t-comment-in-subst]``] |pass:c[calls.zsh] |157
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-comments-in-subst[``pass:c[t-comments-in-subst]``] |pass:c[calls.zsh] |230
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-continuation[``pass:c[t-continuation]``] |pass:c[calls.zsh] |183
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-control[``pass:c[t-control]``] |pass:c[calls.zsh] |32
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-dynamic[``pass:c[t-dynamic]``] |pass:c[calls.zsh] |189
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-empty-array[``pass:c[t-empty-array]``] |pass:c[calls.zsh] |134
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval[``pass:c[t-eval]``] |pass:c[calls.zsh] |64
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-anon[``pass:c[t-eval-anon]``] |pass:c[calls.zsh] |208
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-assign[``pass:c[t-eval-assign]``] |pass:c[calls.zsh] |259
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-dashes[``pass:c[t-eval-dashes]``] |pass:c[calls.zsh] |256
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-def[``pass:c[t-eval-def]``] |pass:c[calls.zsh] |141
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-eval-unread[``pass:c[t-eval-unread]``] |pass:c[calls.zsh] |285
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-function-in-string[``pass:c[t-function-in-string]``] |pass:c[calls.zsh] |248
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-groups[``pass:c[t-groups]``] |pass:c[calls.zsh] |27
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-heredoc-fd[``pass:c[t-heredoc-fd]``] |pass:c[calls.zsh] |239
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-heredoc-subst[``pass:c[t-heredoc-subst]``] |pass:c[calls.zsh] |111
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-many[``pass:c[t-many]``] |pass:c[calls.zsh] |280
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-math-with-subst[``pass:c[t-math-with-subst]``] |pass:c[calls.zsh] |170
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-multiline-subst[``pass:c[t-multiline-subst]``] |pass:c[calls.zsh] |151
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-nested[``pass:c[t-nested]``] |pass:c[calls.zsh] |119
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-nested-quotes[``pass:c[t-nested-quotes]``] |pass:c[calls.zsh] |196
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-not-calls[``pass:c[t-not-calls]``] |pass:c[calls.zsh] |81
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-order[``pass:c[t-order]``] |pass:c[calls.zsh] |19
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-precommand[``pass:c[t-precommand]``] |pass:c[calls.zsh] |53
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-precommand-redirect[``pass:c[t-precommand-redirect]``] |pass:c[calls.zsh] |222
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-prefix[``pass:c[t-prefix]``] |pass:c[calls.zsh] |76
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-proc-redirect[``pass:c[t-proc-redirect]``] |pass:c[calls.zsh] |162
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-quoted[``pass:c[t-quoted]``] |pass:c[calls.zsh] |71
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-self[``pass:c[t-self]``] |pass:c[calls.zsh] |127
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-special-names[``pass:c[t-special-names]``] |pass:c[calls.zsh] |131
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-subst[``pass:c[t-subst]``] |pass:c[calls.zsh] |48
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-subst-subshell[``pass:c[t-subst-subshell]``] |pass:c[calls.zsh] |226
+|xref:calls.zsh.adoc#fn:calls.2e.zsh:t-time-coproc[``pass:c[t-time-coproc]``] |pass:c[calls.zsh] |173
+|===

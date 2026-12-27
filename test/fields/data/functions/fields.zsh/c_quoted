@@ -1,0 +1,1 @@
+local -a x=(); export C1=1; c_nested() { :; }

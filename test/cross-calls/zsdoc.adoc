@@ -1,0 +1,31 @@
+= pass:c[Code documentation]
+:table-caption!:
+
+.Files
+[cols="4,>1",options="header"]
+|===
+|File |Functions
+|xref:cross-calls1.zsh.adoc#file:cross-calls1.2e.zsh[pass:c[cross-calls1.zsh]] |4
+|xref:cross-calls2.zsh.adoc#file:cross-calls2.2e.zsh[pass:c[cross-calls2.zsh]] |3
+|===
+
+See also the xref:#index:alphabetical[alphabetical index].
+
+include::cross-calls1.zsh.adoc[leveloffset=+1]
+
+include::cross-calls2.zsh.adoc[leveloffset=+1]
+
+[[index:alphabetical]]
+== Alphabetical index
+
+[cols="5,4,>1",options="header"]
+|===
+|Function |File |Line
+|xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:mock[``pass:c[mock]``] |pass:c[cross-calls1.zsh] |9
+|xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:myfun1[``pass:c[myfun1]``] |pass:c[cross-calls1.zsh] |1
+|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun1[``pass:c[myfun1]``] |pass:c[cross-calls2.zsh] |6
+|xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:myfun2[``pass:c[myfun2]``] |pass:c[cross-calls1.zsh] |5
+|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun3[``pass:c[myfun3]``] |pass:c[cross-calls2.zsh] |10
+|xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:uname[``pass:c[uname]``] |pass:c[cross-calls1.zsh] |10
+|xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:uses-command[``pass:c[uses-command]``] |pass:c[cross-calls2.zsh] |14
+|===

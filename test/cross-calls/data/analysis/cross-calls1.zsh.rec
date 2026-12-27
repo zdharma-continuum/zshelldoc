@@ -1,0 +1,35 @@
+file cross-calls1.zsh parser ''
+entity .body. body cross-calls1.zsh 1 15
+entity myfun1 function myfun1 1 3
+entity myfun2 function myfun2 5 7
+entity mock function mock 9 12
+entity uname nested uname 10 10
+row .body. Arguments t:none
+row .body. Return t:stdout:\ yes t:,\ via\  c:myfun1 t:,\  c:myfun3
+row .body. Return t:status:\  t:status\ of\ the\ last\ command
+row .body. Options t:none
+call .body. cross-calls1.zsh myfun1 myfun1
+call .body. cross-calls2.zsh myfun3 myfun3
+defsite myfun1 1 3 ''
+sig myfun1 myfun1
+row myfun1 Arguments t:none
+row myfun1 Return t:stdout:\ yes
+row myfun1 Return t:status:\  t:status\ of\ the\ last\ command
+row myfun1 Options t:none
+defsite myfun2 5 7 ''
+sig myfun2 myfun2
+row myfun2 Arguments t:none
+row myfun2 Return t:stdout:\ yes
+row myfun2 Return t:status:\  t:status\ of\ the\ last\ command
+row myfun2 Options t:none
+defsite mock 9 12 ''
+sig mock mock
+row mock Arguments t:none
+row mock Return t:status:\  t:status\ of\ the\ last\ command
+row mock Options t:none
+call mock cross-calls1.zsh uname uname
+defsite uname 10 10 mock
+sig uname uname
+row uname Arguments t:none
+row uname Return t:status:\  t:status\ of\ the\ last\ command
+row uname Options t:none

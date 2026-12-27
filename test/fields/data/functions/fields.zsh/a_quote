@@ -1,0 +1,3 @@
+ print '$1' "\$2" "a 'b $3' c" "$(print '$4' "$5")"; cat <<EOT
+
+EOT

@@ -1,0 +1,4 @@
+# Input of the autoload test. Never run: parsed only.
+# The golden output is in autoload/. The functions are in autoload-functions/.
+# The own definition wins over the file.
+# this comment belongs to no function

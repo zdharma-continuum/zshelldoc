@@ -1,0 +1,1 @@
+zparseopts -D -E -a opts f -command {a,-all}=all ${(s::):-RT}; local file=$1;

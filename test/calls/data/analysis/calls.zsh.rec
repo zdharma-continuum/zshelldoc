@@ -1,0 +1,627 @@
+file calls.zsh parser ''
+entity .body. body calls.zsh 1 287
+entity h1 function h1 6 6
+entity h2 function h2 7 7
+entity h3 function h3 8 8
+entity h4 function h4 9 9
+entity h5 function h5 10 10
+entity .2b.h-plus function +h-plus 11 11
+entity .40.h-at function @h-at 12 12
+entity .3a.h-colon function :h-colon 13 13
+entity .2e.h.3a..3a.dot function .h::dot 14 14
+entity .2d.h.5f.dash function -h_dash 15 15
+entity .221e.h-inf function ∞h-inf 16 16
+entity .2192.h-arrow function →h-arrow 17 17
+entity t-order function t-order 19 23
+entity t-chains function t-chains 24 26
+entity t-groups function t-groups 27 31
+entity t-control function t-control 32 41
+entity t-altsyntax function t-altsyntax 42 47
+entity t-subst function t-subst 48 52
+entity t-precommand function t-precommand 53 58
+entity t-bypass function t-bypass 59 63
+entity t-eval function t-eval 64 70
+entity t-quoted function t-quoted 71 75
+entity t-prefix function t-prefix 76 80
+entity t-not-calls function t-not-calls 81 110
+entity t-heredoc-subst function t-heredoc-subst 111 118
+entity t-nested function t-nested 119 126
+entity inner1 nested inner1 120 120
+entity inner2 nested inner2 124 124
+entity t-self function t-self 127 130
+entity t-special-names function t-special-names 131 133
+entity t-empty-array function t-empty-array 134 140
+entity t-eval-def function t-eval-def 141 144
+entity t-eval-def.gen.1 generated gen_\$1 142 0
+entity t-eval-def.gen.2 generated gen2 143 0
+entity t-case-glob function t-case-glob 145 150
+entity t-multiline-subst function t-multiline-subst 151 156
+entity t-comment-in-subst function t-comment-in-subst 157 161
+entity t-proc-redirect function t-proc-redirect 162 164
+entity t-arith-ternary function t-arith-ternary 165 169
+entity t-math-with-subst function t-math-with-subst 170 172
+entity t-time-coproc function t-time-coproc 173 177
+entity t-always-anon function t-always-anon 178 182
+entity t-continuation function t-continuation 183 188
+entity t-dynamic function t-dynamic 189 194
+entity t-nested-quotes function t-nested-quotes 196 201
+entity t-case-subshell function t-case-subshell 202 207
+entity t-eval-anon function t-eval-anon 208 210
+entity t-case-negated-subshell function t-case-negated-subshell 215 221
+entity t-precommand-redirect function t-precommand-redirect 222 225
+entity t-subst-subshell function t-subst-subshell 226 229
+entity t-comments-in-subst function t-comments-in-subst 230 238
+entity t-heredoc-fd function t-heredoc-fd 239 244
+entity t-arith-in-subst function t-arith-in-subst 245 247
+entity t-function-in-string function t-function-in-string 248 252
+entity t-assign-process-subst function t-assign-process-subst 253 255
+entity t-eval-dashes function t-eval-dashes 256 258
+entity t-eval-assign function t-eval-assign 259 261
+entity .7b.t-brace-a.2c.t-brace-b.7d. function \{t-brace-a,t-brace-b\} 262 264
+entity always function always 265 265
+entity m-many-01 function m-many-01 267 267
+entity m-many-02 function m-many-02 268 268
+entity m-many-03 function m-many-03 269 269
+entity m-many-04 function m-many-04 270 270
+entity m-many-05 function m-many-05 271 271
+entity m-many-06 function m-many-06 272 272
+entity m-many-07 function m-many-07 273 273
+entity m-many-08 function m-many-08 274 274
+entity m-many-09 function m-many-09 275 275
+entity m-many-10 function m-many-10 276 276
+entity m-many-11 function m-many-11 277 277
+entity m-many-12 function m-many-12 278 278
+entity m-many-13 function m-many-13 279 279
+entity t-many function t-many 280 283
+entity t-eval-unread function t-eval-unread 285 287
+row .body. Arguments t:none
+row .body. Return t:status:\  t:status\ of\ the\ last\ command
+row .body. Options t:none
+call .body. calls.zsh h1 h1
+call .body. calls.zsh h2 h2
+defsite h1 6 6 ''
+sig h1 h1
+row h1 Arguments t:none
+row h1 Return t:status:\  t:status\ of\ the\ last\ command
+row h1 Options t:none
+defsite h2 7 7 ''
+sig h2 h2
+row h2 Arguments t:none
+row h2 Return t:status:\  t:status\ of\ the\ last\ command
+row h2 Options t:none
+defsite h3 8 8 ''
+sig h3 h3
+row h3 Arguments t:none
+row h3 Return t:status:\  t:status\ of\ the\ last\ command
+row h3 Options t:none
+defsite h4 9 9 ''
+sig h4 h4
+row h4 Arguments t:none
+row h4 Return t:status:\  t:status\ of\ the\ last\ command
+row h4 Options t:none
+defsite h5 10 10 ''
+sig h5 h5
+row h5 Arguments t:none
+row h5 Return t:status:\  t:status\ of\ the\ last\ command
+row h5 Options t:none
+defsite .2b.h-plus 11 11 ''
+sig .2b.h-plus +h-plus
+row .2b.h-plus Arguments t:none
+row .2b.h-plus Return t:status:\  t:status\ of\ the\ last\ command
+row .2b.h-plus Options t:none
+defsite .40.h-at 12 12 ''
+sig .40.h-at @h-at
+row .40.h-at Arguments t:none
+row .40.h-at Return t:status:\  t:status\ of\ the\ last\ command
+row .40.h-at Options t:none
+defsite .3a.h-colon 13 13 ''
+sig .3a.h-colon :h-colon
+row .3a.h-colon Arguments t:none
+row .3a.h-colon Return t:status:\  t:status\ of\ the\ last\ command
+row .3a.h-colon Options t:none
+defsite .2e.h.3a..3a.dot 14 14 ''
+sig .2e.h.3a..3a.dot .h::dot
+row .2e.h.3a..3a.dot Arguments t:none
+row .2e.h.3a..3a.dot Return t:status:\  t:status\ of\ the\ last\ command
+row .2e.h.3a..3a.dot Options t:none
+defsite .2d.h.5f.dash 15 15 ''
+sig .2d.h.5f.dash -h_dash
+row .2d.h.5f.dash Arguments t:none
+row .2d.h.5f.dash Return t:status:\  t:status\ of\ the\ last\ command
+row .2d.h.5f.dash Options t:none
+defsite .221e.h-inf 16 16 ''
+sig .221e.h-inf ∞h-inf
+row .221e.h-inf Arguments t:none
+row .221e.h-inf Return t:status:\  t:status\ of\ the\ last\ command
+row .221e.h-inf Options t:none
+defsite .2192.h-arrow 17 17 ''
+sig .2192.h-arrow →h-arrow
+row .2192.h-arrow Arguments t:none
+row .2192.h-arrow Return t:status:\  t:status\ of\ the\ last\ command
+row .2192.h-arrow Options t:none
+defsite t-order 19 23 ''
+sig t-order t-order
+row t-order Arguments t:none
+row t-order Return t:status:\  t:status\ of\ the\ last\ command
+row t-order Options t:none
+call t-order calls.zsh h3 h3
+call t-order calls.zsh h1 h1
+call t-order calls.zsh h2 h2
+defsite t-chains 24 26 ''
+sig t-chains t-chains
+row t-chains Arguments t:none
+row t-chains Return t:status:\  t:status\ of\ the\ last\ command
+row t-chains Options t:none
+call t-chains calls.zsh h1 h1
+call t-chains calls.zsh h2 h2
+call t-chains calls.zsh h3 h3
+call t-chains calls.zsh h4 h4
+call t-chains calls.zsh h5 h5
+defsite t-groups 27 31 ''
+sig t-groups t-groups
+row t-groups Arguments t:none
+row t-groups Return t:status:\  t:status\ of\ the\ last\ command
+row t-groups Options t:none
+call t-groups calls.zsh h1 h1
+call t-groups calls.zsh h2 h2
+call t-groups calls.zsh h3 h3
+call t-groups calls.zsh h4 h4
+defsite t-control 32 41 ''
+sig t-control t-control
+row t-control Arguments t:none
+row t-control Return t:status:\  t:status\ of\ the\ last\ command
+row t-control Notes t:sets:\  c:x t:\ \(scalar\)
+row t-control Options t:none
+call t-control calls.zsh h1 h1
+call t-control calls.zsh h2 h2
+call t-control calls.zsh h3 h3
+call t-control calls.zsh h4 h4
+call t-control calls.zsh h5 h5
+call t-control calls.zsh .2b.h-plus +h-plus
+defsite t-altsyntax 42 47 ''
+sig t-altsyntax t-altsyntax\ \$1
+row t-altsyntax Arguments c:\$1
+row t-altsyntax Return t:status:\  t:status\ of\ the\ last\ command
+row t-altsyntax Notes t:sets:\  c:x t:\ \(scalar\)
+row t-altsyntax Options t:none
+call t-altsyntax calls.zsh h1 h1
+call t-altsyntax calls.zsh h2 h2
+call t-altsyntax calls.zsh h3 h3
+call t-altsyntax calls.zsh h4 h4
+call t-altsyntax calls.zsh h5 h5
+defsite t-subst 48 52 ''
+sig t-subst t-subst
+row t-subst Arguments t:none
+row t-subst Return t:stdout:\ yes
+row t-subst Return t:status:\  t:status\ of\ the\ last\ command
+row t-subst Options t:none
+call t-subst calls.zsh h1 h1
+call t-subst calls.zsh h2 h2
+call t-subst calls.zsh h3 h3
+call t-subst calls.zsh h4 h4
+call t-subst calls.zsh h5 h5
+call t-subst calls.zsh .2b.h-plus +h-plus
+call t-subst calls.zsh .40.h-at @h-at
+call t-subst calls.zsh .3a.h-colon :h-colon
+call t-subst calls.zsh .2e.h.3a..3a.dot .h::dot
+defsite t-precommand 53 58 ''
+sig t-precommand t-precommand
+row t-precommand Arguments t:none
+row t-precommand Return t:status:\  t:status\ of\ the\ last\ command
+row t-precommand Options t:none
+call t-precommand calls.zsh h1 h1
+call t-precommand calls.zsh h2 h2
+call t-precommand calls.zsh h3 h3
+call t-precommand calls.zsh h4 h4
+defsite t-bypass 59 63 ''
+sig t-bypass t-bypass
+row t-bypass Arguments t:none
+row t-bypass Return t:stdout:\ yes
+row t-bypass Return t:status:\  t:status\ of\ the\ last\ command
+row t-bypass Options t:none
+nameref t-bypass calls.zsh h3 h3
+defsite t-eval 64 70 ''
+sig t-eval t-eval
+row t-eval Arguments t:Unknown\ \(eval\ runs\ a\ string\ built\ at\ run\ time\)
+row t-eval Return t:stdout:\ Unknown
+row t-eval Return t:status:\  t:status\ of\ the\ last\ command
+row t-eval Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:eval
+row t-eval Options t:none
+call t-eval calls.zsh h1 h1
+call t-eval calls.zsh h2 h2
+call t-eval calls.zsh h3 h3
+call t-eval calls.zsh h4 h4
+dynamic t-eval \$x
+call t-eval calls.zsh h5 h5
+defsite t-quoted 71 75 ''
+sig t-quoted t-quoted
+row t-quoted Arguments t:none
+row t-quoted Return t:status:\  t:status\ of\ the\ last\ command
+row t-quoted Options t:none
+call t-quoted calls.zsh h1 h1
+call t-quoted calls.zsh h2 h2
+call t-quoted calls.zsh h3 h3
+defsite t-prefix 76 80 ''
+sig t-prefix t-prefix
+row t-prefix Arguments t:none
+row t-prefix Return t:status:\  t:status\ of\ the\ last\ command
+row t-prefix Options t:none
+call t-prefix calls.zsh h1 h1
+call t-prefix calls.zsh h2 h2
+call t-prefix calls.zsh h3 h3
+defsite t-not-calls 81 110 ''
+sig t-not-calls t-not-calls
+row t-not-calls Arguments t:none
+row t-not-calls Return t:stdout:\ yes
+row t-not-calls Return t:status:\  t:status\ of\ the\ last\ command
+row t-not-calls Notes t:sets:\  c:h2 t:\ \(scalar\) t:,\  c:functions t:\ \(associative\)
+row t-not-calls Options t:none
+nameref t-not-calls calls.zsh h1 h1
+nameref t-not-calls calls.zsh h2 h2
+nameref t-not-calls calls.zsh h3 h3
+defsite t-heredoc-subst 111 118 ''
+sig t-heredoc-subst t-heredoc-subst
+row t-heredoc-subst Arguments t:none
+row t-heredoc-subst Return t:stdout:\ Unknown
+row t-heredoc-subst Return t:status:\  t:status\ of\ the\ last\ command
+row t-heredoc-subst Notes t:why\ stdout\ is\ Unknown:\  t:external\ or\ undefined\ command t::\  c:cat
+row t-heredoc-subst Options t:none
+call t-heredoc-subst calls.zsh h1 h1
+call t-heredoc-subst calls.zsh h2 h2
+defsite t-nested 119 126 ''
+sig t-nested t-nested
+row t-nested Arguments t:none
+row t-nested Return t:status:\  t:status\ of\ the\ last\ command
+row t-nested Options t:none
+call t-nested calls.zsh inner1 inner1
+call t-nested calls.zsh h2 h2
+call t-nested calls.zsh h3 h3
+call t-nested calls.zsh inner2 inner2
+defsite inner1 120 120 t-nested
+sig inner1 inner1
+row inner1 Arguments t:none
+row inner1 Return t:status:\  t:status\ of\ the\ last\ command
+row inner1 Options t:none
+call inner1 calls.zsh h1 h1
+defsite inner2 124 124 t-nested
+sig inner2 inner2
+row inner2 Arguments t:none
+row inner2 Return t:status:\  t:status\ of\ the\ last\ command
+row inner2 Options t:none
+call inner2 calls.zsh h4 h4
+defsite t-self 127 130 ''
+sig t-self t-self\ \$1
+row t-self Arguments c:\$1
+row t-self Return t:status:\  t:status\ of\ the\ last\ command
+row t-self Options t:none
+call t-self calls.zsh t-self t-self
+call t-self calls.zsh h1 h1
+defsite t-special-names 131 133 ''
+sig t-special-names t-special-names
+row t-special-names Arguments t:none
+row t-special-names Return t:status:\  t:status\ of\ the\ last\ command
+row t-special-names Options t:none
+call t-special-names calls.zsh .2b.h-plus +h-plus
+call t-special-names calls.zsh .40.h-at @h-at
+call t-special-names calls.zsh .3a.h-colon :h-colon
+call t-special-names calls.zsh .2e.h.3a..3a.dot .h::dot
+call t-special-names calls.zsh .2d.h.5f.dash -h_dash
+call t-special-names calls.zsh .221e.h-inf ∞h-inf
+call t-special-names calls.zsh .2192.h-arrow →h-arrow
+defsite t-empty-array 134 140 ''
+sig t-empty-array t-empty-array
+row t-empty-array Arguments t:none
+row t-empty-array Return t:status:\  t:status\ of\ the\ last\ command
+row t-empty-array Options t:none
+call t-empty-array calls.zsh h1 h1
+call t-empty-array calls.zsh h2 h2
+call t-empty-array calls.zsh h3 h3
+defsite t-eval-def 141 144 ''
+sig t-eval-def t-eval-def\ \$1
+row t-eval-def Arguments c:\$1
+row t-eval-def Return t:stdout:\ Unknown
+row t-eval-def Return t:status:\  t:status\ of\ the\ last\ command
+row t-eval-def Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:eval
+row t-eval-def Options t:none
+defsite t-eval-def.gen.1 142 0 t-eval-def
+sig t-eval-def.gen.1 gen_\$1
+row t-eval-def.gen.1 Arguments t:none
+row t-eval-def.gen.1 Return t:status:\  t:status\ of\ the\ last\ command
+row t-eval-def.gen.1 Options t:none
+call t-eval-def.gen.1 calls.zsh h1 h1
+defsite t-eval-def.gen.2 143 0 t-eval-def
+sig t-eval-def.gen.2 gen2
+row t-eval-def.gen.2 Arguments t:none
+row t-eval-def.gen.2 Return t:status:\  t:status\ of\ the\ last\ command
+row t-eval-def.gen.2 Options t:none
+call t-eval-def.gen.2 calls.zsh h2 h2
+defsite t-case-glob 145 150 ''
+sig t-case-glob t-case-glob\ \$1
+row t-case-glob Arguments c:\$1
+row t-case-glob Return t:status:\  t:status\ of\ the\ last\ command
+row t-case-glob Options t:none
+call t-case-glob calls.zsh h1 h1
+call t-case-glob calls.zsh h2 h2
+defsite t-multiline-subst 151 156 ''
+sig t-multiline-subst t-multiline-subst
+row t-multiline-subst Arguments t:none
+row t-multiline-subst Return t:stdout:\ yes
+row t-multiline-subst Return t:status:\  t:status\ of\ the\ last\ command
+row t-multiline-subst Options t:none
+call t-multiline-subst calls.zsh h1 h1
+call t-multiline-subst calls.zsh h2 h2
+call t-multiline-subst calls.zsh h3 h3
+defsite t-comment-in-subst 157 161 ''
+sig t-comment-in-subst t-comment-in-subst
+row t-comment-in-subst Arguments t:none
+row t-comment-in-subst Return t:status:\  t:status\ of\ the\ last\ command
+row t-comment-in-subst Options t:none
+call t-comment-in-subst calls.zsh h1 h1
+call t-comment-in-subst calls.zsh h2 h2
+call t-comment-in-subst calls.zsh h3 h3
+defsite t-proc-redirect 162 164 ''
+sig t-proc-redirect t-proc-redirect
+row t-proc-redirect Arguments t:none
+row t-proc-redirect Return t:stdout:\ yes
+row t-proc-redirect Return t:status:\  t:status\ of\ the\ last\ command
+row t-proc-redirect Options t:none
+call t-proc-redirect calls.zsh h1 h1
+call t-proc-redirect calls.zsh h2 h2
+defsite t-arith-ternary 165 169 ''
+sig t-arith-ternary t-arith-ternary\ \$1
+row t-arith-ternary Arguments c:\$1
+row t-arith-ternary Return t:status:\  t:status\ of\ the\ last\ command
+row t-arith-ternary Options t:none
+call t-arith-ternary calls.zsh h1 h1
+defsite t-math-with-subst 170 172 ''
+sig t-math-with-subst t-math-with-subst
+row t-math-with-subst Arguments t:none
+row t-math-with-subst Return t:status:\  t:status\ of\ the\ last\ command
+row t-math-with-subst Options t:none
+call t-math-with-subst calls.zsh h1 h1
+call t-math-with-subst calls.zsh h2 h2
+defsite t-time-coproc 173 177 ''
+sig t-time-coproc t-time-coproc
+row t-time-coproc Arguments t:none
+row t-time-coproc Return t:status:\  t:status\ of\ the\ last\ command
+row t-time-coproc Options t:none
+call t-time-coproc calls.zsh h1 h1
+call t-time-coproc calls.zsh h2 h2
+call t-time-coproc calls.zsh h3 h3
+defsite t-always-anon 178 182 ''
+sig t-always-anon t-always-anon
+row t-always-anon Arguments t:none
+row t-always-anon Return t:status:\  t:status\ of\ the\ last\ command
+row t-always-anon Options t:none
+call t-always-anon calls.zsh h1 h1
+call t-always-anon calls.zsh h2 h2
+call t-always-anon calls.zsh h3 h3
+call t-always-anon calls.zsh h4 h4
+defsite t-continuation 183 188 ''
+sig t-continuation t-continuation\ \$1
+row t-continuation Arguments c:\$1
+row t-continuation Return t:status:\  t:status\ of\ the\ last\ command
+row t-continuation Options t:none
+call t-continuation calls.zsh h1 h1
+nameref t-continuation calls.zsh h2 h2
+call t-continuation calls.zsh h3 h3
+defsite t-dynamic 189 194 ''
+sig t-dynamic t-dynamic
+row t-dynamic Arguments t:none
+row t-dynamic Return t:stdout:\ Unknown
+row t-dynamic Return t:status:\  t:status\ of\ the\ last\ command
+row t-dynamic Notes t:why\ stdout\ is\ Unknown:\  t:run-time\ command\ word t::\  c:\$f t:,\  c:\"\$f\" t:,\  c:\$\{f\}
+row t-dynamic Options t:none
+dynamic t-dynamic \$f
+dynamic t-dynamic \"\$f\"
+dynamic t-dynamic \$\{f\}
+defsite t-nested-quotes 196 201 ''
+sig t-nested-quotes t-nested-quotes
+row t-nested-quotes Arguments t:none
+row t-nested-quotes Return t:stdout:\ yes
+row t-nested-quotes Return t:status:\  t:status\ of\ the\ last\ command
+row t-nested-quotes Options t:none
+call t-nested-quotes calls.zsh h1 h1
+call t-nested-quotes calls.zsh h2 h2
+defsite t-case-subshell 202 207 ''
+sig t-case-subshell t-case-subshell\ \$1
+row t-case-subshell Arguments c:\$1
+row t-case-subshell Return t:status:\  t:status\ of\ the\ last\ command
+row t-case-subshell Options t:none
+call t-case-subshell calls.zsh h1 h1
+call t-case-subshell calls.zsh h2 h2
+call t-case-subshell calls.zsh h3 h3
+call t-case-subshell calls.zsh h4 h4
+defsite t-eval-anon 208 210 ''
+sig t-eval-anon t-eval-anon
+row t-eval-anon Arguments t:none
+row t-eval-anon Return t:stdout:\ Unknown
+row t-eval-anon Return t:status:\  t:status\ of\ the\ last\ command
+row t-eval-anon Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:eval
+row t-eval-anon Options t:none
+call t-eval-anon calls.zsh h1 h1
+defsite t-case-negated-subshell 215 221 ''
+sig t-case-negated-subshell t-case-negated-subshell\ \$1
+row t-case-negated-subshell Arguments c:\$1
+row t-case-negated-subshell Return t:status:\  t:status\ of\ the\ last\ command
+row t-case-negated-subshell Options t:none
+call t-case-negated-subshell calls.zsh h1 h1
+call t-case-negated-subshell calls.zsh h2 h2
+call t-case-negated-subshell calls.zsh h3 h3
+defsite t-precommand-redirect 222 225 ''
+sig t-precommand-redirect t-precommand-redirect
+row t-precommand-redirect Arguments t:none
+row t-precommand-redirect Return t:status:\  t:status\ of\ the\ last\ command
+row t-precommand-redirect Options t:none
+call t-precommand-redirect calls.zsh h1 h1
+defsite t-subst-subshell 226 229 ''
+sig t-subst-subshell t-subst-subshell
+row t-subst-subshell Arguments t:none
+row t-subst-subshell Return t:status:\  t:status\ of\ the\ last\ command
+row t-subst-subshell Options t:none
+call t-subst-subshell calls.zsh h1 h1
+call t-subst-subshell calls.zsh h2 h2
+call t-subst-subshell calls.zsh h3 h3
+defsite t-comments-in-subst 230 238 ''
+sig t-comments-in-subst t-comments-in-subst
+row t-comments-in-subst Arguments t:none
+row t-comments-in-subst Return t:status:\  t:status\ of\ the\ last\ command
+row t-comments-in-subst Options t:none
+call t-comments-in-subst calls.zsh h1 h1
+call t-comments-in-subst calls.zsh h2 h2
+call t-comments-in-subst calls.zsh h3 h3
+call t-comments-in-subst calls.zsh h4 h4
+defsite t-heredoc-fd 239 244 ''
+sig t-heredoc-fd t-heredoc-fd
+row t-heredoc-fd Arguments t:none
+row t-heredoc-fd Return t:stdout:\ Unknown
+row t-heredoc-fd Return t:status:\  t:status\ of\ the\ last\ command
+row t-heredoc-fd Notes t:why\ stdout\ is\ Unknown:\  t:external\ or\ undefined\ command t::\  c:cat
+row t-heredoc-fd Options t:none
+call t-heredoc-fd calls.zsh h2 h2
+defsite t-arith-in-subst 245 247 ''
+sig t-arith-in-subst t-arith-in-subst
+row t-arith-in-subst Arguments t:none
+row t-arith-in-subst Return t:stdout:\ yes
+row t-arith-in-subst Return t:status:\  t:status\ of\ the\ last\ command
+row t-arith-in-subst Options t:none
+call t-arith-in-subst calls.zsh h1 h1
+defsite t-function-in-string 248 252 ''
+sig t-function-in-string t-function-in-string\ \$1
+row t-function-in-string Arguments c:\$1
+row t-function-in-string Return t:status:\  t:status\ of\ the\ last\ command
+row t-function-in-string Options t:none
+call t-function-in-string calls.zsh h1 h1
+defsite t-assign-process-subst 253 255 ''
+sig t-assign-process-subst t-assign-process-subst
+row t-assign-process-subst Arguments t:none
+row t-assign-process-subst Return t:status:\  t:status\ of\ the\ last\ command
+row t-assign-process-subst Options t:none
+call t-assign-process-subst calls.zsh h1 h1
+defsite t-eval-dashes 256 258 ''
+sig t-eval-dashes t-eval-dashes
+row t-eval-dashes Arguments t:none
+row t-eval-dashes Return t:stdout:\ Unknown
+row t-eval-dashes Return t:status:\  t:status\ of\ the\ last\ command
+row t-eval-dashes Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:eval
+row t-eval-dashes Options t:none
+call t-eval-dashes calls.zsh h1 h1
+call t-eval-dashes calls.zsh h2 h2
+defsite t-eval-assign 259 261 ''
+sig t-eval-assign t-eval-assign\ \$1
+row t-eval-assign Arguments c:\$1
+row t-eval-assign Arguments t:Unknown\ \(eval\ runs\ a\ string\ built\ at\ run\ time\)
+row t-eval-assign Return t:stdout:\ Unknown
+row t-eval-assign Return t:status:\  t:status\ of\ the\ last\ command
+row t-eval-assign Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:eval
+row t-eval-assign Options t:none
+dynamic t-eval-assign \$1
+defsite .7b.t-brace-a.2c.t-brace-b.7d. 262 264 ''
+sig .7b.t-brace-a.2c.t-brace-b.7d. \{t-brace-a,t-brace-b\}
+row .7b.t-brace-a.2c.t-brace-b.7d. Arguments t:none
+row .7b.t-brace-a.2c.t-brace-b.7d. Return t:status:\  t:status\ of\ the\ last\ command
+row .7b.t-brace-a.2c.t-brace-b.7d. Options t:none
+call .7b.t-brace-a.2c.t-brace-b.7d. calls.zsh h1 h1
+defsite always 265 265 ''
+sig always always
+row always Arguments t:none
+row always Return t:status:\  t:status\ of\ the\ last\ command
+row always Options t:none
+call always calls.zsh h1 h1
+defsite m-many-01 267 267 ''
+sig m-many-01 m-many-01
+desc m-many-01 \#\ a\ computed\ name\ with\ many\ matches\ is\ a\ reference\ to\ the\ functions\ without\ a\ caller
+row m-many-01 Arguments t:none
+row m-many-01 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-01 Options t:none
+defsite m-many-02 268 268 ''
+sig m-many-02 m-many-02
+row m-many-02 Arguments t:none
+row m-many-02 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-02 Options t:none
+defsite m-many-03 269 269 ''
+sig m-many-03 m-many-03
+row m-many-03 Arguments t:none
+row m-many-03 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-03 Options t:none
+defsite m-many-04 270 270 ''
+sig m-many-04 m-many-04
+row m-many-04 Arguments t:none
+row m-many-04 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-04 Options t:none
+defsite m-many-05 271 271 ''
+sig m-many-05 m-many-05
+row m-many-05 Arguments t:none
+row m-many-05 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-05 Options t:none
+defsite m-many-06 272 272 ''
+sig m-many-06 m-many-06
+row m-many-06 Arguments t:none
+row m-many-06 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-06 Options t:none
+defsite m-many-07 273 273 ''
+sig m-many-07 m-many-07
+row m-many-07 Arguments t:none
+row m-many-07 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-07 Options t:none
+defsite m-many-08 274 274 ''
+sig m-many-08 m-many-08
+row m-many-08 Arguments t:none
+row m-many-08 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-08 Options t:none
+defsite m-many-09 275 275 ''
+sig m-many-09 m-many-09
+row m-many-09 Arguments t:none
+row m-many-09 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-09 Options t:none
+defsite m-many-10 276 276 ''
+sig m-many-10 m-many-10
+row m-many-10 Arguments t:none
+row m-many-10 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-10 Options t:none
+defsite m-many-11 277 277 ''
+sig m-many-11 m-many-11
+row m-many-11 Arguments t:none
+row m-many-11 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-11 Options t:none
+defsite m-many-12 278 278 ''
+sig m-many-12 m-many-12
+row m-many-12 Arguments t:none
+row m-many-12 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-12 Options t:none
+defsite m-many-13 279 279 ''
+sig m-many-13 m-many-13
+row m-many-13 Arguments t:none
+row m-many-13 Return t:status:\  t:status\ of\ the\ last\ command
+row m-many-13 Options t:none
+defsite t-many 280 283 ''
+sig t-many t-many\ \$1
+row t-many Arguments c:\$1
+row t-many Return t:stdout:\ Unknown
+row t-many Return t:status:\  t:status\ of\ the\ last\ command
+row t-many Notes t:why\ stdout\ is\ Unknown:\  t:run-time\ command\ word t::\  c:\"m-many-\$\{1\}\"
+row t-many Options t:none
+dynamic t-many \"m-many-\$\{1\}\"
+call t-many calls.zsh m-many-01 m-many-01
+dynref t-many calls.zsh m-many-02 m-many-02 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-03 m-many-03 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-04 m-many-04 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-05 m-many-05 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-06 m-many-06 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-07 m-many-07 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-08 m-many-08 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-09 m-many-09 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-10 m-many-10 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-11 m-many-11 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-12 m-many-12 \"m-many-\$\{1\}\"
+dynref t-many calls.zsh m-many-13 m-many-13 \"m-many-\$\{1\}\"
+defsite t-eval-unread 285 287 ''
+sig t-eval-unread t-eval-unread\ \$1
+desc t-eval-unread \#\ the\ text\ of\ this\ eval\ does\ not\ parse:\ the\ pattern\ holds\ a\ lone\ quote
+row t-eval-unread Arguments c:\$1
+row t-eval-unread Arguments t:Unknown\ \(eval\ runs\ a\ string\ built\ at\ run\ time\)
+row t-eval-unread Return t:stdout:\ Unknown
+row t-eval-unread Return t:status:\  t:status\ of\ the\ last\ command
+row t-eval-unread Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:eval
+row t-eval-unread Options t:none
+unread t-eval-unread eval

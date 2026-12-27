@@ -1,0 +1,1 @@
+argv=( a b ); argv[1]=x; umask 077; compadd x

@@ -1,0 +1,1 @@
+set -- "${@:#--}"; print $1; set --; eval "$code";

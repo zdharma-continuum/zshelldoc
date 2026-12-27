@@ -1,0 +1,28 @@
+# Input of the field rows test (Arguments, Return, Options). Never run: parsed only.
+# The golden output is in fields/.
+
+# Reads, names and defaults.
+#
+# $1 - the url
+# $2 - mode, one of
+#      a, b or c
+# $4 - never read
+# $REPLY - the result
+# Returns 0 on success
+# $1, ... - list of things
+# Does things.
+#
+# $REPLY - the result
+#      continued here
+
+# $1 - the file
+# $1, $2 - both
+# $1, the file to copy - must exist
+
+# A guard stands below this comment. Splits at \n, \c stays.
+    # Inside an anonymous function.
+# The name is quoted.
+# ------------------ #
+# Title in a box.    #
+# ------------------ #
+# ------

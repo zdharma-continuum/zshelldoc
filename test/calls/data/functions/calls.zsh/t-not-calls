@@ -1,0 +1,27 @@
+    local -a arr
+    arr=( h1 h2 )
+    arr=(
+        h1
+        h2
+    )
+    [[ h1 = h2 ||
+       h3 = h4 ]]
+    print h1 "h2" 'h3'
+    : ${h4} $h5
+    typeset h1
+    for h2 in h3; do :; done
+    case h4 in
+        h5)
+            : ;;
+        (h1|h2)
+            : ;;
+    esac
+    trap 'h1' INT
+    zle -N w h2
+    print "
+h3 in a string"
+    cat <<EOF
+
+EOF
+    functions[h1]="h2"
+    (( h3 ))
