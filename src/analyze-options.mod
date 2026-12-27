@@ -17,6 +17,7 @@
 #   [F/scope]      how the last unconditional command leaves localoptions: L emulate -L,
 #                  k emulate ksh, s set, n emulate without -L, u unset, ? not known
 #   [F/scond]      1: a conditional command changes localoptions after that
+#   [F/left]       the scope at each return after a change, "." when nothing fixes it
 #   [F/causes]     causes of Unknown in order of first appearance
 #   [F/unk/CAUSE]  the commands with a word that is not understood, each followed by NUL
 
@@ -286,6 +287,7 @@ zsd-an-options-command() {
         (unsetopt) zsd-an-options-setopt 0 ;;
         (set) zsd-an-options-set ;;
         (emulate) zsd-an-options-emulate ;;
+        (options*) EV=( unk run '' ) ;;
     esac
     (( ${#EV} )) || return
     if (( $5 )); then
@@ -322,7 +324,7 @@ zsd-an-options-command() {
                 [[ $a == localoptions ]] && zsd-an-options-scope $kind[1] "$b${cond:#0}"
                 ;;
             (unk)
-                k=$f/unk/$a t="$cmd $b"
+                k=$f/unk/$a t="$cmd${b:+ $b}"
                 (( ${+ZSD_AN_OPTIONS_FACT[$k]} )) || ZSD_AN_OPTIONS_FACT[$f/causes]+="$a "
                 [[ $nul${ZSD_AN_OPTIONS_FACT[$k]} == *$nul$t$nul* ]] || ZSD_AN_OPTIONS_FACT[$k]+=$t$nul
                 ;;
@@ -365,7 +367,7 @@ zsd-an-options-ctx() {
 # shortcut: "if", a loop or "a && b" with a "|" or "&" after it counts as the block it
 # stands in, give it a subshell block when a file needs it
 zsd-an-options-walk() {
-    local base=$2 t p cmd text ctx
+    local base=$2 t p cmd text ctx f
     integer bouter=$3 binner=$4 i j n inner outer skip=0 pat=0 cond
     local -a toks stack scond args match mbegin mend
     zsd-an-chunks "$1"
@@ -385,6 +387,25 @@ zsd-an-options-walk() {
             [[ $t == ')' ]] && (( pat-- ))
         elif [[ $t == '[[' ]]; then
             skip=1
+        elif [[ $t == options(|+)=\( && $own -eq 0 && ( -z $p || -n ${ZSD_AN_OPTIONS_SEP[(re)$p]} ) ]]; then
+            # options=( name on ... )
+            skip=2 args=()
+            zsd-an-options-ctx $i || continue
+            for (( j = i + 1; j < n; j++ )); do
+                [[ $toks[j] == ')' ]] && break
+                args+=( "$toks[j]" )
+            done
+            if [[ " ${args[*]} " != ' '([[:IDENT:]]##' '(on|off)' ')## ]]; then
+                cmd="$t ${args[*]} )" args=()
+                zsd-an-options-command "$cmd" $ctx $inner $outer 0
+                continue
+            fi
+            for t p in "${args[@]}"; do
+                args=( $t ) cmd=setopt
+                [[ $p == off ]] && cmd=unsetopt
+                zsd-an-options-command $cmd $ctx $inner $outer 0
+            done
+            continue
         elif [[ $t == *'=(' ]]; then
             skip=2
         elif [[ $t == '(' && ( -z $p || $p == ';' ) && $toks[i+1] != ';' ]]; then
@@ -454,10 +475,18 @@ zsd-an-options-walk() {
                 [[ $p == command ]]
                 zsd-an-options-command $cmd $ctx $inner $outer $(( ! $? ))
             fi
-        elif [[ $t == (#b)options\[([^\]]##)\]=(on|off) && ( -z $p || -n ${ZSD_AN_OPTIONS_SEP[(re)$p]} ) ]]; then
+        elif [[ $t == (#b)options\[([^\]]##)\]=(*) && $own -eq 0 && ( -z $p || -n ${ZSD_AN_OPTIONS_SEP[(re)$p]} ) ]]; then
             args=( "$match[1]" ) cmd=setopt
-            [[ $match[2] == off ]] && cmd=unsetopt
-            zsd-an-options-ctx $i && zsd-an-options-command $cmd $ctx $inner $outer 0
+            case ${(Q)match[2]} in
+                (on) ;;
+                (off) cmd=unsetopt ;;
+                (*) args=() cmd=$t ;;
+            esac
+            zsd-an-options-ctx $i && zsd-an-options-command "$cmd" $ctx $inner $outer 0
+        elif [[ $t == return && ( -z $p || -n ${ZSD_AN_OPTIONS_SEP[(re)$p]} ) ]]; then
+            zsd-an-options-ctx $i || continue
+            f="$key $ctx"
+            [[ -n ${ZSD_AN_OPTIONS_FACT[$f/real]} ]] && ZSD_AN_OPTIONS_FACT[$f/left]+=${ZSD_AN_OPTIONS_FACT[$f/scope]:-.}
         elif [[ $t == '('*')' && $t == *__zsd_o__* ]]; then
             # the lexer reads a subshell after a case pattern as one word
             zsd-an-options-ctx $i &&
@@ -480,9 +509,11 @@ zsd-an-options-walk() {
 zsd-an-options-scan() {
     local key=$1 text=${ZSD_AN_TEXT[$1]} fail="$1 fail" w m MATCH REPLY
     local -a match mbegin mend reply mark
-    integer blk=0
+    integer blk=0 own=0
     mark=( $ZSD_AN_OPTIONS_MARK )
-    [[ $text == *(set|emulate|eval|options\[)* ]] || return 0
+    [[ $text == *(set|emulate|eval|options(\[|(|+)=\())* ]] || return 0
+    # a local parameter "options" is no option table
+    [[ $text == (|*[[:space:]])(local|typeset|declare|private)[[:blank:]]([^$'\n']#[[:blank:]]|)options(|[=[:space:]]*) ]] && own=1
     # the parser marks a word as written: \setopt and 'setopt' need marks of their own
     if [[ $text == *[\\\'\"](builtin|command|noglob|exec|setopt|unsetopt|set|emulate|eval)[\'\"[:space:]]* ]]; then
         zsd-an-chunks "$text"
@@ -494,7 +525,7 @@ zsd-an-options-scan() {
     fi
     if ! zsd-an-deparse "$text" $mark; then
         ZSD_AN_OPTIONS_FACT[$fail]='the text does not parse with the option markers'
-    elif [[ $REPLY == *(__zsd_o__|setopt|emulate|set[[:space:]]##[-+]|options\[)* ]] && ! zsd-an-options-walk "$REPLY" . 0 0; then
+    elif [[ $REPLY == *(__zsd_o__|setopt|emulate|set[[:space:]]##[-+]|options(\[|(|+)=\())* ]] && ! zsd-an-options-walk "$REPLY" . 0 0; then
         ZSD_AN_OPTIONS_FACT[$fail]='the blocks of the text are not understood'
     fi
     return 0
@@ -568,6 +599,13 @@ zsd-an-options-facts() {
     fi
     [[ -n ${ZSD_AN_OPTIONS_FACT[$f/scond]} && $2 != body ]] &&
         segs+=( 't:. A conditional command also changes ' c:localoptions )
+    if [[ $2 == function ]]; then
+        if [[ $s == [Lks] && ${ZSD_AN_OPTIONS_FACT[$f/left]} == *[^Lks]* ]]; then
+            segs+=( 't:. An earlier return keeps the changes' )
+        elif [[ $s != [Lks] && ${ZSD_AN_OPTIONS_FACT[$f/left]} == *[Lks]* ]]; then
+            segs+=( 't:. An earlier return takes them back' )
+        fi
+    fi
     segs+=( '' )
 }
 

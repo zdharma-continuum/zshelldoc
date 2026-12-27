@@ -1,6 +1,7 @@
 emulate -R zsh
-# noaliases: with the option set, ${(Q)...} garbles "$(name ...)" when name is an alias
-setopt extended_glob typeset_silent no_aliases
+# noaliases: with the option set, ${(Q)...} garbles "$(name ...)" when name is an alias.
+# noequals: a pattern from the word =python$1 is no path of a command
+setopt extended_glob typeset_silent no_aliases no_equals
 zmodload zsh/parameter zsh/datetime
 
 # enc() walks characters: a byte locale gives other ids than the documents use
