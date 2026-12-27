@@ -299,6 +299,40 @@ is 0 for success, 1 for a failed check and 2 for a usage error.
 
 `zsh -f test/check-selftest.zsh` tests the checker with seeded faults. It needs `git`.
 
+## Release
+
+A maintainer starts the `Release` workflow by hand. It runs
+[semantic-release](https://semantic-release.gitbook.io/semantic-release/) with the
+[shared configuration](https://github.com/zdharma-continuum/.github/blob/main/.releaserc.json) of the organization.
+
+The commits on `main` since the last release tag decide the next version:
+
+| Commit                                       | Release |
+| -------------------------------------------- | ------- |
+| Footer that starts with `BREAKING CHANGE:`   | major   |
+| `feat: ...`                                  | minor   |
+| `fix: ...` or `perf: ...`                    | patch   |
+| Only other types, such as `docs:` or `test:` | none    |
+
+A `!` after the type, as in `feat!:`, does not trigger a major release. Add the `BREAKING CHANGE:` footer.
+
+Start the `Release` workflow on `main`:
+
+```sh
+gh workflow run release.yml --ref main
+```
+
+The `Release` workflow writes the new version to `VERSION` and adds the release notes to the top of `CHANGELOG.md`. It
+commits both files to `main`, pushes the tag and creates the GitHub release.
+
+`zsd --version` prints the version from `VERSION`. Do not edit the file by hand.
+
+The image `ghcr.io/zdharma-continuum/zshelldoc` has these tags:
+
+- `latest`: the last commit on `main` with a finished build
+- the full commit hash, for each build on `main` and each release
+- the version without `v`, such as `1.2.0`, for each release
+
 ## How to use
 
 Here are a few rules helping to use `Zshelldoc` in your project:
