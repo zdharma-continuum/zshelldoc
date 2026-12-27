@@ -2,8 +2,8 @@
 = pass:c[nested.zsh]
 :table-caption!:
 
-Documentation automatically generated with `zshelldoc'
 
+ifndef::backend-manpage[]
 .Functions of pass:c[nested.zsh] in source order
 [cols="5,9,>1",options="header"]
 |===
@@ -19,8 +19,9 @@ Documentation automatically generated with `zshelldoc'
 |xref:nested.zsh.adoc#fn:nested.2e.zsh:test5sub[``pass:c[test5sub]``] |Defined inside ``pass:c[test5]`` |21
 |xref:nested.zsh.adoc#fn:nested.2e.zsh:test5sub2[``pass:c[test5sub2]``] |Defined inside ``pass:c[test5]`` |24
 |xref:nested.zsh.adoc#fn:nested.2e.zsh:test6[``pass:c[test6]``] |pass:c[Test6 function] |29
-|xref:nested.zsh.adoc#fn:nested.2e.zsh:anonSub[``pass:c[anonSub]``] |No header comment. |35
+|xref:nested.zsh.adoc#fn:nested.2e.zsh:anonSub[``pass:c[anonSub]``] | |35
 |===
+endif::[]
 
 [[fn:nested.2e.zsh:.body.]]
 == Script body
@@ -39,10 +40,6 @@ Source:: pass:c[nested.zsh]:1[[end:nested.2e.zsh:.body.]]
 
 [%unbreakable]
 --
-....
-dummy
-....
-
 pass:c[Dummy function]
 
 [horizontal]
@@ -58,18 +55,14 @@ Source:: pass:c[nested.zsh]:2[[end:nested.2e.zsh:dummy]]
 
 [%unbreakable]
 --
-....
-test1
-....
-
 pass:c[Test1 function]
 
 [horizontal]
 Return::
 pass:c[stdout: yes]
 Calls::
-. xref:nested.zsh.adoc#fn:nested.2e.zsh:test2[``pass:c[test2]``]
-. xref:nested.zsh.adoc#fn:nested.2e.zsh:test6[``pass:c[test6]``]
+xref:nested.zsh.adoc#fn:nested.2e.zsh:test2[``pass:c[test2]``],
+xref:nested.zsh.adoc#fn:nested.2e.zsh:test6[``pass:c[test6]``]
 None:: arguments, explicit status, options, callers
 Source:: pass:c[nested.zsh]:4[[end:nested.2e.zsh:test1]]
 --
@@ -79,10 +72,6 @@ Source:: pass:c[nested.zsh]:4[[end:nested.2e.zsh:test1]]
 
 [%unbreakable]
 --
-....
-a
-....
-
 Defined inside ``pass:c[test1]``
 
 [horizontal]
@@ -95,17 +84,13 @@ Source:: pass:c[nested.zsh]:4[[end:nested.2e.zsh:a]]
 
 [%unbreakable]
 --
-....
-test2
-....
-
 pass:c[Test2 function]
 
 [horizontal]
 Return::
 pass:c[stdout: yes]
 Calls::
-. xref:nested.zsh.adoc#fn:nested.2e.zsh:test3[``pass:c[test3]``]
+xref:nested.zsh.adoc#fn:nested.2e.zsh:test3[``pass:c[test3]``]
 Called by::
 pass:c[nested.zsh]:
 xref:nested.zsh.adoc#fn:nested.2e.zsh:test1[``pass:c[test1]``]
@@ -118,17 +103,13 @@ Source:: pass:c[nested.zsh]:7[[end:nested.2e.zsh:test2]]
 
 [%unbreakable]
 --
-....
-test3
-....
-
 pass:c[Test3 function]
 
 [horizontal]
 Return::
 pass:c[stdout: yes]
 Calls::
-. xref:nested.zsh.adoc#fn:nested.2e.zsh:test4[``pass:c[test4]``]
+xref:nested.zsh.adoc#fn:nested.2e.zsh:test4[``pass:c[test4]``]
 Called by::
 pass:c[nested.zsh]:
 xref:nested.zsh.adoc#fn:nested.2e.zsh:test2[``pass:c[test2]``]
@@ -141,17 +122,13 @@ Source:: pass:c[nested.zsh]:13[[end:nested.2e.zsh:test3]]
 
 [%unbreakable]
 --
-....
-test4
-....
-
 pass:c[Test4 function]
 
 [horizontal]
 Return::
 pass:c[stdout: yes]
 Calls::
-. xref:nested.zsh.adoc#fn:nested.2e.zsh:test5[``pass:c[test5]``]
+xref:nested.zsh.adoc#fn:nested.2e.zsh:test5[``pass:c[test5]``]
 Called by::
 pass:c[nested.zsh]:
 xref:nested.zsh.adoc#fn:nested.2e.zsh:test3[``pass:c[test3]``]
@@ -164,17 +141,13 @@ Source:: pass:c[nested.zsh]:15[[end:nested.2e.zsh:test4]]
 
 [%unbreakable]
 --
-....
-test5
-....
-
 pass:c[Test5 function]
 
 [horizontal]
 Return::
 pass:c[stdout: yes]
 Calls::
-. xref:nested.zsh.adoc#fn:nested.2e.zsh:test6[``pass:c[test6]``]
+xref:nested.zsh.adoc#fn:nested.2e.zsh:test6[``pass:c[test6]``]
 Called by::
 pass:c[nested.zsh]:
 xref:nested.zsh.adoc#fn:nested.2e.zsh:test4[``pass:c[test4]``]
@@ -187,10 +160,6 @@ Source:: pass:c[nested.zsh]:18[[end:nested.2e.zsh:test5]]
 
 [%unbreakable]
 --
-....
-test5sub
-....
-
 Defined inside ``pass:c[test5]``
 
 [horizontal]
@@ -205,10 +174,6 @@ Source:: pass:c[nested.zsh]:21[[end:nested.2e.zsh:test5sub]]
 
 [%unbreakable]
 --
-....
-test5sub2
-....
-
 Defined inside ``pass:c[test5]``
 
 [horizontal]
@@ -223,17 +188,13 @@ Source:: pass:c[nested.zsh]:24[[end:nested.2e.zsh:test5sub2]]
 
 [%unbreakable]
 --
-....
-test6
-....
-
 pass:c[Test6 function]
 
 [horizontal]
 Return::
 pass:c[stdout: yes]
 Calls::
-. xref:nested.zsh.adoc#fn:nested.2e.zsh:dummy[``pass:c[dummy]``]
+xref:nested.zsh.adoc#fn:nested.2e.zsh:dummy[``pass:c[dummy]``]
 Called by::
 pass:c[nested.zsh]:
 xref:nested.zsh.adoc#fn:nested.2e.zsh:test1[``pass:c[test1]``],
@@ -247,16 +208,10 @@ Source:: pass:c[nested.zsh]:29[[end:nested.2e.zsh:test6]]
 
 [%unbreakable]
 --
-....
-anonSub
-....
-
-No header comment.
-
 [horizontal]
 Return::
 pass:c[stdout: yes]
-None:: arguments, explicit status, options, calls, callers
+None:: header comment, arguments, explicit status, options, calls, callers
 Source:: pass:c[nested.zsh]:35[[end:nested.2e.zsh:anonSub]]
 --
 

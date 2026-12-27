@@ -17,6 +17,7 @@ in two lines
 |paths to executables
 |===
 
+ifndef::backend-manpage[]
 .Functions of pass:c[blocks.zsh] in source order
 [cols="5,9,>1",options="header"]
 |===
@@ -26,6 +27,7 @@ in two lines
 |xref:blocks.zsh.adoc#fn:blocks.2e.zsh:b.5f.usage[``pass:c[b_usage]``] |pass:c[Usage: b_usage [-q\] name] |23
 |xref:blocks.zsh.adoc#fn:blocks.2e.zsh:b.5f.inline[``pass:c[b_inline]``] |pass:c[Usage: b_inline name] |26
 |===
+endif::[]
 
 [[fn:blocks.2e.zsh:.body.]]
 == Script body
@@ -47,10 +49,6 @@ Source:: pass:c[blocks.zsh]:1[[end:blocks.2e.zsh:.body.]]
 
 [%unbreakable]
 --
-....
-b_words
-....
-
 pass:c[The words synopsis and env-vars, without a block.]
 
 [horizontal]

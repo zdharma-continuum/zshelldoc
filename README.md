@@ -5,7 +5,7 @@ request.
 
 Each function gets one entry with:
 
-- signature, then summary and description from the header comment
+- signature when the function has arguments, then summary and description from the header comment
 - `Arguments`: the positional parameters read by the function
 - `Return`: results such as `REPLY`, output on stdout and exit status
 - `Options`: shell options changed by the function
@@ -148,9 +148,9 @@ None        explicit status, options, calls, callers
 Source      greet.zsh:6
 ```
 
-`None` can list `arguments`, `explicit status`, `options`, `calls` and `callers`. It lists `direct callers` when
-`Referenced by` names a possible caller. Without an explicit status, the function returns the status of its last
-command.
+`None` can list `header comment`, `arguments`, `explicit status`, `options`, `calls` and `callers`. It lists
+`direct callers` when `Referenced by` names a possible caller. Without an explicit status, the function returns the
+status of its last command.
 
 ## HTML, man pages and PDF
 

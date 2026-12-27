@@ -39,15 +39,15 @@ heading:
   h2-font-size: 15
   h3-font-size: 11.5
   h4-font-size: 10
-  margin-top: 9
-  margin-bottom: 4
+  margin-top: 6
+  margin-bottom: 2
 prose:
-  margin-bottom: 3
+  margin-bottom: 2
 block:
-  margin-bottom: 6
+  margin-bottom: 3
 code:
   font-size: 8.5
-  padding: [4, 6, 4, 6]
+  padding: [2, 5, 2, 5]
   line-height: 1.2
   background-color: F2F4F7
   border-color: D8DDE3
@@ -58,7 +58,7 @@ list:
 description-list:
   term-font-style: bold
   term-font-color: 444444
-  term-spacing: 2
+  term-spacing: 1
   description-indent: 14
 table:
   font-size: 8.5
