@@ -31,10 +31,14 @@
 * zsdoc/data has the new directories analysis and calls-legacy. It no longer
   has call_tree.zsd, rev_call_tree.zsd and trees.
 * New test/check-docs.zsh checks the documents against the sources.
-* A comment at the top of a file, with an empty line after it, now describes
-  the script body and not the first function.
+* A comment at the top of a file can have an empty line after it. It then
+  describes the script body and not the first function.
 * The text of a here-document no longer adds Uses, Exports, Hook and autoload
-  entries.
+  entries. The words of arrays, conditions and case patterns add none either.
+* zsd skips a file with the name of an earlier file. It also skips a name that
+  breaks AsciiDoc links, such as a--b.zsh. Both give a warning.
+* zsd ignores the shell options that ~/.zshenv sets. "sh zsd" no longer runs
+  code that is part of a file name.
 * The new line None lists what a function does not have. Side effects moved
   from Return to the new field Notes.
 * The HTML pages have a filter for function names and a dark mode.
