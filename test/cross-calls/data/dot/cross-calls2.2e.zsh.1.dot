@@ -1,0 +1,10 @@
+digraph {
+rankdir=LR; bgcolor=transparent; nodesep=0.08; ranksep=0.4
+node [shape=box,style=rounded,fontname=Courier,fontsize=11,height=0.24,fixedsize=true]
+edge [arrowsize=0.6,tailport=e,headport=w]
+"uses-command" [width=1.30,URL="cross-calls2.zsh.html#fn:cross-calls2.2e.zsh:uses-command"]
+"mock (cross-calls1.zsh)" [width=2.32,URL="cross-calls1.zsh.html#fn:cross-calls1.2e.zsh:mock"]
+"uname (cross-calls1.zsh)" [width=2.41,URL="cross-calls1.zsh.html#fn:cross-calls1.2e.zsh:uname"]
+"mock (cross-calls1.zsh)" -> {"uname (cross-calls1.zsh)"}
+"uses-command" -> {"mock (cross-calls1.zsh)"}
+}

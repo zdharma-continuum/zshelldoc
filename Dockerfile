@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 FROM alpine:3.25.1 AS build
-RUN apk add --no-cache gcc make musl-dev ncurses-dev
+RUN apk add --no-cache gcc graphviz make musl-dev ncurses-dev
 # the documents hold code as zsh prints it, and comments from the functions that zsh ships.
 # the zsh package of Alpine is older and lacks many of these functions
 ADD --checksum=sha256:460a07591097aab196da8befad6941e9495bd8412d1470e2fc3fac6b74d40c26 \
@@ -14,17 +14,24 @@ RUN tar -xJf /tmp/zsh.tar.xz --strip-components=1 && \
 WORKDIR /src/zsd
 COPY . .
 RUN make && make install prefix=/out/usr/local
+# dot and the plugins for the layout and SVG. the package also brings 60 MB for fonts and X11
+WORKDIR /out/usr/lib/graphviz
+RUN cp -P /usr/lib/graphviz/libgvplugin_core.so* /usr/lib/graphviz/libgvplugin_dot_layout.so* . && \
+    cp -P /usr/lib/libcdt.so.* /usr/lib/libcgraph.so.* /usr/lib/libgvc.so.* /usr/lib/libpathplan.so.* \
+        /usr/lib/libxdot.so.* .. && \
+    mkdir ../../bin && cp /usr/bin/dot ../../bin/ && \
+    GVBINDIR=$PWD dot -c
 
 FROM alpine:3.25.1
 # tzdata: the pages and the PDF hold local times, set with -e TZ
 # logger: Asciidoctor loads it but does not declare it, and the ruby package lacks it
-RUN apk add --no-cache ncurses-libs ruby=~4.0 tzdata && \
+RUN apk add --no-cache libexpat ncurses-libs ruby=~4.0 tzdata && \
     gem install --no-document \
-        logger:1.7.0 rexml:3.4.4 asciidoctor:2.0.26 asciidoctor-pdf:2.3.28 && \
+        logger:1.7.0 rexml:3.4.4 asciidoctor:2.0.26 asciidoctor-pdf:2.3.28 asciidoctor-diagram:3.2.1 && \
     rm -rf "$(gem env gemdir)/cache" && \
     mkdir -m 1777 /work
 ENV LANG=C.UTF-8
-COPY --from=build /out/usr/local/ /usr/local/
+COPY --from=build /out/usr/ /usr/
 # a Docker Desktop mount can lose text when a file is appended to or written again, and zsd
 # does both. build in /tmp, then write every file to the mount once, under a new name
 COPY --chmod=755 <<'EOF' /usr/local/bin/zsd-container

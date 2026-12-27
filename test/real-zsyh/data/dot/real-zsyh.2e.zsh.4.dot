@@ -1,0 +1,12 @@
+digraph {
+rankdir=LR; bgcolor=transparent; nodesep=0.08; ranksep=0.4
+node [shape=box,style=rounded,fontname=Courier,fontsize=11,height=0.24,fixedsize=true]
+edge [arrowsize=0.6,tailport=e,headport=w]
+"_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}" [width=4.89,URL="real-zsyh.zsh.html#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3"]
+"_zsh_highlight_call_widget" [width=2.59,URL="real-zsyh.zsh.html#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.call.5f.widget"]
+"_zsh_highlight" [width=1.49,URL="real-zsyh.zsh.html#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight"]
+"_zsh_highlight_apply_zle_highlight" [width=3.33,URL="real-zsyh.zsh.html#fn:real-zsyh.2e.zsh:.5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight"]
+"_zsh_highlight" -> {"_zsh_highlight_apply_zle_highlight"}
+"_zsh_highlight_call_widget" -> {"_zsh_highlight"}
+"_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}" -> {"_zsh_highlight_call_widget"}
+}

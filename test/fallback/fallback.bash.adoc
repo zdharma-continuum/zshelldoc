@@ -43,6 +43,27 @@ None:: callers
 Source:: pass:c[fallback.bash]:1[[end:fallback.2e.bash:.body.]]
 --
 
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/fallback.2e.bash.1.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ main
+   ├─ helper
+   └─ other
+      └─ helper
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
 [[fn:fallback.2e.bash:helper]]
 == pass:c[helper]
 
@@ -87,6 +108,26 @@ pass:c[fallback.bash]:
 xref:fallback.bash.adoc#fn:fallback.2e.bash:.body.[Script body]
 Source:: pass:c[fallback.bash] (line Unknown)[[end:fallback.2e.bash:main]]
 --
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/fallback.2e.bash.2.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ helper
+└─ other
+   └─ helper
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
 
 [[fn:fallback.2e.bash:other]]
 == pass:c[other]

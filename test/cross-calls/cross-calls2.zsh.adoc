@@ -81,3 +81,22 @@ None:: header comment, arguments, explicit status, options, callers
 Source:: pass:c[cross-calls2.zsh]:14[[end:cross-calls2.2e.zsh:uses-command]]
 --
 
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/cross-calls2.2e.zsh.1.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ mock (cross-calls1.zsh)
+   └─ uname (cross-calls1.zsh)
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+

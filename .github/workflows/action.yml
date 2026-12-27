@@ -31,4 +31,5 @@ jobs:
           test -s html/cross-calls2.zsh.html
           grep -q '^.SH "NAME"' man/nested.zsh.1
           grep -q '<title>My project' html/zsdoc.html
+          grep -q '<svg' html/cross-calls2.zsh.html
           test ! -e data

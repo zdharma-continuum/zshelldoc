@@ -216,6 +216,25 @@ None:: explicit status, options
 Source:: pass:c[zsh-syntax-highlighting.zsh]:266[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.call.5f.widget]]
 --
 
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zsh-syntax-highlighting.2e.zsh.1.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ _zsh_highlight
+   └─ _zsh_highlight_apply_zle_highlight
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
 [[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets]]
 == pass:c[_zsh_highlight_bind_widgets]
 
@@ -265,6 +284,26 @@ None:: explicit status, options, callers
 Source:: pass:c[zsh-syntax-highlighting.zsh]:313[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1]]
 --
 
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zsh-syntax-highlighting.2e.zsh.2.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ _zsh_highlight_call_widget
+   └─ _zsh_highlight
+      └─ _zsh_highlight_apply_zle_highlight
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
 [[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2]]
 == pass:c[_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}]
 
@@ -288,6 +327,26 @@ pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_highlight_call_widget]``
 None:: explicit status, options, callers
 Source:: pass:c[zsh-syntax-highlighting.zsh]:318[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2]]
 --
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zsh-syntax-highlighting.2e.zsh.3.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ _zsh_highlight_call_widget
+   └─ _zsh_highlight
+      └─ _zsh_highlight_apply_zle_highlight
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
 
 [[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3]]
 == pass:c[_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}]
@@ -313,6 +372,26 @@ None:: explicit status, options, callers
 Source:: pass:c[zsh-syntax-highlighting.zsh]:322[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3]]
 --
 
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zsh-syntax-highlighting.2e.zsh.4.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ _zsh_highlight_call_widget
+   └─ _zsh_highlight
+      └─ _zsh_highlight_apply_zle_highlight
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
 [[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d.]]
 == pass:c[_zsh_highlight_widget_${cur_widget}]
 
@@ -330,6 +409,25 @@ pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_highlight]``
 None:: arguments, explicit status, options, callers
 Source:: pass:c[zsh-syntax-highlighting.zsh]:328[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d.]]
 --
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zsh-syntax-highlighting.2e.zsh.5.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ _zsh_highlight
+   └─ _zsh_highlight_apply_zle_highlight
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
 
 [[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.load.5f.highlighters]]
 == pass:c[_zsh_highlight_load_highlighters]
