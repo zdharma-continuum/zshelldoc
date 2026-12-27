@@ -2,12 +2,12 @@
 = pass:c[fallback.bash]
 :table-caption!:
 
-Documentation automatically generated with `zshelldoc'
 
 This file does not parse as zsh: pass:c[fallback.bash:9: parse error near `&']. Facts that need the parser print Unknown.
 
 The fields state what zsh does with this code. Another shell can differ, for example in option scope and pipelines.
 
+ifndef::backend-manpage[]
 .Functions of pass:c[fallback.bash]
 [cols="5,9,>1",options="header"]
 |===
@@ -15,8 +15,9 @@ The fields state what zsh does with this code. Another shell can differ, for exa
 |xref:fallback.bash.adoc#fn:fallback.2e.bash:.body.[Script body] |pass:c[Input of the fallback test.] |1
 |xref:fallback.bash.adoc#fn:fallback.2e.bash:helper[``pass:c[helper]``] |pass:c[Says hello.] |-
 |xref:fallback.bash.adoc#fn:fallback.2e.bash:main[``pass:c[main]``] |pass:c[Runs the cases.] |-
-|xref:fallback.bash.adoc#fn:fallback.2e.bash:other[``pass:c[other]``] |No header comment. |-
+|xref:fallback.bash.adoc#fn:fallback.2e.bash:other[``pass:c[other]``] | |-
 |===
+endif::[]
 
 [[fn:fallback.2e.bash:.body.]]
 == Script body
@@ -37,7 +38,7 @@ pass:c[Unknown (the file does not parse as zsh)]
 Options::
 pass:c[Unknown (the file does not parse as zsh)]
 Calls::
-. xref:fallback.bash.adoc#fn:fallback.2e.bash:main[``pass:c[main]``]
+xref:fallback.bash.adoc#fn:fallback.2e.bash:main[``pass:c[main]``]
 None:: callers
 Source:: pass:c[fallback.bash]:1[[end:fallback.2e.bash:.body.]]
 --
@@ -79,8 +80,8 @@ pass:c[Unknown (the file does not parse as zsh)]
 Options::
 pass:c[Unknown (the file does not parse as zsh)]
 Calls::
-. xref:fallback.bash.adoc#fn:fallback.2e.bash:helper[``pass:c[helper]``]
-. xref:fallback.bash.adoc#fn:fallback.2e.bash:other[``pass:c[other]``]
+xref:fallback.bash.adoc#fn:fallback.2e.bash:helper[``pass:c[helper]``],
+xref:fallback.bash.adoc#fn:fallback.2e.bash:other[``pass:c[other]``]
 Called by::
 pass:c[fallback.bash]:
 xref:fallback.bash.adoc#fn:fallback.2e.bash:.body.[Script body]
@@ -92,8 +93,6 @@ Source:: pass:c[fallback.bash] (line Unknown)[[end:fallback.2e.bash:main]]
 
 [%unbreakable]
 --
-No header comment.
-
 [horizontal]
 Arguments::
 pass:c[Unknown (the file does not parse as zsh)]
@@ -102,10 +101,11 @@ pass:c[Unknown (the file does not parse as zsh)]
 Options::
 pass:c[Unknown (the file does not parse as zsh)]
 Calls::
-. xref:fallback.bash.adoc#fn:fallback.2e.bash:helper[``pass:c[helper]``]
+xref:fallback.bash.adoc#fn:fallback.2e.bash:helper[``pass:c[helper]``]
 Called by::
 pass:c[fallback.bash]:
 xref:fallback.bash.adoc#fn:fallback.2e.bash:main[``pass:c[main]``]
+None:: header comment
 Source:: pass:c[fallback.bash] (line Unknown)[[end:fallback.2e.bash:other]]
 --
 

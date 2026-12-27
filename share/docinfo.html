@@ -3,21 +3,26 @@
 body, h1, h2, h3, h4, #toctitle, .title, table.tableblock > .title, #toc a { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
 code, pre, .literalblock pre { font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; }
 h1, h2, h3, #toctitle { color: #1d2b36; }
-h2 { font-size: 1.45em; border-bottom: 1px solid #d8dde3; padding-bottom: .15em; }
-h3 { font-size: 1.15em; margin-top: 1.4em; }
+h2 { font-size: 1.25em; border-bottom: 1px solid #d8dde3; padding-bottom: .1em; margin: .6em 0 .35em; }
+h3 { font-size: 1.1em; margin: .8em 0 .3em; }
+#content .sect1 { padding-bottom: 0; }
+.sect1 + .sect1 { border-top: 0; }  /* the heading has a line */
 :not(pre):not([class^=L]) > code { font-size: .9em; background: none; padding: 0; }  /* same selector as default */
 a code { white-space: nowrap; }  /* no break at hyphens */
 :not(pre):not([class^=L]) > a > code, a > code, p a > code:hover { color: inherit; }
-.openblock p, .hdlist td.hdlist2 { max-width: 46em; }  /* about 90 characters */
-.openblock .literalblock pre { background: #f2f4f7; border: 1px solid #d8dde3; padding: .45em .7em; font-size: .9em; }
-.openblock .literalblock, .openblock .paragraph { margin-bottom: .5em; }
-.hdlist td { padding: .15em 0; vertical-align: top; }
-.hdlist td.hdlist1 { width: 8.5em; color: #445; }  /* fits "Referenced by" */
+.openblock p, .hdlist td.hdlist2 { max-width: 50em; }  /* about 100 characters */
+.openblock .literalblock pre { background: #f2f4f7; border: 1px solid #d8dde3; padding: .2em .5em; font-size: .9em; line-height: 1.35; }
+.openblock .literalblock, .openblock .paragraph { margin-bottom: .3em; }
+.openblock .paragraph > p { margin-bottom: 0; }
+#content p, #content td, #content li { font-size: 1rem; line-height: 1.4; }
+.hdlist td { padding: .12em 0; vertical-align: top; }
+.hdlist td.hdlist1 { width: 7.5em; color: #556; font-weight: 600; }  /* fits "Referenced by" */
 .hdlist td p, .hdlist li p { margin: 0; }
 .hdlist .olist, .hdlist .ulist, .hdlist ol, .hdlist ul { margin-top: 0; margin-bottom: 0; }
-.hdlist { margin-bottom: 1.6em; }
-table.tableblock td, table.tableblock th { padding: .2em .5em; }
+.hdlist, .openblock { margin-bottom: .3em; }
+table.tableblock td, table.tableblock th { padding: .1em .5em; }
 table.tableblock td p { margin: 0; }
+#toc.toc2 li { line-height: 1.35; }
 #toc.toc2 ul ul { font-size: .9em; }
 @media screen and (min-width: 768px) { #toc.toc2 { width: 22em; } body.toc2 { padding-left: 23em; } }
 #toc input { width: 100%; margin-bottom: .8em; padding: .35em .5em; font: inherit; font-size: .9em; color: inherit; background: transparent; border: 1px solid #8a949e; border-radius: 4px; }

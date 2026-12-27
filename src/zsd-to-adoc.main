@@ -247,9 +247,9 @@ adoc-summary() {
             (autoload) REPLY='Autoload function' ;;
             (body) REPLY= ;;
             (*)
-                # a comment whose every line went into a row leaves no summary
                 REPLY=
-                [[ -n ${ZDESC[$key]//[-[:space:]=\#*~_]/} || ${ZDESC[$key]} = [[:space:]\#]## ]] || REPLY='No header comment.'
+                # a comment whose every line went into a row leaves no summary, but it is there
+                [[ -n ${ZDESC[$key]//[-[:space:]=\#*~_]/} || ${ZDESC[$key]} = [[:space:]\#]## ]] || nones+=( 'header comment' )
                 ;;
         esac
     fi
@@ -377,7 +377,8 @@ adoc-entry() {
     print -r -- "${nl}[%unbreakable]${nl}--"
 
     sig=${${ZSIG[$key]//[[:cntrl:]]/ }%%[[:blank:]]##}
-    if [[ -n $sig ]]; then
+    # without arguments it repeats the heading
+    if [[ -n $sig && $sig != ${ZNAME[$key]} ]]; then
         # shortcut: a signature that starts with a backslash and a preprocessor directive loses the backslash, upgrade when such a name is real
         [[ $sig = ((ifdef|ifndef|ifeval|endif)::[^[:space:]]#|include::[^[:space:]\[]([^\[]#[^[:space:]\[]|))\[*\] ]] && sig=\\$sig
         # a line "--" ends the block of the entry, a leading blank keeps it text
@@ -439,11 +440,6 @@ adoc-entry() {
     [[ -n ${ZUNREAD[$key]} ]] && unk+="${unk:+ +$nl}Unknown callee: the text of \`\`eval\`\` does not parse before run time"
     if (( $#lst == 0 )); then
         [[ -n $unk ]] && print -r -- "Calls::$nl$unk" || nones+=( calls )
-    elif (( $#lst < 13 )); then
-        print -r -- "Calls::"
-        print -rl -- ". "$^lst
-        # the blank line attaches the paragraph to the field, not to the last item
-        [[ -n $unk ]] && print -r -- "$nl+$nl$unk"
     else
         print -r -- "Calls::"
         print -r -- "${(pj:,\n:)lst}${unk:+ +$nl$unk}"
@@ -521,6 +517,7 @@ adoc-line() {
 adoc-file() {
     local name=$1 nl=$'\n' id body_comments body ftxt sum lnk line order=' in source order'
     integer env_vars_count=0 empty_env_vars_count=0
+    local -a nones
 
     adoc-txt $name
     ftxt=$REPLY
@@ -537,8 +534,6 @@ adoc-file() {
             && body=${(S)body_comments/(#bi)*synopsis[^$nl]#${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}*/${match[1]}}
         if [[ $body_comments != $body ]]; then
             print -r -- "${match[1]//((#s)|$nl)[[:blank:]]#\#[[:blank:]]#/$nl}"
-        else
-            print "Documentation automatically generated with \`zshelldoc'"
         fi
     fi
     print
@@ -608,6 +603,8 @@ adoc-file() {
 
     # a fallback file has no line numbers: its functions come in name order
     [[ ${ZSTATUS[$name]} = fallback ]] && order=
+    # a pager searches, and groff puts a blank line above each cell
+    print -r -- "ifndef::backend-manpage[]"
     print -r -- ".Functions of $ftxt$order${nl}[cols=\"5,9,>1\",options=\"header\"]${nl}|===${nl}|Function |Summary |Line"
     for id in ${(f)ZENT[$name]}; do
         adoc-summary $name/$id
@@ -617,7 +614,7 @@ adoc-file() {
         adoc-line $name/$id
         print -r -- "|${lnk//|/\\|} |${sum//|/\\|} |$REPLY"
     done
-    print -r -- "|===$nl"
+    print -r -- "|===${nl}endif::[]$nl"
 
     for id in ${(f)ZENT[$name]}; do
         adoc-entry $name $id

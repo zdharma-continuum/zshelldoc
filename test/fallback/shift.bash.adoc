@@ -2,12 +2,12 @@
 = pass:c[shift.bash]
 :table-caption!:
 
-Documentation automatically generated with `zshelldoc'
 
 This file does not parse as zsh: pass:c[here-document without a last line 2\]=x]. Facts that need the parser print Unknown.
 
 The fields state what zsh does with this code. Another shell can differ, for example in option scope and pipelines.
 
+ifndef::backend-manpage[]
 .Functions of pass:c[shift.bash]
 [cols="5,9,>1",options="header"]
 |===
@@ -15,6 +15,7 @@ The fields state what zsh does with this code. Another shell can differ, for exa
 |xref:shift.bash.adoc#fn:shift.2e.bash:.body.[Script body] | |1
 |xref:shift.bash.adoc#fn:shift.2e.bash:hello[``pass:c[hello]``] |pass:c[Says hello.] |-
 |===
+endif::[]
 
 [[fn:shift.2e.bash:.body.]]
 == Script body
@@ -29,7 +30,7 @@ pass:c[Unknown (the file does not parse as zsh)]
 Options::
 pass:c[Unknown (the file does not parse as zsh)]
 Calls::
-. xref:shift.bash.adoc#fn:shift.2e.bash:hello[``pass:c[hello]``]
+xref:shift.bash.adoc#fn:shift.2e.bash:hello[``pass:c[hello]``]
 None:: callers
 Source:: pass:c[shift.bash]:1[[end:shift.2e.bash:.body.]]
 --
