@@ -1,6 +1,7 @@
 # Zshelldoc - Doxygen For Shell Scripts
 
-`zsd` reads `Zsh` and `Bash` scripts and writes `AsciiDoc` documents. It builds HTML pages and a PDF on request.
+`zsd` reads `Zsh` and `Bash` scripts and writes `AsciiDoc` documents. It builds HTML pages, man pages and a PDF on
+request.
 
 Each function gets one entry with:
 
@@ -27,7 +28,7 @@ Zshelldoc is written in `Zshell` language.
 ## Usage
 
 ```
-Usage: zsd [-hnqv] [--cignore pattern] [--noansi] [--verbose] [--html] [--pdf] file [...]
+Usage: zsd [-hnqv] [--cignore pattern] [--noansi] [--verbose] [--html] [--pdf] [--man] file [...]
 
    The files will be processed and their documentation will be generated
    in subdirectory zsdoc (with meta-data in subdirectory data). Each file
@@ -45,6 +46,7 @@ Options:
       --blockb     String used as block-end, default: }}}
       --cignore    Specify which comment lines should be ignored
       --html       Build HTML pages in zsdoc/html with asciidoctor
+      --man        Build man pages in zsdoc/man with asciidoctor
       --pdf        Build zsdoc/zsdoc.pdf with asciidoctor-pdf
       --scomm      Strip comment char # from function comments
       --synopsis   Synopsis text of every file document. Line break \"... +\n\", paragraph \"...\n\n\"
@@ -145,7 +147,7 @@ Source      greet.zsh:6
 `Referenced by` names a possible caller. Without an explicit status, the function returns the status of its last
 command.
 
-## HTML and PDF
+## HTML, man pages and PDF
 
 `zsd` always writes AsciiDoc: `zsdoc/<file>.adoc` for each file and the master document `zsdoc/zsdoc.adoc`. One command
 also builds the HTML pages in `zsdoc/html` and the PDF `zsdoc/zsdoc.pdf`:
@@ -172,6 +174,15 @@ build a PDF without `zsd --pdf`, pass these options to `asciidoctor-pdf`:
 longer than a page.
 
 The HTML pages have a filter for the function names. They follow the dark mode of the system.
+
+`--man` builds one man page for each file. Read a page with its path:
+
+```sh
+zsd --man file1.zsh
+man zsdoc/man/file1.zsh.1
+```
+
+`--title` sets the name of the manual at the top of each page. The man pages need Asciidoctor only.
 
 The PDF theme is `share/zsd-theme.yml`. The HTML styles are in `share/docinfo.html`. `zsd` looks for both in `share`
 next to the `zsd` program, then in `../share/zshelldoc`, in the `datadir` of `make install`, in
@@ -213,6 +224,7 @@ You get the same files as from a local `zsd`:
 
 - `zsdoc/<file>.adoc` for each script, and `zsdoc/zsdoc.adoc`
 - `zsdoc/html` with `--html`
+- `zsdoc/man` with `--man`
 - `zsdoc/zsdoc.pdf` with `--pdf`
 
 Ignore the `/tmp` path in the status messages. The documents are in `zsdoc` in your current directory.
@@ -241,8 +253,8 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -v "$HOME/functions:/
 
 ### Timestamps
 
-The HTML pages and the PDF contain timestamps. The container uses UTC. To use your time zone, add an option such as
-`-e TZ=America/Chicago` before the image name.
+The HTML pages, the man pages and the PDF contain timestamps. The container uses UTC. To use your time zone, add an
+option such as `-e TZ=America/Chicago` before the image name.
 
 To get identical files from a local run and a container run, set `SOURCE_DATE_EPOCH` to the same value for both. Use the
 same time zone and the same versions of Zsh, Asciidoctor and Asciidoctor PDF.
@@ -273,6 +285,7 @@ This repository is a GitHub Action. It runs the Docker image on the scripts of y
 | --------- | ------------------------------------------------------------- | ------------------------- |
 | `files`   | Scripts, one path or pattern per line. `**` matches any depth | required                  |
 | `html`    | `true` builds the HTML pages in `html`                        | `false`                   |
+| `man`     | `true` builds the man pages in `man`                          | `false`                   |
 | `pdf`     | `true` builds `zsdoc.pdf`                                     | `false`                   |
 | `output`  | Directory for the documents                                   | `zsdoc`                   |
 | `options` | More [options](#usage) of `zsd`, quoted as in a shell         | none                      |

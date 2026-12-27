@@ -2,9 +2,9 @@
 
 ### Options ###
 
-local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_RQUIET OPT_NOANSI OPT_CIGNORE OPT_FPATH OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_BASH OPT_TITLE OPT_HTML OPT_PDF OPT_VERSION
+local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_RQUIET OPT_NOANSI OPT_CIGNORE OPT_FPATH OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_BASH OPT_TITLE OPT_HTML OPT_PDF OPT_MAN OPT_VERSION
 local -A opthash
-zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noansi -cignore: f: -fpath: -synopsis: -blocka: -blockb: -scomm -bash -title: -html -pdf -version || {
+zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noansi -cignore: f: -fpath: -synopsis: -blocka: -blockb: -scomm -bash -title: -html -pdf -man -version || {
     print "$fg[red]Error: Improper options given, see help (-h/--help)$reset_color"
     return 1
 }
@@ -27,6 +27,7 @@ zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noans
 (( ${+opthash[--title]} )) && OPT_TITLE=${opthash[--title]}
 (( ${+opthash[--html]} )) && OPT_HTML=--html
 (( ${+opthash[--pdf]} )) && OPT_PDF=--pdf
+(( ${+opthash[--man]} )) && OPT_MAN=--man
 (( ${+opthash[--version]} )) && OPT_VERSION=--version
 [[ -n $OPT_NOANSI ]] && {
     colors=()
@@ -67,7 +68,7 @@ if [[ $# -le 0 || $* = [[:space:]]## ]]; then
     return 1
 fi
 
-# stop before the passes run when --html or --pdf cannot work
+# stop before the passes run when --html, --pdf or --man cannot work
 local adoc=${ZSD_ASCIIDOCTOR:-asciidoctor} adocpdf=${ZSD_ASCIIDOCTOR_PDF:-asciidoctor-pdf}
 local tool var file dir
 local -a tools sharedirs
@@ -75,12 +76,14 @@ local -A sharedir
 sharedirs=( ${ZERO:h}/share ${ZERO:h}/../share/zshelldoc @datadir@/zshelldoc /usr/local/share/zshelldoc /usr/share/zshelldoc /opt/share/zshelldoc )
 [[ -n $OPT_HTML ]] && tools+=( "$adoc" ZSD_ASCIIDOCTOR docinfo.html )
 [[ -n $OPT_PDF ]] && tools+=( "$adocpdf" ZSD_ASCIIDOCTOR_PDF zsd-theme.yml )
+[[ -n $OPT_MAN ]] && tools+=( "$adoc" ZSD_ASCIIDOCTOR '' )
 for tool var file in "${tools[@]}"; do
     if [[ ! ( -f $tool && -x $tool ) && -z ${commands[$tool]} ]]; then
         print -u2 -Pn -- "%F{red}Error:%f "
         print -u2 -r -- "Cannot find the program $tool. Install it or set $var."
         return 1
     fi
+    [[ -z $file ]] && continue
     for dir in $sharedirs; do
         [[ -f $dir/$file ]] && {
             sharedir[$file]=${dir:A}
@@ -218,6 +221,21 @@ if [[ -n $OPT_HTML ]]; then
         print -u2 -P -- "%F{red}Error:%f asciidoctor reported a problem with the HTML pages, see its messages above."
         return 1
     }
+fi
+if [[ -n $OPT_MAN ]]; then
+    [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f asciidoctor builds the man pages in zsdoc/man"
+    # a quote ends the page header, two quotes print one
+    local manual=${${OPT_TITLE:-Code documentation}//\"/\"\"}
+    for fname in ${valid:t}; do
+        # a man page prints top sections in upper case: +1 keeps the function names as they are.
+        # the first three lines are the title of the document. -B: paths are relative to zsdoc
+        print -rl -- "= $fname(1)" ":manname: $fname" ':manpurpose: functions of a shell script' ':table-caption!:' '' \
+            '== Description' '' "include::$fname.adoc[lines=4..-1,leveloffset=+1]" |
+            $adoc $strict -d manpage -b manpage -B zsdoc -a manmanual="$manual" -o man/$fname.1 - || {
+            print -u2 -P -- "%F{red}Error:%f asciidoctor reported a problem with the man page of $fname, see its messages above."
+            return 1
+        }
+    done
 fi
 if [[ -n $OPT_PDF ]]; then
     [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f asciidoctor-pdf builds zsdoc/zsdoc.pdf"
