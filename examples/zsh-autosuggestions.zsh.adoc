@@ -254,6 +254,26 @@ None:: arguments, explicit status, options
 Source:: pass:c[zsh-autosuggestions.zsh]:209[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.bind.5f.widgets]]
 --
 
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zsh-autosuggestions.2e.zsh.1.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ _zsh_autosuggest_bind_widget
+   ├─ _zsh_autosuggest_incr_bind_count
+   └─ _zsh_autosuggest_get_bind_count
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
 [[fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget]]
 == pass:c[_zsh_autosuggest_invoke_original_widget]
 
@@ -343,6 +363,25 @@ None:: arguments, explicit status, options
 Source:: pass:c[zsh-autosuggestions.zsh]:284[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.disable]]
 --
 
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zsh-autosuggestions.2e.zsh.2.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ _zsh_autosuggest_clear
+   └─ _zsh_autosuggest_invoke_original_widget
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
 [[fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.enable]]
 == pass:c[_zsh_autosuggest_enable]
 
@@ -364,6 +403,26 @@ None:: arguments, explicit status, options
 Source:: pass:c[zsh-autosuggestions.zsh]:290[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.enable]]
 --
 
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zsh-autosuggestions.2e.zsh.3.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ _zsh_autosuggest_fetch
+   ├─ _zsh_autosuggest_async_request
+   └─ _zsh_autosuggest_suggest
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
 [[fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.toggle]]
 == pass:c[_zsh_autosuggest_toggle]
 
@@ -384,6 +443,30 @@ pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_autosuggest_enable]``pass:c
 None:: arguments, explicit status, options, direct callers
 Source:: pass:c[zsh-autosuggestions.zsh]:299[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.toggle]]
 --
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zsh-autosuggestions.2e.zsh.4.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ _zsh_autosuggest_enable
+│  └─ _zsh_autosuggest_fetch
+│     ├─ _zsh_autosuggest_async_request
+│     └─ _zsh_autosuggest_suggest
+└─ _zsh_autosuggest_disable
+   └─ _zsh_autosuggest_clear
+      └─ _zsh_autosuggest_invoke_original_widget
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
 
 [[fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.clear]]
 == pass:c[_zsh_autosuggest_clear]
@@ -440,6 +523,27 @@ pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_autosuggest_invoke_original
 None:: options, direct callers
 Source:: pass:c[zsh-autosuggestions.zsh]:316[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.modify]]
 --
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zsh-autosuggestions.2e.zsh.5.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ _zsh_autosuggest_invoke_original_widget
+└─ _zsh_autosuggest_fetch
+   ├─ _zsh_autosuggest_async_request
+   └─ _zsh_autosuggest_suggest
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
 
 [[fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.fetch]]
 == pass:c[_zsh_autosuggest_fetch]
@@ -842,6 +946,28 @@ None:: header comment, arguments, explicit status, options
 Source:: pass:c[zsh-autosuggestions.zsh]:661[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.start]]
 --
 
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zsh-autosuggestions.2e.zsh.6.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ _zsh_autosuggest_feature_detect_zpty_returns_fd
+├─ _zsh_autosuggest_async_pty_recreate
+│  ├─ _zsh_autosuggest_async_pty_destroy
+│  └─ _zsh_autosuggest_async_pty_create
+└─ add-zsh-hook
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
 [[fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.start]]
 == pass:c[_zsh_autosuggest_start]
 
@@ -866,6 +992,34 @@ pass:c[why stdout is Unknown: callee: ]``pass:c[add-zsh-hook]``pass:c[, ]``pass:
 None:: arguments, explicit status, options, direct callers
 Source:: pass:c[zsh-autosuggestions.zsh]:676[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.start]]
 --
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zsh-autosuggestions.2e.zsh.7.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ add-zsh-hook
+├─ _zsh_autosuggest_bind_widgets
+│  └─ _zsh_autosuggest_bind_widget
+│     ├─ _zsh_autosuggest_incr_bind_count
+│     └─ _zsh_autosuggest_get_bind_count
+└─ _zsh_autosuggest_async_start
+   ├─ _zsh_autosuggest_feature_detect_zpty_returns_fd
+   ├─ _zsh_autosuggest_async_pty_recreate
+   │  ├─ _zsh_autosuggest_async_pty_destroy
+   │  └─ _zsh_autosuggest_async_pty_create
+   └─ add-zsh-hook
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
 
 [[fn:zsh-autosuggestions.2e.zsh:add-zsh-hook]]
 == pass:c[add-zsh-hook]
