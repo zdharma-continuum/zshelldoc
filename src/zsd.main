@@ -2,9 +2,9 @@
 
 ### Options ###
 
-local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_RQUIET OPT_NOANSI OPT_CIGNORE OPT_FPATH OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_BASH
+local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_RQUIET OPT_NOANSI OPT_CIGNORE OPT_FPATH OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_BASH OPT_TITLE OPT_HTML OPT_PDF
 local -A opthash
-zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noansi -cignore: f: -fpath: -synopsis: -blocka: -blockb: -scomm -bash || {
+zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noansi -cignore: f: -fpath: -synopsis: -blocka: -blockb: -scomm -bash -title: -html -pdf || {
     print "$fg[red]Error: Improper options given, see help (-h/--help)$reset_color"
     return 1
 }
@@ -24,6 +24,9 @@ zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noans
 (( ${+opthash[--blockb]} )) && OPT_BLOCKB=${opthash[--blockb]}
 (( ${+opthash[--scomm]} )) && OPT_SCOMM=--scomm
 (( ${+opthash[--bash]} )) && OPT_BASH=--bash
+(( ${+opthash[--title]} )) && OPT_TITLE=${opthash[--title]}
+(( ${+opthash[--html]} )) && OPT_HTML=--html
+(( ${+opthash[--pdf]} )) && OPT_PDF=--pdf
 [[ -n $OPT_NOANSI ]] && {
     colors=()
     fg=()
@@ -44,7 +47,7 @@ if [[ $ZERO != */* ]]; then
         ZERO=/opt/bin/zsd
     fi
 fi
-local TRANSFORM=${ZERO:h}/zsd-transform DETECT=${ZERO:h}/zsd-detect TOADOC=${ZERO:h}/zsd-to-adoc
+local TRANSFORM=${ZERO:h}/zsd-transform DETECT=${ZERO:h}/zsd-detect ANALYZE=${ZERO:h}/zsd-analyze TOADOC=${ZERO:h}/zsd-to-adoc
 
 if [[ -n $OPT_HELP ]]; then
     zsd::usage
@@ -56,8 +59,45 @@ if [[ $# -le 0 || $* = [[:space:]]## ]]; then
     return 1
 fi
 
+# stop before the passes run when --html or --pdf cannot work
+local adoc=${ZSD_ASCIIDOCTOR:-asciidoctor} adocpdf=${ZSD_ASCIIDOCTOR_PDF:-asciidoctor-pdf}
+local tool var file dir
+local -a tools sharedirs
+local -A sharedir
+sharedirs=( ${ZERO:h}/share ${ZERO:h}/../share/zshelldoc /usr/local/share/zshelldoc /usr/share/zshelldoc /opt/share/zshelldoc )
+[[ -n $OPT_HTML ]] && tools+=( "$adoc" ZSD_ASCIIDOCTOR docinfo.html )
+[[ -n $OPT_PDF ]] && tools+=( "$adocpdf" ZSD_ASCIIDOCTOR_PDF zsd-theme.yml )
+for tool var file in "${tools[@]}"; do
+    if [[ ! ( -f $tool && -x $tool ) && -z ${commands[$tool]} ]]; then
+        print -u2 -Pn -- "%F{red}Error:%f "
+        print -u2 -r -- "Cannot find the program $tool. Install it or set $var."
+        return 1
+    fi
+    for dir in $sharedirs; do
+        [[ -f $dir/$file ]] && {
+            sharedir[$file]=${dir:A}
+            break
+        }
+    done
+    if [[ -z ${sharedir[$file]} ]]; then
+        print -u2 -Pn -- "%F{red}Error:%f "
+        print -u2 -r -- "Cannot find $file in: $sharedirs"
+        return 1
+    fi
+done
+
 if [[ -n $OPT_FPATH ]]; then
     export FPATH=$OPT_FPATH:$FPATH
+fi
+
+# the ids in the documents are built from characters, not bytes
+if [[ ${#${:-∞}} -ne 1 ]]; then
+    local loc
+    for loc in C.UTF-8 en_US.UTF-8; do
+        LC_ALL=$loc
+        [[ ${#${:-∞}} -eq 1 ]] && break
+    done
+    export LC_ALL
 fi
 
 [[ -n $OPT_VERBOSE ]] && {
@@ -70,82 +110,96 @@ fi
     print -lP -- "" "%F{cyan}==>%f zshelldoc 1st pass - extract function and script data"
 }
 
-local fname
+local fname why
+local -a valid
 integer ret=0 count=0
 for fname; do
     (( count ++ ))
-    [[ -z $fname ]] && {
-        [[ -z $OPT_QUIET || -n $OPT_VERBOSE ]] && print -- "%F{yellow}Warning: File $fname is empty, skipping %f"
+    why=
+    if [[ -z $fname ]]; then
+        why='has no name'
+    elif [[ ! -f $fname ]]; then
+        why='not found'
+    elif [[ ! -r $fname ]]; then
+        why=unreadable
+    elif (( ${${(@)valid:t}[(Ie)${fname:t}]} )); then
+        why='is named like an earlier file'
+    elif [[ ${fname:t} == (zsdoc|*[\#\|\[]*) ]]; then
+        # zsdoc.adoc is the master document, and links to the other names do not work
+        why='has a name that the documents cannot link to'
+    fi
+    if [[ -n $why ]]; then
+        print -u2 -P -- "%F{yellow}Warning:%f File ${fname//\%/%%} $why, skipping"
         ret=1
         continue
+    fi
+    valid+=( $fname )
+    # data of an earlier run would print for functions that changed
+    command rm -rf zsdoc/data/{functions,autoload,descriptions,features,hooks,exports,env-use}/${fname:t}
+    $zsh_control_bin $TRANSFORM $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $fname || {
+        print -u2 -P -- "%F{red}Error:%f zsd-transform failed with status $? on ${fname//\%/%%}. No documents were written."
+        return 1
     }
-    if [[ ! -f $fname ]]; then
-        [[ -z $OPT_QUIET || -n $OPT_VERBOSE ]] && print -- "%F{yellow}Warning: File $fname not found, skipping %f"
-        ret=1
-        continue
-    fi
-    if [[ ! -r $fname ]]; then
-        [[ -z $OPT_QUIET || -n $OPT_VERBOSE ]] && print -- "%F{yellow}Warning: File $fname unreadable, skipping %f"
-        ret=1
-        continue
-    fi
-    $zsh_control_bin $TRANSFORM $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $fname
 done
+(( $#valid )) || return $ret
+
 [[ -n $OPT_VERBOSE ]] && {
-    print -lP -- "" "%F{cyan}==>%f zshelldoc 2nd pass - extract call-trees and comments"
+    print -lP -- "" "%F{cyan}==>%f zshelldoc 2nd pass - extract comments, features and calls"
     local -a storage
     storage=(zsdoc/data/functions/**/*(N))
     print -P -- "%F{blue}==>%f Processed %F{green}${#storage}%f functions"
     storage=(zsdoc/data/functions/*(N))
     print -P -- "%F{blue}==>%f Processed %F{green}${#storage}%f scripts"
 }
-for fname; do
-    [[ -z $fname ]] && continue
-    if [[ ! -f $fname ]]; then
-        ret=1
-        continue
-    fi
-    if [[ ! -r $fname ]]; then
-        ret=1
-        continue
-    fi
+for fname in $valid; do
     local cignore="" ciarg=""
     [[ -n $OPT_CIGNORE ]] && {
         cignore=--cignore ciarg=$OPT_CIGNORE
     }
-    /usr/bin/env $zsh_control_bin $DETECT $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $cignore $ciarg $fname
+    /usr/bin/env $zsh_control_bin $DETECT $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $cignore $ciarg $fname || {
+        print -u2 -P -- "%F{red}Error:%f zsd-detect failed with status $? on ${fname//\%/%%}. No documents were written."
+        return 1
+    }
 done
+
+[[ -n $OPT_VERBOSE ]] && {
+    print -lP -- "" "%F{cyan}==>%f zshelldoc analysis pass - parse the files with zsh"
+}
+# one run for all files: a call is resolved across files
+$zsh_control_bin $ANALYZE $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $valid || {
+    print -u2 -P -- "%F{red}Error:%f zsd-analyze failed with status $?. No documents were written."
+    return 1
+}
+
 [[ -n $OPT_VERBOSE ]] && {
     print -lP -- "" "%F{cyan}==>%f zshelldoc 3rd pass - generate asciidoc files"
 }
-for fname; do
-    [[ -z $fname ]] && continue
-    if [[ ! -f $fname ]]; then
-        ret=1
-        continue
-    fi
-    if [[ ! -r $fname ]]; then
-        ret=1
-        continue
-    fi
-    local baarg="" bbarg="" blocka="" blockb="" syarg="" synopsis=""
-    [[ -n $OPT_SYNOPSIS ]] && {
-        synopsis=--synopsis
-        syarg=$OPT_SYNOPSIS
-    }
-    [[ -n $OPT_BLOCKA ]] && {
-        blocka=--blocka
-        baarg=$OPT_BLOCKA
-    }
-    [[ -n $OPT_BLOCKB ]] && {
-        blockb=--blockb
-        bbarg=$OPT_BLOCKB
-    }
-    $zsh_control_bin $TOADOC $OPT_BASH $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $synopsis $syarg $blocka $baarg $blockb $bbarg $OPT_SCOMM $fname
-done
+local -a toadoc_opts
+[[ -n $OPT_SYNOPSIS ]] && toadoc_opts+=( --synopsis $OPT_SYNOPSIS )
+[[ -n $OPT_BLOCKA ]] && toadoc_opts+=( --blocka $OPT_BLOCKA )
+[[ -n $OPT_BLOCKB ]] && toadoc_opts+=( --blockb $OPT_BLOCKB )
+[[ -n $OPT_TITLE ]] && toadoc_opts+=( --title $OPT_TITLE )
+# one run for all files: Called by needs the records of every file
+$zsh_control_bin $TOADOC $OPT_BASH $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $toadoc_opts $OPT_SCOMM $valid || return 1
+print
 
-if (( $? == 0)); then
-  print
+# -v --failure-level INFO: an unresolved link (INFO) or a missing glyph (WARN) fails the build
+local -a strict html
+strict=( -v --failure-level INFO )
+if [[ -n $OPT_HTML ]]; then
+    [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f asciidoctor builds the HTML pages in zsdoc/html"
+    html=( -a webfonts! -a toc=left -a sectanchors -a docinfo=shared -a docinfodir=${sharedir[docinfo.html]} -D zsdoc/html )
+    $adoc $strict $html -a toclevels=2 zsdoc/zsdoc.adoc && $adoc $strict $html -a toclevels=1 zsdoc/${^valid:t}.adoc || {
+        print -u2 -P -- "%F{red}Error:%f asciidoctor reported a problem with the HTML pages, see its messages above."
+        return 1
+    }
+fi
+if [[ -n $OPT_PDF ]]; then
+    [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f asciidoctor-pdf builds zsdoc/zsdoc.pdf"
+    $adocpdf $strict -a pdf-themesdir=${sharedir[zsd-theme.yml]} -a pdf-theme=zsd -a toc -a toclevels=2 -a outlinelevels=2 -a compress -o zsdoc/zsdoc.pdf zsdoc/zsdoc.adoc || {
+        print -u2 -P -- "%F{red}Error:%f asciidoctor-pdf reported a problem with zsdoc/zsdoc.pdf, see its messages above."
+        return 1
+    }
 fi
 
 return $ret

@@ -1,0 +1,80 @@
+# Asciidoctor PDF theme for zshelldoc reference pages.
+# use: asciidoctor-pdf -a pdf-themesdir=<dir of this file> -a pdf-theme=zsd ...
+extends: default-sans
+font:
+  catalog:
+    merge: true
+    # M+ 1mn (the monospace font) has no U+221E; the fallback supplies it, and a declared
+    # fallback is also what makes `asciidoctor-pdf -v` warn about a glyph no font has
+    M+ 1p Fallback: GEM_FONTS_DIR/mplus1p-regular-fallback.ttf
+  fallbacks: [M+ 1p Fallback]
+page:
+  size: A4
+  # margins and font size keep the longest entry on one page
+  margin: [12mm, 12mm, 14mm, 12mm]
+base:
+  font-size: 9
+  # multiplies the line height built into the font (1.36 for Noto Sans): a line takes 12.9pt
+  line-height: 1.05
+  text-align: left
+  font-color: 222222
+link:
+  font-color: 1A5FB4
+codespan:
+  # no colour of its own: a function name inside a link takes the link colour
+  font-color: ~
+  font-size: 0.95em
+heading:
+  # keeps a heading on the page of the unbreakable block that follows it
+  min-height-after: auto
+  font-color: 111111
+  h1-font-size: 20
+  h2-font-size: 15
+  h3-font-size: 11.5
+  h4-font-size: 10
+  margin-top: 9
+  margin-bottom: 4
+prose:
+  margin-bottom: 3
+block:
+  margin-bottom: 6
+code:
+  font-size: 8.5
+  padding: [4, 6, 4, 6]
+  line-height: 1.2
+  background-color: F2F4F7
+  border-color: D8DDE3
+  border-radius: 2
+list:
+  indent: 14
+  item-spacing: 1
+description-list:
+  term-font-style: bold
+  term-font-color: 444444
+  term-spacing: 2
+  description-indent: 14
+table:
+  font-size: 8.5
+  cell-padding: [1.5, 4, 1.5, 4]
+  border-color: D8DDE3
+  head:
+    background-color: F2F4F7
+toc:
+  line-height: 1.25
+  indent: 12
+  font-size: 9
+footer:
+  font-size: 8
+  height: 28
+  # no {section-title} here: running content substitutes the title text again, so a function
+  # name such as a--b would print with a dash character
+  recto:
+    left:
+      content: 'pass:a[{document-title}]'
+    right:
+      content: '{page-number}'
+  verso:
+    left:
+      content: 'pass:a[{document-title}]'
+    right:
+      content: '{page-number}'
