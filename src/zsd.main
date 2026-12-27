@@ -2,6 +2,8 @@
 
 ### Options ###
 
+# "local" outside of a function keeps the value of an exported parameter
+unset -m 'OPT_*' key loc line name tool var file dir fname why
 local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_NOANSI OPT_CIGNORE OPT_FPATH OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_BASH OPT_TITLE OPT_HTML OPT_PDF OPT_MAN OPT_VERSION
 local -A opthash
 local -a optspec=( h -help v -verbose q -quiet r -really-quiet n -noansi -cignore: f: -fpath: -synopsis: -blocka: -blockb:
@@ -49,7 +51,8 @@ done
 
 local ZERO=${(%):-%N}
 
-if [[ $ZERO != */* ]]; then
+# "zsh zsd" runs the zsd of the current directory
+if [[ $ZERO != */* && ! -f zsd-transform ]]; then
     if [[ -x /usr/local/bin/zsd ]]; then
         ZERO=/usr/local/bin/zsd
     elif [[ -x /usr/bin/zsd ]]; then
@@ -105,8 +108,9 @@ for tool var file in "${tools[@]}"; do
     fi
 done
 
-# not in FPATH: the programs would run a function "colors" of these directories
-export ZSD_FPATH=$OPT_FPATH
+# not in FPATH: the programs would run a function "colors" of these directories. They start with
+# -f, because ~/.zshenv can change the options and the locale, so they get the whole list
+export ZSD_FPATH=${OPT_FPATH:+$OPT_FPATH:}$FPATH
 
 # the ids in the documents are built from characters, not bytes
 if [[ ${#${:-∞}} -ne 1 ]]; then
@@ -125,10 +129,10 @@ fi
 export LC_COLLATE=C
 
 [[ -n $OPT_VERBOSE ]] && {
-    print -r -- "Reading configuration from: $ZSD_CONFIG"
+    [[ -f $ZSD_CONFIG ]] && print -r -- "Reading configuration from: $ZSD_CONFIG"
     print -P -- "%F{blue}==>%f Using Zsh binary %F{green}${zsh_control_bin}%f"
     local -a storage
-    storage=(zsdoc/data/functions/**/*(N))
+    storage=(zsdoc/data/functions/**/*(DN.))
     print -P -- "%F{blue}==>%f Found %F{green}${#storage}%f functions"
     storage=(zsdoc/data/functions/*(N))
     print -P -- "%F{blue}==>%f Found %F{green}${#storage}%f scripts"
@@ -147,12 +151,18 @@ local -a nolink=(
     '*..' # "..." with ".adoc"
     '*(__|++|[^[:alnum:]_][_+])*' # text formatting
     '(.*|*[^[:alnum:]_.+-]*)@*' # mail address
+    '*@' # soft-set mark of an attribute
 )
 local -a valid
-integer ret=0 count=0
+integer ret=0 count=0 same=0
 for fname; do
     (( count ++ ))
-    why=
+    why= same=0
+    for file in ${valid:t}; do
+        # a file system that ignores case has one document for "A.zsh" and "a.zsh"
+        [[ $file == ${fname:t} || ( ${(L)file} == ${(L)fname:t} &&
+            zsdoc/data/bodies/$file -ef zsdoc/data/bodies/${fname:t} ) ]] && same=1
+    done
     if [[ -z $fname ]]; then
         why='has no name'
     elif [[ -d $fname ]]; then
@@ -161,7 +171,7 @@ for fname; do
         why='not found'
     elif [[ ! -r $fname ]]; then
         why=unreadable
-    elif (( ${${(@)valid:t}[(Ie)${fname:t}]} )); then
+    elif (( same )); then
         why='is named like an earlier file'
     elif [[ ${fname:t} == (${~${(j:|:)nolink}}) ]]; then
         why='has a name that the documents cannot link to'
@@ -174,17 +184,19 @@ for fname; do
     valid+=( $fname )
     # data of an earlier run would print for functions that changed
     command rm -rf zsdoc/data/{functions,autoload,descriptions,features,hooks,exports,env-use}/${fname:t}
-    $zsh_control_bin $TRANSFORM $step $OPT_NOANSI $fname || {
+    $zsh_control_bin -f $TRANSFORM $step $OPT_NOANSI $fname || {
         print -u2 -P -- "%F{red}Error:%f zsd-transform failed with status $? on ${fname//\%/%%}. No documents were written."
         return 1
     }
 done
 (( $#valid )) || return $ret
+# pass 2 reads the exports and functions of these files only
+export ZSD_RUN=${(j:/:)valid:t}
 
 [[ -n $OPT_VERBOSE ]] && {
     print -lP -- "" "%F{cyan}==>%f zshelldoc 2nd pass - extract comments, features and calls"
     local -a storage
-    storage=(zsdoc/data/functions/**/*(N))
+    storage=(zsdoc/data/functions/**/*(DN.))
     print -P -- "%F{blue}==>%f Processed %F{green}${#storage}%f functions"
     storage=(zsdoc/data/functions/*(N))
     print -P -- "%F{blue}==>%f Processed %F{green}${#storage}%f scripts"
@@ -194,7 +206,7 @@ for fname in $valid; do
     [[ -n $OPT_CIGNORE ]] && {
         cignore=--cignore ciarg=$OPT_CIGNORE
     }
-    /usr/bin/env $zsh_control_bin $DETECT $step $OPT_NOANSI $cignore $ciarg $fname || {
+    /usr/bin/env $zsh_control_bin -f $DETECT $step $OPT_NOANSI $cignore $ciarg $fname || {
         print -u2 -P -- "%F{red}Error:%f zsd-detect failed with status $? on ${fname//\%/%%}. No documents were written."
         return 1
     }
@@ -203,8 +215,11 @@ done
 [[ -n $OPT_VERBOSE ]] && {
     print -lP -- "" "%F{cyan}==>%f zshelldoc analysis pass - parse the files with zsh"
 }
+local -a blocks
+[[ -n $OPT_BLOCKA ]] && blocks+=( --blocka $OPT_BLOCKA )
+[[ -n $OPT_BLOCKB ]] && blocks+=( --blockb $OPT_BLOCKB )
 # one run for all files: a call is resolved across files
-$zsh_control_bin $ANALYZE $step $OPT_NOANSI $cignore $ciarg $valid || {
+$zsh_control_bin -f $ANALYZE $step $OPT_NOANSI $cignore $ciarg $blocks $valid || {
     print -u2 -P -- "%F{red}Error:%f zsd-analyze failed with status $?. No documents were written."
     return 1
 }
@@ -213,12 +228,11 @@ $zsh_control_bin $ANALYZE $step $OPT_NOANSI $cignore $ciarg $valid || {
     print -lP -- "" "%F{cyan}==>%f zshelldoc 3rd pass - generate asciidoc files"
 }
 local -a toadoc_opts
+toadoc_opts=( $blocks )
 [[ -n $OPT_SYNOPSIS ]] && toadoc_opts+=( --synopsis $OPT_SYNOPSIS )
-[[ -n $OPT_BLOCKA ]] && toadoc_opts+=( --blocka $OPT_BLOCKA )
-[[ -n $OPT_BLOCKB ]] && toadoc_opts+=( --blockb $OPT_BLOCKB )
 [[ -n $OPT_TITLE ]] && toadoc_opts+=( --title $OPT_TITLE )
 # one run for all files: Called by needs the records of every file
-$zsh_control_bin $TOADOC $OPT_BASH $step $OPT_NOANSI $toadoc_opts $OPT_SCOMM $valid || return 1
+$zsh_control_bin -f $TOADOC $OPT_BASH $step $OPT_NOANSI $toadoc_opts $OPT_SCOMM $valid || return 1
 [[ -z $OPT_QUIET ]] && print -lP -- "%F{blue}==>%f created %F{green}zsdoc/"${^valid:t}".adoc%f" "%F{blue}==>%f created %F{green}zsdoc/zsdoc.adoc%f"
 
 # -v --failure-level INFO: an unresolved link (INFO) or a missing glyph (WARN) fails the build
@@ -228,7 +242,7 @@ strict=( -v --failure-level INFO -S safe )
 if [[ -n $OPT_HTML ]]; then
     [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f asciidoctor builds the HTML pages in zsdoc/html"
     # safe mode reads the docinfo file only below zsdoc
-    command cp ${sharedir[docinfo.html]}/docinfo.html zsdoc/data/ || return 1
+    command cp -f ${sharedir[docinfo.html]}/docinfo.html zsdoc/data/ || return 1
     html=( -a webfonts! -a toc=left -a sectanchors -a docinfo=shared -a docinfodir=data -D zsdoc/html )
     $adoc $strict $html -a toclevels=2 zsdoc/zsdoc.adoc && $adoc $strict $html -a toclevels=1 zsdoc/${^valid:t}.adoc || {
         print -u2 -P -- "%F{red}Error:%f asciidoctor reported a problem with the HTML pages, see its messages above."
@@ -237,14 +251,14 @@ if [[ -n $OPT_HTML ]]; then
 fi
 if [[ -n $OPT_MAN ]]; then
     [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f asciidoctor builds the man pages in zsdoc/man"
-    # a quote ends the page header, two quotes print one
+    # a quote ends the page header, two quotes print one. asciidoctor cuts one "@" from the end
     local manual=${${OPT_TITLE:-Code documentation}//\"/\"\"}
     for fname in ${valid:t}; do
         # a man page prints top sections in upper case: +1 keeps the function names as they are.
         # the first three lines are the title of the document. -B: paths are relative to zsdoc
         print -rl -- "= $fname(1)" ":manname: $fname" ':manpurpose: functions of a shell script' ':table-caption!:' '' \
             '== Description' '' "include::$fname.adoc[lines=4..-1,leveloffset=+1]" |
-            $adoc $strict -d manpage -b manpage -B zsdoc -a manmanual="$manual" -o man/$fname.1 - || {
+            $adoc $strict -d manpage -b manpage -B zsdoc -a manmanual="$manual@" -o man/$fname.1 - || {
             print -u2 -P -- "%F{red}Error:%f asciidoctor reported a problem with the man page of $fname, see its messages above."
             return 1
         }
@@ -253,16 +267,17 @@ fi
 if [[ -n $OPT_PDF ]]; then
     [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f asciidoctor-pdf builds zsdoc/zsdoc.pdf"
     setopt extended_glob
-    local msgs=zsdoc/data/asciidoctor-pdf.log line
+    local msgs=zsdoc/data/asciidoctor-pdf.log line name
     local -a match mbegin mend
     local -a glyphs long
     local -A page
     command rm -f zsdoc/zsdoc.pdf
-    # the title is markup here
+    # the title is markup here, and asciidoctor cuts one "@" from the end of a value
     local title=${${${${OPT_TITLE:-Code documentation}//&/&amp;}//</&lt;}//>/&gt;}
-    $adocpdf $strict -d book -a 'preface-title!' -a toc-title="$title" -a pdf-themesdir=${sharedir[zsd-theme.yml]} -a pdf-theme=zsd -a toc -a toclevels=2 -a outlinelevels=2 -a compress -o zsdoc/zsdoc.pdf zsdoc/zsdoc.adoc 2>| $msgs
+    $adocpdf $strict -d book -a 'preface-title!' -a toc-title="$title@" -a pdf-themesdir=${sharedir[zsd-theme.yml]} -a pdf-theme=zsd -a toc -a toclevels=2 -a outlinelevels=2 -a compress -o zsdoc/zsdoc.pdf zsdoc/zsdoc.adoc 2>| $msgs
     if (( $? )); then
-        glyphs=( ${(f)"$(<$msgs)"} )
+        # Ruby can add warnings of its own
+        glyphs=( ${(M)${(f)"$(<$msgs)"}:#asciidoctor: *} )
         # a character without a glyph costs one box in the text, not the document
         if [[ ! -s zsdoc/zsdoc.pdf || $#glyphs -eq 0 || -n ${glyphs:#*Could not locate the character*} ]]; then
             print -u2 -r -- "$(<$msgs)"
@@ -270,20 +285,25 @@ if [[ -n $OPT_PDF ]]; then
             return 1
         fi
         print -u2 -Pn -- "%F{yellow}Warning:%f "
-        print -u2 -r -- "The PDF fonts lack these characters, they print as empty boxes: ${(uj:, :)${glyphs#*character \`}%%\'*}"
+        print -u2 -r -- "The PDF fonts lack these characters, they print as empty boxes: ${(j:, :)${(@u)${(@)glyphs#*character \`}%%\'*}}"
     fi
     # an entry that is longer than a page splits without a message
-    for line in ${(f)"$(pdf-dests zsdoc/zsdoc.pdf)"}; do
+    line=$(pdf-dests zsdoc/zsdoc.pdf) || {
+        print -u2 -Pn -- "%F{yellow}Warning:%f "
+        print -u2 -r -- "Cannot check that each entry fits on one PDF page: ${line#error: }"
+        line=
+    }
+    for line in ${(f)line}; do
         page[${line% *}]=${line##* }
     done
     for line in ${(ko)page}; do
         [[ $line = fn:* && $page[$line] != $page[end:${line#fn:}] ]] || continue
-        line=${${line#fn:}/:/\/}
+        line=${${line#fn:}/:/\/} name=
         # ".2e." is the character with that code
-        while [[ $line = (#b)(*).([0-9a-f]##).(*) ]]; do
-            line=$match[1]${(#):-0x$match[2]}$'\0'$match[3]
+        while [[ $line = (#b)([^.]#).([0-9a-f]##).(*) ]]; do
+            name+=$match[1]${(#):-0x$match[2]} line=$match[3]
         done
-        long+=( ${line//$'\0'/} )
+        long+=( $name$line )
     done
     (( $#long )) && {
         print -u2 -Pn -- "%F{yellow}Warning:%f "
