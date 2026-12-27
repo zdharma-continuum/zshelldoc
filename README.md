@@ -12,7 +12,8 @@ Each function gets one entry with:
 - `Calls`: the direct callees in order of first appearance
 - `Called by`: the callers, grouped by file
 - `Uses`: features such as `eval`, `read`, `vared`, `shopt`
-- `Hook`: the hook type of a function registered with `add-zsh-hook` (Zsh)
+- `Hook`: the hook type of a function registered with `add-zsh-hook` (Zsh). `Script body` names the functions without an
+  entry
 - `Exports`: exported variables
 - `Environment`: exported variables that the function reads, and the file that exports them
 - `Notes`: side effects such as parameters set, and why the output on stdout is `Unknown`
@@ -189,8 +190,8 @@ man zsdoc/man/file1.zsh.1
 `--title` sets the name of the manual at the top of each page. The man pages need Asciidoctor only.
 
 The PDF theme is `share/zsd-theme.yml`. The HTML styles are in `share/docinfo.html`. `zsd` looks for both in `share`
-next to the `zsd` program, then in `../share/zshelldoc`, in the `datadir` of `make install`, in
-`/usr/local/share/zshelldoc`, `/usr/share/zshelldoc` and `/opt/share/zshelldoc`.
+next to the `zsd` program. It then looks in `../share/zshelldoc` and in the `datadir` of `make install`. The last places
+are `/usr/local/share/zshelldoc`, `/usr/share/zshelldoc` and `/opt/share/zshelldoc`.
 
 Asciidoctor runs in safe mode. An `include::` in a comment block of a script cannot read files outside `zsdoc`.
 
@@ -252,7 +253,7 @@ zsd() {
 }
 ```
 
-Then use `zsd` as if it were installed, for example `zsd --html --title 'My project' file1.zsh file2.zsh`.
+Then use `zsd` like an installed program, for example `zsd --html --title 'My project' file1.zsh file2.zsh`.
 
 ### Paths
 
@@ -265,6 +266,8 @@ with `-f`:
 ```sh
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -v "$HOME/functions:/fns" zsd -f /fns file1.zsh
 ```
+
+Run one container at a time in a directory. Each container replaces `zsdoc` at its end.
 
 ### Timestamps
 
@@ -421,8 +424,9 @@ Here are a few rules helping to use `Zshelldoc` in your project:
 1. Create `Makefile` with `doc` target, that does `zsd -v file1.zsh ...`. Documentation will land in `zsdoc` directory.
    The documents of files that you no longer pass stay there.
 
-1. Two files of one run cannot have the same name. `zsd` skips the second one with a warning. It also skips a file whose
-   name breaks AsciiDoc links, for example `a--b.zsh` or `it's.zsh`.
+1. Two files of one run cannot have the same name. `zsd` skips the second one with a warning. On macOS, `A.zsh` and
+   `a.zsh` are the same name. `zsd` also skips a file whose name breaks AsciiDoc links, for example `a--b.zsh` or
+   `it's.zsh`.
 
 1. Directory `zsdoc/data` holds meta-data used to create `asciidoc` documents (`*.adoc` files). You can remove it or
    analyze it yourself.
