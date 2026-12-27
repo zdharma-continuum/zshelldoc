@@ -1,5 +1,5 @@
 # Asciidoctor PDF theme for zshelldoc reference pages.
-# use: asciidoctor-pdf -a pdf-themesdir=<dir of this file> -a pdf-theme=zsd ...
+# use: asciidoctor-pdf -d book -a pdf-themesdir=<dir of this file> -a pdf-theme=zsd ...
 extends: default-sans
 font:
   catalog:
@@ -7,8 +7,15 @@ font:
     # M+ 1mn (the monospace font) has no U+221E; the fallback supplies it, and a declared
     # fallback is also what makes `asciidoctor-pdf -v` warn about a glyph no font has
     M+ 1p Fallback: GEM_FONTS_DIR/mplus1p-regular-fallback.ttf
-  fallbacks: [M+ 1p Fallback]
+    Noto Emoji: GEM_FONTS_DIR/notoemoji-subset.ttf
+  fallbacks: [M+ 1p Fallback, M+ 1mn, Noto Emoji]
+# zsd builds the doctype book, which knows the file of a page; its title heads the contents
+title-page: false
+running-content:
+  start-at: toc
 page:
+  numbering:
+    start-at: toc
   size: A4
   # margins and font size keep the longest entry on one page
   margin: [12mm, 12mm, 14mm, 12mm]
@@ -66,15 +73,20 @@ toc:
 footer:
   font-size: 8
   height: 28
-  # no {section-title} here: running content substitutes the title text again, so a function
-  # name such as a--b would print with a dash character
+  # the file, and the first function that starts on the page
+  # pass:a prints a title as it is: a--b does not become a dash
+  columns: '<40% =50% >10%'
   recto:
     left:
-      content: 'pass:a[{document-title}]'
+      content: 'pass:a[{chapter-title}]'
+    center:
+      content: 'pass:a[{section-title}]'
     right:
       content: '{page-number}'
   verso:
     left:
-      content: 'pass:a[{document-title}]'
+      content: 'pass:a[{chapter-title}]'
+    center:
+      content: 'pass:a[{section-title}]'
     right:
       content: '{page-number}'

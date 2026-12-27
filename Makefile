@@ -9,10 +9,12 @@ bin_PROGRAMS = zsd zsd-transform zsd-detect zsd-analyze zsd-to-adoc
 
 all: $(bin_PROGRAMS)
 
-zsd: src/zsd.preamble src/zsd.main src/noansi.mod
+zsd: src/zsd.preamble src/zsd.main src/noansi.mod src/pdf-dests.mod
 	@cat src/zsd.preamble > zsd
 	@echo "" >> zsd
 	@cat src/noansi.mod >> zsd
+	@echo "" >> zsd
+	@cat src/pdf-dests.mod >> zsd
 	@echo "" >> zsd
 	@cat src/zsd.main >> zsd
 	@chmod +x zsd
