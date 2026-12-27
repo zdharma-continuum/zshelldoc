@@ -25,11 +25,13 @@
 #
 # b* arrays, one element per open block: kind (if case arm loop subsh group cgroup, the last
 # one runs on a condition), depth, state at its start, joined states at the ends of its
-# branches ("-" none, else "+" and the state), 1 when one of the branches always runs
+# branches ("-" none, else "+" and the state), 1 when one of the branches always runs,
+# joined states at the ";|" of its arms, joined states at the returns inside, "+" and the state
+# after the block before "always", the state when the block does not run
 
 typeset -gA ZSD_AN_ARGS_SEP ZSD_AN_ARGS_DECL ZSD_AN_ARGS_BODY ZSD_AN_ARGS_F ZSD_AN_ARGS_S
 typeset -ga ZSD_AN_ARGS_RP ZSD_AN_ARGS_RT ZSD_AN_ARGS_RF ZSD_AN_ARGS_RD
-typeset -g ZSD_AN_ARGS_HINT ZSD_AN_ARGS_REF ZSD_AN_ARGS_REDIR
+typeset -g ZSD_AN_ARGS_HINT ZSD_AN_ARGS_REF ZSD_AN_ARGS_REDIR ZSD_AN_ARGS_FORK
 
 # a word after one of these is in command position
 ZSD_AN_ARGS_SEP=( ';' 1 '&&' 1 '||' 1 '|' 1 '|&' 1 '&' 1 '&|' 1 '&!' 1 '(' 1 ')' 1 '{' 1 '}' 1
@@ -39,9 +41,11 @@ ZSD_AN_ARGS_SEP=( ';' 1 '&&' 1 '||' 1 '|' 1 '|&' 1 '&' 1 '&|' 1 '&!' 1 '(' 1 ')'
 ZSD_AN_ARGS_DECL=( local 1 typeset 1 declare 1 readonly 1 private 1 export 1 integer 1 float 1 )
 # for $~NAME, where a backslash before "$" or "{" stays a backslash: brackets instead.
 # HINT matches all lines with a read, a change or an eval, REF all words with a read
-ZSD_AN_ARGS_HINT='*([$]|shift|set|zparseopts|getopts|eval|for|select|argv|ARGC|[0-9](+|)=)*'
+ZSD_AN_ARGS_HINT='*([$]|shift|set|zparseopts|getopts|eval|for|select|argv|ARGC|return|exit|[0-9](+|)=)*'
 ZSD_AN_ARGS_REF='*[$]([0-9@*#=~^+]|argv|ARGC|[{]([(][^)]#[)]|)[#+^=~]#([0-9@*}]|argv|ARGC))*'
-ZSD_AN_ARGS_REDIR='(|[0-9]##|[{][[:IDENT:]]##[}])[<>&][<>&|!-]#'
+ZSD_AN_ARGS_REDIR='(|[0-9]##|[{][[:IDENT:]]##[}])([<>]|[&]>)[<>&|!-]#'
+# what follows a command that runs in another shell
+ZSD_AN_ARGS_FORK='([|]|[|][&]|[&]|[&]!|[&][|])'
 
 # REPLY = $1 with the text that the shell does not expand replaced byte for byte:
 # single-quoted and $'...' text by \x01, a backslash and its character and "$$" by \x02,
@@ -52,7 +56,7 @@ ZSD_AN_ARGS_REDIR='(|[0-9]##|[{][[:IDENT:]]##[}])[<>&][<>&|!-]#'
 # a file needs it
 zsd-an-args-mask() {
     REPLY=$1
-    [[ $1 == *([\'\\]|'$$'|'$('*'#')* ]] || return 0
+    [[ $1 == *([\'\\]|'$$'|'$('*'#'|\"*[{}])* ]] || return 0
     setopt local_options no_multibyte
     local t=$1 c n s out= run
     integer i=1 len=${#1}
@@ -124,6 +128,11 @@ zsd-an-args-mask() {
                     continue
                 elif [[ $c == '`' ]]; then
                     st+=( B ) pc+=( 0 )
+                elif [[ $s == D && $c == [{}] ]]; then
+                    # no brace of the expansion around it: ${5:-"}"}
+                    out+=$'\x02'
+                    (( i++ ))
+                    continue
                 elif [[ $s == XD && $c == '{' ]]; then
                     (( pc[-1]++ ))
                 elif [[ $s == XD && $c == '}' ]]; then
@@ -216,9 +225,10 @@ zsd-an-args-refs() {
             (\#*)
                 name='#'
                 ;;
-            ((#b)(argv|ARGC)(\[[^\]]#\]|)([^[:IDENT:]]*|))
-                name=$match[1] e=$(( ${#match[1]} + ${#match[2]} ))
-                [[ $name == argv && -z $match[2] ]] && form=plain
+            ((#b)([=~^+]#)(argv|ARGC)(\[[^\]]#\]|)([^[:IDENT:]]*|))
+                name=$match[2] e=$(( ${#match[1]} + ${#match[2]} + ${#match[3]} ))
+                [[ $name == argv && -z $match[1]$match[3] ]] && form=plain
+                [[ $match[1] == *+* ]] && form=part
                 ;;
             (\{*)
                 # the matching brace: the lexer counts plain braces as well
@@ -243,7 +253,8 @@ zsd-an-args-refs() {
                 elif [[ $pre == *\# && -z $h ]]; then
                     name='#'
                 fi
-                if [[ $pre == *\# && $name == ([@*]|argv) ]]; then
+                # "${#@:#-*}" and "${#argv[1]}" look at the arguments
+                if [[ $pre == *\# && $name == ([@*]|argv) && -z $tail$flags ]]; then
                     name='#'
                 elif [[ $tail == (#b)(:-|-|:=|=|::=)* ]]; then
                     ol=${#match[1]}
@@ -314,10 +325,73 @@ zsd-an-args-join() {
     done
 }
 
+# REPLY = the join of $1 and $2, each "-" (no way) or "+" and a state. Changes the state
+zsd-an-args-or() {
+    if [[ $1 == - || $2 == - || $1 == "$2" ]]; then
+        REPLY=${${1:#-}:-$2}
+        return
+    fi
+    zsd-an-args-load "${1[2,-1]}"
+    zsd-an-args-join "${2[2,-1]}"
+    zsd-an-args-save
+    REPLY=+$REPLY
+}
+
+# A command of the line ends before the separator $1, "" at the line end. ran = the state before
+# it. on, off, miss = the states when the list up to it is true, false, or its shift fails
+zsd-an-args-end() {
+    local now
+    integer j
+    if [[ $1 == $~ZSD_AN_ARGS_FORK ]]; then
+        # another shell ran it
+        zsd-an-args-load "$ran"
+        return
+    fi
+    zsd-an-args-save
+    now=+$REPLY
+    if [[ $cmd == (return|exit) ]]; then
+        now=-
+        for (( j = ${#br}; j >= 1; j-- )); do
+            [[ $bk[j] == subsh ]] && break
+            zsd-an-args-or "$br[j]" "+$ran"
+            br[j]=$REPLY
+        done
+    fi
+    # "shift && a || b": b also runs when the shift fails
+    [[ $op == '&&' ]] || miss=-
+    if [[ $now != - && $now != "+$ran" ]]; then
+        zsd-an-args-or "$miss" "+$ran"
+        miss=$REPLY
+        [[ $op == '&&' ]] || off=-
+    elif [[ $op == '&&' ]]; then
+        zsd-an-args-or "$off" "$now"
+        off=$REPLY
+    else
+        off=$now
+    fi
+    if [[ $op == '||' ]]; then
+        zsd-an-args-or "$on" "$now"
+        on=$REPLY
+    else
+        on=$now
+    fi
+    op=$1
+    case $op in
+        ('&&') REPLY=$on ;;
+        ('||') zsd-an-args-or "$off" "$miss" ;;
+        (*) zsd-an-args-or "$on" "$off" ;;
+    esac
+    [[ $REPLY == - ]] && REPLY=+$ran
+    zsd-an-args-load "${REPLY[2,-1]}"
+    ran=${REPLY[2,-1]}
+}
+
 # Open a block of the kind $1
 zsd-an-args-open() {
     zsd-an-args-save
-    bk+=( $1 ) bd+=( $depth ) bs+=( "$REPLY" ) bm+=( - ) bx+=( 0 )
+    bk+=( $1 ) bd+=( $depth ) bs+=( "$REPLY" ) bm+=( - ) bx+=( 0 ) bt+=( - ) br+=( - ) bn+=( "$normal" )
+    by+=( "${other:-+$REPLY}" )
+    normal= other=
 }
 
 # A branch of the innermost block ends. The next one starts like the block
@@ -332,7 +406,10 @@ zsd-an-args-branch() {
 
 # The first word of the line starts a branch or ends a block. dead = 1: no way leads on
 zsd-an-args-block() {
-    local first=${toks[1]} fork=${(M)toks[2]:#(\||\|\&|\&|\&\!|\&\|)}
+    local first=${toks[1]} fork
+    integer j=2
+    while [[ ${toks[j]} == $~ZSD_AN_ARGS_REDIR ]]; do (( j += 2 )); done
+    fork=${(M)toks[j]:#$~ZSD_AN_ARGS_FORK}
     case $first in
         ('(')
             [[ ${bk[-1]} == (case|arm) && $n -gt 1 && $depth -eq $(( bd[-1] + 1 )) ]] || return
@@ -340,8 +417,14 @@ zsd-an-args-block() {
                 zsd-an-args-save
                 first=$REPLY
                 zsd-an-args-branch
-                # ";&" and ";|" go on in this arm
-                [[ ${words[c-1]} == *$'\0;'[\&\|] ]] && zsd-an-args-join "$first"
+                # ";&" goes on in this arm, ";|" in any later one
+                [[ ${words[c-1]} == *$'\0;&' ]] && zsd-an-args-join "$first"
+                if [[ ${words[c-1]} == *$'\0;|' ]]; then
+                    zsd-an-args-or "$bt[-1]" "+$first"
+                    bt[-1]=$REPLY
+                    zsd-an-args-load "${bs[-1]}"
+                fi
+                [[ ${bt[-1]} == - ]] || zsd-an-args-join "${bt[-1][2,-1]}"
             fi
             bk[-1]=arm dead=0
             [[ ${toks[2]} == '*' ]] && bx[-1]=1
@@ -373,18 +456,35 @@ zsd-an-args-block() {
             ;;
         (done|'}'|')')
             # what runs in another shell or ends in a return does not reach the next line
-            if [[ $first == ')' || -n $fork || ( $dead -eq 1 && ${bk[-1]} != group ) ]]; then
-                zsd-an-args-load "${bs[-1]}"
+            zsd-an-args-save
+            if [[ $first == ')' || -n $fork ]]; then
+                zsd-an-args-or "${by[-1]}" "+${bs[-1]}"
                 dead=0
-            elif [[ ${bk[-1]} != group ]]; then
-                zsd-an-args-join "${bs[-1]}"
+            elif [[ ${bk[-1]} == group ]]; then
+                REPLY=+$REPLY
+            elif (( dead )); then
+                REPLY=${${by[-1]:#-}:-+${bs[-1]}}
+                dead=0
+            else
+                zsd-an-args-or "${by[-1]}" "+$REPLY"
+            fi
+            zsd-an-args-load "${REPLY[2,-1]}"
+            zsd-an-args-save
+            if [[ ${toks[2]} == always ]]; then
+                # a return inside the block goes on here as well
+                normal=+$REPLY
+                zsd-an-args-or "$normal" "$br[-1]"
+                zsd-an-args-load "${REPLY[2,-1]}"
+            elif [[ -n ${bn[-1]} && $REPLY == "${bs[-1]}" ]]; then
+                # and does not reach the code after the always block
+                zsd-an-args-load "${bn[-1][2,-1]}"
             fi
             ;;
         (*)
             return
             ;;
     esac
-    bk[-1]=() bd[-1]=() bs[-1]=() bm[-1]=() bx[-1]=()
+    bk[-1]=() bd[-1]=() bs[-1]=() bm[-1]=() bx[-1]=() bt[-1]=() br[-1]=() bn[-1]=() by[-1]=()
 }
 
 # reply = name and kind (a: array, s: other) of every parameter that the given logical
@@ -429,11 +529,11 @@ zsd-an-args-decl() {
 # anonymous function is another scope; the words after its closing brace are read here
 zsd-an-args-walk() {
     local key=$1 tok cmd name val asg aval aname skip pk a
-    local -a words hsub toks args opts open match mbegin mend reply chunks bk bd bs bm bx
+    local -a words hsub toks args opts open match mbegin mend reply chunks bk bd bs bm bx bt br bn by
     local -A decl
-    local REPLY line0
+    local REPLY ran on off miss op normal other
     integer c k j i n nc anon=0 cmdpos pat redir pend ph hidden=0 aarr aft depth hdepth loop=0
-    integer dead=0 chain maybe
+    integer dead=0
 
     ZSD_AN_ARGS_F=() ZSD_AN_ARGS_S=()
     zsd-an-chunks "${ZSD_AN_TEXT[$key]}"
@@ -465,18 +565,20 @@ zsd-an-args-walk() {
             zsd-an-args-block
         fi
         if (( ! anon )) && [[ ${words[c]} == $~ZSD_AN_ARGS_HINT || -n ${hsub[c]} ]]; then
-            pat=0 redir=0 pend=0 cmd= skip= aname= chain=0 maybe=0
+            pat=0 redir=0 pend=0 cmd= skip= aname= on=- off=- miss=- op=
             zsd-an-args-save
-            line0=$REPLY
+            ran=$REPLY
             # a line that starts with "(" and goes on is the pattern of a case arm
             if [[ $k -eq 1 && $n -gt 1 && ${toks[1]} == '(' ]]; then
                 pat=1 k=2
             fi
             for (( ; k <= n; k++ )); do
                 tok=${toks[k]} asg=
+                # \shift and 'shift' run the builtin as well
+                (( cmdpos && ! pat && ! redir )) && [[ -z $skip && $tok == *[\\\'\"]* && $tok != *[\$\`=]* ]] && tok=${(Q)tok}
                 # a change counts after the words of its command: they are expanded first
                 if (( pend && k >= pend )); then
-                    [[ $loop -gt 0 && $pk == shift* ]] && ZSD_AN_ARGS_F[loop]=1
+                    [[ $loop -gt 0 && $pk != <->= ]] && ZSD_AN_ARGS_F[loop]=1
                     zsd-an-args-change "$pk"
                     (( ph >= 0 )) && hidden=$ph hdepth=$depth
                     pend=0
@@ -495,8 +597,12 @@ zsd-an-args-walk() {
                         asg=$aname aval=$tok aarr=1 aname=
                     fi
                 elif (( ${+ZSD_AN_ARGS_SEP[$tok]} )); then
+                    if [[ $tok == ('&&'|'||'|$~ZSD_AN_ARGS_FORK) ]]; then
+                        zsd-an-args-end "$tok"
+                    elif [[ $tok == \;* ]]; then
+                        zsd-an-args-end ''
+                    fi
                     cmdpos=1 cmd=
-                    [[ $tok == ('&&'|'||') ]] && chain=1
                 elif (( redir )); then
                     redir=0
                 elif [[ $tok == $~ZSD_AN_ARGS_REDIR ]]; then
@@ -512,7 +618,8 @@ zsd-an-args-walk() {
                         [[ $val == '(' ]] && pend=$(( ${toks[(ib:k:)\)]} + 1 ))
                     fi
                     if [[ $name == <-> ]]; then
-                        if (( cmdpos )) && [[ -z $match[2] ]]; then
+                        # $0 is no argument
+                        if (( cmdpos && 10#$name )) && [[ -z $match[2] ]]; then
                             pend=$(( k + 1 )) ph=-1 pk="$(( 10#$name ))="
                         fi
                     elif [[ $val == '(' ]]; then
@@ -571,11 +678,17 @@ zsd-an-args-walk() {
                                     [[ -n $pk ]] && pend=$j ph=-1
                                     ;;
                                 (set)
+                                    # the flags come first, and one that ends in "o" takes a name
+                                    for (( i = 1; i <= ${#args}; i++ )); do
+                                        [[ ${args[i]} == [-+]?* && ${args[i]} != (--|[-+]*A*) ]] || break
+                                        [[ ${args[i]} == *o ]] && (( i++ ))
+                                    done
+                                    a=${args[i]}
                                     # a bare "set --" hides the arguments from a later eval.
                                     # zsh reads "set -" like "set --"
-                                    if [[ $a == (-|--) ]]; then
-                                        pend=$j pk="set $a" ph=$(( ${#args} == 1 ))
-                                    elif (( ${#args} )) && [[ $a != [-+]* ]]; then
+                                    if [[ $a == (-|--|+) ]]; then
+                                        pend=$j pk="set $a" ph=$(( ${#args} == i ))
+                                    elif [[ -n $a && $a != [-+]* ]]; then
                                         pend=$j pk=set ph=0
                                     fi
                                     ;;
@@ -639,10 +752,11 @@ zsd-an-args-walk() {
                             ;;
                     esac
                 fi
-                # arithmetic reads a parameter by its bare name
-                if [[ $tok == *'(('*(ARGC|argv)* ]]; then
-                    [[ $tok == *[^[:IDENT:]\$]ARGC(|[^[:IDENT:]]*) ]] && zsd-an-args-read '#'
-                    [[ $tok == *[^[:IDENT:]\$]argv(|[^[:IDENT:]]*) ]] && zsd-an-args-read @
+                # arithmetic reads a parameter by its bare name, also in let and "[[ ARGC -gt 1 ]]"
+                if [[ $tok == *(ARGC|argv)* ]] && [[ $tok == *'(('* || $cmd == let ||
+                    ( $skip == ']]' && "${toks[k-1]} ${toks[k+1]}" == *-(eq|ne|[lg][te])* ) ]]; then
+                    [[ $tok == (|*[^[:IDENT:]\$])ARGC(|[^[:IDENT:]]*) ]] && zsd-an-args-read '#'
+                    [[ $tok == (|*[^[:IDENT:]\$])argv(|[^[:IDENT:]]*) ]] && zsd-an-args-read @
                 fi
                 [[ $tok == $~ZSD_AN_ARGS_REF ]] || continue
                 zsd-an-args-refs "$tok"
@@ -668,12 +782,16 @@ zsd-an-args-walk() {
                 done
             done
             if (( pend )); then
-                [[ $loop -gt 0 && $pk == shift* ]] && ZSD_AN_ARGS_F[loop]=1
+                [[ $loop -gt 0 && $pk != <->= ]] && ZSD_AN_ARGS_F[loop]=1
                 zsd-an-args-change "$pk"
                 (( ph >= 0 )) && hidden=$ph hdepth=$depth
             fi
-            # a change after "&&" or "||" does not always run
-            (( maybe )) && zsd-an-args-join "$line0"
+            if [[ -n $op && ${toks[-1]} == ('{'|'(') && ${toks[-2]} == $op ]]; then
+                # the list goes on after the block
+                [[ $op == '&&' ]] && other=$off || other=$on
+            else
+                zsd-an-args-end ''
+            fi
             # a here-document with a plain delimiter expands like text in double quotes
             if [[ ${hsub[c]} == $~ZSD_AN_ARGS_REF ]]; then
                 zsd-an-args-refs "\"${hsub[c]//\"/}\""
@@ -708,7 +826,6 @@ zsd-an-args-walk() {
 
 # The change $1 of the argument list takes effect: only the first sure one marks the reads
 zsd-an-args-change() {
-    (( chain )) && maybe=1
     [[ ${ZSD_AN_ARGS_S[chg]} == \=* ]] && return
     if [[ $1 == <->= ]]; then
         [[ ${ZSD_AN_ARGS_S[pch/${1%=}]} == \=* ]] || ZSD_AN_ARGS_S[pch/${1%=}]="=$1"
