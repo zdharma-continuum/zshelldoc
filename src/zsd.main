@@ -3,7 +3,7 @@
 ### Options ###
 
 # "local" outside of a function keeps the value of an exported parameter
-unset -m 'OPT_*' key loc line name tool var file dir fname why
+unset -m 'OPT_*' key loc line name note tool var file dir fname why
 local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_NOANSI OPT_CIGNORE OPT_FPATH OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_BASH OPT_TITLE OPT_HTML OPT_PDF OPT_MAN OPT_VERSION
 local -A opthash
 local -a optspec=( h -help v -verbose q -quiet r -really-quiet n -noansi -cignore: f: -fpath: -synopsis: -blocka: -blockb:
@@ -244,7 +244,23 @@ if [[ -n $OPT_HTML ]]; then
     # safe mode reads the docinfo file only below zsdoc
     command cp -f ${sharedir[docinfo.html]}/docinfo.html zsdoc/data/ || return 1
     html=( -a webfonts! -a toc=left -a sectanchors -a docinfo=shared -a docinfodir=data -D zsdoc/html )
-    $adoc $strict $html -a toclevels=2 zsdoc/zsdoc.adoc && $adoc $strict $html -a toclevels=1 zsdoc/${^valid:t}.adoc || {
+    if (( ${+commands[dot]} )) && print | $adoc -r asciidoctor-diagram -o /dev/null - 2>/dev/null; then
+        dir=$PWD/zsdoc/data/diagrams
+        html+=( -r asciidoctor-diagram -a zsd-dot -a imagesoutdir=$dir -a diagram-cachedir=$dir )
+    elif [[ -z $OPT_QUIET ]]; then
+        print -r -- "Call trees are text. For diagrams, install Graphviz and the gem asciidoctor-diagram."
+    fi
+    local log=zsdoc/data/asciidoctor.log note
+    integer failed
+    {
+        $adoc $strict $html -a toclevels=2 zsdoc/zsdoc.adoc && $adoc $strict $html -a toclevels=1 zsdoc/${^valid:t}.adoc
+    } 2>| $log
+    failed=$?
+    # -v also logs each step of asciidoctor-diagram
+    for note in ${${(f)"$(<$log)"}:#asciidoctor: DEBUG: *}; do
+        print -u2 -r -- $note
+    done
+    (( failed )) && {
         print -u2 -P -- "%F{red}Error:%f asciidoctor reported a problem with the HTML pages, see its messages above."
         return 1
     }

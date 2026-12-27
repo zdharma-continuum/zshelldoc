@@ -1,0 +1,10 @@
+digraph {
+rankdir=LR; bgcolor=transparent; nodesep=0.08; ranksep=0.4
+node [shape=box,style=rounded,fontname=Courier,fontsize=11,height=0.24,fixedsize=true]
+edge [arrowsize=0.6,tailport=e,headport=w]
+"test5" [width=0.66,URL="nested.zsh.html#fn:nested.2e.zsh:test5"]
+"test6" [width=0.66,URL="nested.zsh.html#fn:nested.2e.zsh:test6"]
+"dummy" [width=0.66,URL="nested.zsh.html#fn:nested.2e.zsh:dummy"]
+"test6" -> {"dummy"}
+"test5" -> {"test6"}
+}

@@ -35,6 +35,31 @@ None:: arguments, explicit status, options, callers
 Source:: pass:c[autoload.zsh]:1[[end:autoload.2e.zsh:.body.]]
 --
 
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/autoload.2e.zsh.1.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ af_self
+│  └─ helper
+├─ af_loader
+│  └─ helper
+├─ af_plain
+│  └─ helper
+└─ af_own
+   └─ helper
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
 [[fn:autoload.2e.zsh:helper]]
 == pass:c[helper]
 

@@ -67,6 +67,30 @@ None:: arguments, explicit status, options, callers
 Source:: pass:c[nested.zsh]:4[[end:nested.2e.zsh:test1]]
 --
 
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/nested.2e.zsh.1.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ test2
+│  └─ test3
+│     └─ test4
+│        └─ test5
+│           └─ test6
+│              └─ dummy
+└─ test6, see above
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
 [[fn:nested.2e.zsh:a]]
 == pass:c[a]
 
@@ -98,6 +122,28 @@ None:: arguments, explicit status, options
 Source:: pass:c[nested.zsh]:7[[end:nested.2e.zsh:test2]]
 --
 
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/nested.2e.zsh.2.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ test3
+   └─ test4
+      └─ test5
+         └─ test6
+            └─ dummy
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
 [[fn:nested.2e.zsh:test3]]
 == pass:c[test3]
 
@@ -116,6 +162,27 @@ xref:nested.zsh.adoc#fn:nested.2e.zsh:test2[``pass:c[test2]``]
 None:: arguments, explicit status, options
 Source:: pass:c[nested.zsh]:13[[end:nested.2e.zsh:test3]]
 --
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/nested.2e.zsh.3.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ test4
+   └─ test5
+      └─ test6
+         └─ dummy
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
 
 [[fn:nested.2e.zsh:test4]]
 == pass:c[test4]
@@ -136,6 +203,26 @@ None:: arguments, explicit status, options
 Source:: pass:c[nested.zsh]:15[[end:nested.2e.zsh:test4]]
 --
 
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/nested.2e.zsh.4.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ test5
+   └─ test6
+      └─ dummy
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
 [[fn:nested.2e.zsh:test5]]
 == pass:c[test5]
 
@@ -154,6 +241,25 @@ xref:nested.zsh.adoc#fn:nested.2e.zsh:test4[``pass:c[test4]``]
 None:: arguments, explicit status, options
 Source:: pass:c[nested.zsh]:18[[end:nested.2e.zsh:test5]]
 --
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/nested.2e.zsh.5.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ test6
+   └─ dummy
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
 
 [[fn:nested.2e.zsh:test5sub]]
 == pass:c[test5sub]

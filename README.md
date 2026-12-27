@@ -10,6 +10,7 @@ Each function gets one entry with:
 - `Return`: results such as `REPLY`, output on stdout and exit status
 - `Options`: shell options changed by the function
 - `Calls`: the direct callees in order of first appearance
+- `Call tree`: all calls below the function, when a callee calls something. It is folded
 - `Called by`: the callers, grouped by file
 - `Uses`: features such as `eval`, `read`, `vared`, `shopt`
 - `Hook`: the hook type of a function registered with `add-zsh-hook` (Zsh). `Script body` names the functions without an
@@ -180,6 +181,18 @@ longer than a page.
 
 The HTML pages have a filter for the function names. They follow the dark mode of the system.
 
+The HTML pages draw each call tree with [Graphviz](https://graphviz.org) and
+[Asciidoctor Diagram](https://docs.asciidoctor.org/diagram-extension/latest/). Each function is one box with a link to
+its entry. Install both, for example on macOS:
+
+```sh
+brew install graphviz
+gem install asciidoctor-diagram
+```
+
+Without them, the call trees are text. They are also text where GitHub shows an `.adoc` file. The PDF and the man pages
+leave them out, because they cannot fold a tree.
+
 `--man` builds one man page for each file. Read a page with its path:
 
 ```sh
@@ -224,7 +237,8 @@ the Docker image.
 
 ## Run zsd in Docker
 
-The Docker image contains `zsd`, Zsh 5.9.3, Asciidoctor and Asciidoctor PDF. You need Docker, but no local Zsh or Ruby.
+The Docker image contains `zsd`, Zsh 5.9.3, Asciidoctor, Asciidoctor PDF and Graphviz. You need Docker, but no local Zsh
+or Ruby.
 
 Build the image from a clone of the repository. `make docker` runs `docker build -t zsd .`:
 
@@ -275,7 +289,7 @@ The HTML pages, the man pages and the PDF contain timestamps. The container uses
 option such as `-e TZ=America/Chicago` before the image name.
 
 To get identical files from a local run and a container run, set `SOURCE_DATE_EPOCH` to the same value for both. Use the
-same time zone and the same versions of Zsh, Asciidoctor and Asciidoctor PDF.
+same time zone and the same versions of Zsh, Asciidoctor, Asciidoctor PDF and Graphviz.
 
 ### Permission errors
 

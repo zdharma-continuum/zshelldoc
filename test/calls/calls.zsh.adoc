@@ -601,6 +601,29 @@ None:: header comment, arguments, explicit status, options, callers
 Source:: pass:c[calls.zsh]:119[[end:calls.2e.zsh:t-nested]]
 --
 
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/calls.2e.zsh.1.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ inner1
+│  └─ h1
+├─ h2
+├─ h3
+└─ inner2
+   └─ h4
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
 [[fn:calls.2e.zsh:inner1]]
 == pass:c[inner1]
 

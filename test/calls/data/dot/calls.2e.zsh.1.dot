@@ -1,0 +1,15 @@
+digraph {
+rankdir=LR; bgcolor=transparent; nodesep=0.08; ranksep=0.4
+node [shape=box,style=rounded,fontname=Courier,fontsize=11,height=0.24,fixedsize=true]
+edge [arrowsize=0.6,tailport=e,headport=w]
+"t-nested" [width=0.94,URL="calls.zsh.html#fn:calls.2e.zsh:t-nested"]
+"inner1" [width=0.75,URL="calls.zsh.html#fn:calls.2e.zsh:inner1"]
+"h1" [width=0.38,URL="calls.zsh.html#fn:calls.2e.zsh:h1"]
+"h2" [width=0.38,URL="calls.zsh.html#fn:calls.2e.zsh:h2"]
+"h3" [width=0.38,URL="calls.zsh.html#fn:calls.2e.zsh:h3"]
+"inner2" [width=0.75,URL="calls.zsh.html#fn:calls.2e.zsh:inner2"]
+"h4" [width=0.38,URL="calls.zsh.html#fn:calls.2e.zsh:h4"]
+"inner1" -> {"h1"}
+"inner2" -> {"h4"}
+"t-nested" -> {"inner1" "h2" "h3" "inner2"}
+}

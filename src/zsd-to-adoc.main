@@ -27,7 +27,7 @@ OPT_TITLE=${opthash[--title]:-Code documentation}
 # analysis records, key = "<file>/<id>"; lists hold one item per line
 local -aU ZFILES
 local -A ZFID ZSTATUS ZREASON ZENT
-local -A ZKIND ZNAME ZLINE ZDEFLINES ZDEFPARENTS ZSIG ZDESC ZROWS ZCALLS ZDYN ZUNREAD ZNAMEREF ZDYNREF
+local -A ZKIND ZNAME ZLINE ZDEFLINES ZDEFPARENTS ZSIG ZDESC ZROWS ZCALLS ZDYN ZEDGES ZUNREAD ZNAMEREF ZDYNREF
 # inverse relations, callers in file and source order
 local -A ZBY ZREFBY ZDYNBY
 
@@ -131,6 +131,7 @@ adoc-load() {
             for line in ${(f)ZCALLS[$f/$id]}; do
                 adoc-read $line
                 ZBY[$reply[3]/$reply[4]]+=$f/$id$'\n'
+                ZEDGES[$f/$id]+=$reply[3]/$reply[4]$'\n'
             done
             for line in ${(f)ZNAMEREF[$f/$id]}; do
                 adoc-read $line
@@ -506,6 +507,73 @@ adoc-entry() {
         out="$REPLY (line Unknown)"
     fi
     print -r -- "Source:: ${out}[[end:${ZFID[$f]}:$id]]${nl}--${nl}"
+    adoc-tree $key
+}
+
+# adoc-node KEY: REPLY = the text of the function in the tree of "key" of the caller, and its
+# Graphviz node in "dot". A new function also gets its box with a link to the entry
+adoc-node() {
+    local label=${ZNAME[$1]//[[:cntrl:]]/ } f=${1%%/*} width
+    [[ ${ZKIND[$1]} = body ]] && label='Script body'
+    [[ $f != ${key%%/*} ]] && label+=" ($f)"
+    if (( ! ${+dot[$1]} )); then
+        # two generated functions can have one name
+        REPLY=$label
+        while (( ${+used[$REPLY]} )); do REPLY+="'"; done
+        used[$REPLY]=1
+        dot[$1]="\"${${REPLY//\"/\\\"}//&/&amp;}\""
+        # inches at 11pt: a fixed width gives the same picture with other fonts installed
+        printf -v width '%.2f' $(( ${(m)#REPLY} * 0.092 + 0.2 ))
+        # Graphviz reads escapes in a label, but not in a name
+        [[ $REPLY = *\\* ]] && width+=",label=${dot[$1]//\\(#b)([^\"])/\\\\$match[1]}"
+        nodes+=( "${dot[$1]} [width=$width,URL=\"${f// /%20}.html#fn:${ZFID[$f]}:${1#*/}\"]" )
+    fi
+    REPLY=$label
+}
+
+# adoc-branch KEY INDENT: adds the calls below KEY to "tree", "nodes" and "edges" of the caller
+adoc-branch() {
+    local t mark pad
+    local -a subs=( ${(f)ZEDGES[$1]} ) to
+    integer i old
+    for (( i = 1; i <= $#subs; i++ )); do
+        t=$subs[i] old=${+dot[$subs[i]]}
+        (( i == $#subs )) && mark='└─ ' pad='   ' || mark='├─ ' pad='│  '
+        adoc-node $t
+        to+=( $dot[$t] )
+        if (( old )); then
+            tree+=( "$2$mark$REPLY${ZEDGES[$t]:+, see above}" )
+        else
+            tree+=( "$2$mark$REPLY" )
+            adoc-branch $t "$2$pad"
+        fi
+    done
+    (( $#to )) && edges+=( "$dot[$1] -> {$to}" )
+    return 0
+}
+
+# adoc-tree KEY: the calls below a function, when one of its callees calls something.
+# each function shows its calls once, the full tree of one zinit function has 1391 lines
+adoc-tree() {
+    local key=$1 t file
+    local -A dot used
+    local -a tree nodes edges
+    for t in ${(f)ZEDGES[$key]}; do
+        [[ $t != $key && -n ${ZEDGES[$t]} ]] && break
+        t=
+    done
+    [[ -n $t ]] || return 0
+    adoc-node $key
+    adoc-branch $key ''
+    file=data/dot/${ZFID[${key%%/*}]}.$(( ++ntrees )).dot
+    print -rl -- 'digraph {' 'rankdir=LR; bgcolor=transparent; nodesep=0.08; ranksep=0.4' \
+        'node [shape=box,style=rounded,fontname=Courier,fontsize=11,height=0.24,fixedsize=true]' \
+        'edge [arrowsize=0.6,tailport=e,headport=w]' $nodes $edges '}' >| zsdoc/$file || return 1
+    # a PDF and a man page cannot fold the tree
+    print -rl -- 'ifndef::backend-pdf[]' 'ifndef::backend-manpage[]' '.Call tree' '[%collapsible]' '====' \
+        'ifdef::zsd-dot[]' "graphviz::${file}[format=svg,svg-type=inline]" 'endif::zsd-dot[]' \
+        'ifndef::zsd-dot[]' '[subs=specialchars]' .... $tree .... 'endif::zsd-dot[]' \
+        '====' 'endif::backend-manpage[]' 'endif::backend-pdf[]' ''
 }
 
 # adoc-line KEY -> REPLY: the line cell of an index table
@@ -516,7 +584,7 @@ adoc-line() {
 # adoc-file FILE: the document of one source file
 adoc-file() {
     local name=$1 nl=$'\n' id body_comments body ftxt sum lnk line order=' in source order'
-    integer env_vars_count=0 empty_env_vars_count=0
+    integer env_vars_count=0 empty_env_vars_count=0 ntrees=0
     local -a nones
 
     adoc-txt $name
@@ -749,6 +817,7 @@ done
 (( $#ZFILES )) || return 1
 
 adoc-load || return 1
+command mkdir -p zsdoc/data/dot || return 1
 
 for fname in $ZFILES; do
     [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f zsd-to-adoc processing %B%F{green}${fname//\%/%%}%f%b - (3rd pass)"

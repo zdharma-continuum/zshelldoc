@@ -1,0 +1,12 @@
+digraph {
+rankdir=LR; bgcolor=transparent; nodesep=0.08; ranksep=0.4
+node [shape=box,style=rounded,fontname=Courier,fontsize=11,height=0.24,fixedsize=true]
+edge [arrowsize=0.6,tailport=e,headport=w]
+"Script body" [width=1.21,URL="fallback.bash.html#fn:fallback.2e.bash:.body."]
+"main" [width=0.57,URL="fallback.bash.html#fn:fallback.2e.bash:main"]
+"helper" [width=0.75,URL="fallback.bash.html#fn:fallback.2e.bash:helper"]
+"other" [width=0.66,URL="fallback.bash.html#fn:fallback.2e.bash:other"]
+"other" -> {"helper"}
+"main" -> {"helper" "other"}
+"Script body" -> {"main"}
+}

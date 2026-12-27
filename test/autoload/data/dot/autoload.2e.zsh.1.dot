@@ -1,0 +1,16 @@
+digraph {
+rankdir=LR; bgcolor=transparent; nodesep=0.08; ranksep=0.4
+node [shape=box,style=rounded,fontname=Courier,fontsize=11,height=0.24,fixedsize=true]
+edge [arrowsize=0.6,tailport=e,headport=w]
+"Script body" [width=1.21,URL="autoload.zsh.html#fn:autoload.2e.zsh:.body."]
+"af_self" [width=0.84,URL="autoload.zsh.html#fn:autoload.2e.zsh:af.5f.self"]
+"helper" [width=0.75,URL="autoload.zsh.html#fn:autoload.2e.zsh:helper"]
+"af_loader" [width=1.03,URL="autoload.zsh.html#fn:autoload.2e.zsh:af.5f.loader"]
+"af_plain" [width=0.94,URL="autoload.zsh.html#fn:autoload.2e.zsh:af.5f.plain"]
+"af_own" [width=0.75,URL="autoload.zsh.html#fn:autoload.2e.zsh:af.5f.own"]
+"af_self" -> {"helper"}
+"af_loader" -> {"helper"}
+"af_plain" -> {"helper"}
+"af_own" -> {"helper"}
+"Script body" -> {"af_self" "af_loader" "af_plain" "af_own"}
+}

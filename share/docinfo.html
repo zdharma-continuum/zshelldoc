@@ -19,9 +19,21 @@ a code { white-space: nowrap; }  /* no break at hyphens */
 .hdlist td.hdlist1 { width: 7.5em; color: #556; font-weight: 600; }  /* fits "Referenced by" */
 .hdlist td p, .hdlist li p { margin: 0; }
 .hdlist .olist, .hdlist .ulist, .hdlist ol, .hdlist ul { margin-top: 0; margin-bottom: 0; }
-.hdlist, .openblock { margin-bottom: .3em; }
+.hdlist, .openblock, .hdlist > table { margin-bottom: .3em; }
 table.tableblock td, table.tableblock th { padding: .1em .5em; }
 table.tableblock td p { margin: 0; }
+details { margin: 0 0 .5em; }
+details > summary.title { width: max-content; margin: 0; color: #556; font-size: .9em; font-weight: 600; cursor: pointer; }
+details .content > * { margin-bottom: 0; }
+details .literalblock pre { padding: .4em .7em; font-size: .85em; line-height: 1.3; }
+details .imageblock .content { overflow: auto; max-height: 85vh; padding: .3em 0; }
+details svg { max-width: none; }
+details svg a { text-decoration: none; }
+details svg text { fill: currentColor; font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; }
+details svg .node path { stroke: #8a949e; }
+details svg .node a:hover path { stroke: currentColor; }
+details svg .edge path, details svg .edge polygon { stroke: #8a949e; }
+details svg .edge polygon { fill: #8a949e; }
 #toc.toc2 li { line-height: 1.35; }
 #toc.toc2 ul ul { font-size: .9em; }
 @media screen and (min-width: 768px) { #toc.toc2 { width: 22em; } body.toc2 { padding-left: 23em; } }
@@ -43,8 +55,8 @@ table.tableblock td p { margin: 0; }
   h1, h2, h3, #toctitle, #content > h1:first-child:not([class]) { color: #eef1f4; }
   a, a:hover, a:focus { color: #7fb2f0; }
   table.tableblock > .title { color: #e0a08f; }
-  .hdlist td.hdlist1 { color: #a9b4c0; }
-  .openblock .literalblock pre, table thead, #toc.toc2 { background: #1f242a; }
+  .hdlist td.hdlist1, details > summary.title { color: #a9b4c0; }
+  .openblock .literalblock pre, details .literalblock pre, table thead, #toc.toc2 { background: #1f242a; }
   .openblock .literalblock pre, h2, table.tableblock, th.tableblock, td.tableblock, #toc.toc, #toc.toc2, #header > h1:first-child + #toc, #header > h1:only-child, body.toc2 #header > h1:nth-last-child(2), .sect1 + .sect1 { border-color: #39424c; }
 }
 @media print {
