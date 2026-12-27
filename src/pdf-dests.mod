@@ -58,7 +58,8 @@ pdf-dests() {
         if [[ $text == (#b)*/Kids[[:space:]]#'['([^']']#)']'* ]]; then
             for kid in ${(M)${=match[1]}:#<->}; do (( kid )) && walk-names $kid; done
         elif [[ $text == (#b)*/Names[[:space:]]#'['(*)']'* ]]; then
-            arr=$match[1]
+            # an escaped character, as in see\(1\), is no paren of the string
+            arr=${match[1]//\\?/}
             while [[ $arr == (#b)[[:space:]]#'('([^'()\\']#)')'[[:space:]]#(<->)' '<->' R'(*) ]]; do
                 destobj[$match[1]]=$match[2] arr=$match[3]
             done

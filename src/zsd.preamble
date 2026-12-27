@@ -10,7 +10,7 @@ ZSD_DIR="${ZERO%/*}"
 [ "$ZSD_DIR" = "${ZSD_DIR#/}" ] && ZSD_DIR="$PWD/$ZSD_DIR"
 
 [ "x$ZSD_CONFIG" = "x" ] && {
-  if [ -f ${XDG_CONFIG_HOME:-$HOME/.config}/zshelldoc/zsd.config ]; then
+  if [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/zshelldoc/zsd.config" ]; then
     ZSD_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/zshelldoc/zsd.config"
   elif [ -f "${ZSD_DIR}/zsd.config" ]; then
     ZSD_CONFIG="${ZSD_DIR}/zsd.config"
@@ -31,19 +31,22 @@ ZSD_DIR="${ZERO%/*}"
     [ -f "$ZSD_CONFIG" ] && . "$ZSD_CONFIG"
   }
 } || {
+  # "." looks up a name without a slash in PATH
+  case "$ZSD_CONFIG" in
+    */*) ;;
+    *) ZSD_CONFIG="./$ZSD_CONFIG" ;;
+  esac
   [ -f "$ZSD_CONFIG" ] && . "$ZSD_CONFIG"
 }
 
 [ -z $zsh_control_bin ] && zsh_control_bin="zsh"
 
 if [ -z $ZSH_VERSION ]; then
-  args="\"$0\""
-  for arg; do
-    args="$args \"$arg\""
-  done
-  exec /usr/bin/env "${zsh_control_bin}" -f -c "source ${args}"
+  exec /usr/bin/env "${zsh_control_bin}" -f -c 'source "$0" "$@"' "$0" "$@"
 fi
 
+# not the options of ~/.zshenv: with prompt_subst, print -P runs code in a file name
+emulate -R zsh
 
 local -A colors fg bg fg_bold bg_bold
 autoload colors

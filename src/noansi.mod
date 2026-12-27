@@ -5,7 +5,7 @@ zsd-noansi() {
     print() {
         setopt local_options extended_glob
         local -a match mbegin mend
-        [[ $1 = -[^-]#P* || $2 = -[^-]#P* ]] && set -- "${@//(#b)((\%\%)|\%(F\{[^\}]#\}|[fBb]))/$match[2]}"
+        [[ $1 = -[^-]#P* || ( $1 = -[^-]* && $2 = -[^-]#P* ) ]] && set -- "${@//(#b)((\%\%)|\%(F\{[^\}]#\}|[fBb]))/$match[2]}"
         builtin print "$@"
     }
 }
