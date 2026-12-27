@@ -14,6 +14,8 @@ setopt extended_glob no_octal_zeroes no_short_loops null_glob typeset_silent war
 # ZSD_PB_SELECTED_WORD - index in ZSD_PB_WORDS pointing to word activated by cursor position
 # ZSD_PB_LEFT - left part of active word
 # ZSD_PB_RIGHT - right part of active word
+# ZSD_PB_HDOC - text of the here-document of each "<<" word, empty when the delimiter is quoted; array
+# ZSD_PB_OPEN - delimiters of the "<<" words that have no line with the delimiter; array
 #
 
 emulate -LR zsh
@@ -25,67 +27,93 @@ local -a mbegin mend match
 
 local MATCH
 
-local buf=${1:-$BUFFER}
+local -a reply
+local buf=${1-$BUFFER}
 local cursor=${2:-$CURSOR}
 
-# the lexer does not know here-documents: empty their lines, the text is no code
-if [[ $buf = *'<<'* ]]; then
-    local -a lines before tokens
-    local delim op='([0-9]|)(<<|<<-)'
-    integer l k n end
-    lines=("${(@f)buf}")
-    for ((l=1; l<=${#lines}; l++ )); do
-        [[ ${lines[l]} = *'<<'(-|)[[:blank:]]#[^\<[:blank:]]* ]] || continue
-        # a "<<" in a string, a comment or arithmetic adds no "<<" word
-        before=(${(Z+cn+)${(F)lines[1,l-1]}}) tokens=(${(Z+cn+)${(F)lines[1,l]}})
-        n=${#${(M)before:#${~op}}}+1 end=$l
-        for ((k=${tokens[(in:n:)$op]}; k<${#tokens}; k++ )); do
-            [[ ${tokens[k]} = ${~op} ]] || continue
-            delim=${(Q)tokens[k+1]}
-            while (( ++ end <= ${#lines} )); do
-                [[ ${lines[end]} = $delim || ( ${tokens[k]} = *- && ${lines[end]##$'\t'##} = $delim ) ]] && break
-                lines[end]=
-            done
-        done
-        l=$end
-    done
-    buf=${(F)lines}
-fi
-
-ZSD_PB_WORDS=(${(Z+cn+)buf})
+zsd-lex "$buf"
+local -a words=("${(@)reply}")
+ZSD_PB_WORDS=()
 ZSD_PB_SPACES=()
 ZSD_PB_WORDS_BEGINNINGS=()
+ZSD_PB_HDOC=()
+ZSD_PB_OPEN=()
 ZSD_PB_SELECTED_WORD=-1
 ZSD_PB_LEFT=""
 ZSD_PB_RIGHT=""
 
-if [[ $buf = ( |$'\t')# ]]; then
-    ZSD_PB_WORDS=()
-    integer nwords=0
-else
-    integer nwords=${#ZSD_PB_WORDS}
-fi
-
-local i word wordlen tword
-integer char_count=0
+local i word wordlen tword delim
+# "local x=( ... )" is one word for the lexer: a quote in a comment there opens a string
+local array='[[:IDENT:]]##(|+)=\((|*[[:space:]\(])\#[^'$'\n'']#["`()'\'']*'
+integer char_count=0 k=1
 # every cut below copies buf: add one line of the text at a time
-local space
+local space left line
 local -a rest
-integer next=1
+integer next=1 len end last hdoc_end=0
 rest=("${(@f)buf}")
 rest[1,-2]=("${(@)^rest[1,-2]}"$'\n')
 buf=
 
-for ((i=1; i<=nwords; i++ )); do
-    ZSD_PB_WORDS[i]=${ZSD_PB_WORDS[i]%% ##}
-    word=${ZSD_PB_WORDS[i]}
+for ((i=1; ; i++ )); do
+    word=${words[k]} space=
+    while true; do
+        # not [:space:]: a carriage return is part of a word
+        buf=${buf##(#m)[$' \t\n']#}
+        space+=$MATCH
+        if [[ -z $buf && $next -le ${#rest} ]]; then
+            buf=${rest[next++]}
+        elif [[ $buf = \\$'\n'* ]]; then
+            space+=${buf[1,2]} buf=${buf[3,-1]}
+        else
+            break
+        fi
+    done
+    if [[ $buf = \#* && $word != \#* ]]; then
+        # zsd-lex drops the comments
+        word=${buf%%$'\n'*}
+    elif (( k ++ > ${#words} )); then
+        break
+    elif [[ $word = \([^\(\)]* && -n $space && ${ZSD_PB_WORDS[i-1]} = ")" ]]; then
+        # behind a case pattern the lexer reads "( cmd )" as a glob
+        zsd-lex "${buf[2,-1]}${(j::)rest[next,-1]}"
+        words[k,-1]=("${(@)reply}")
+        word="("
+    elif [[ $word = $~array ]]; then
+        # without "local" in front, the lexer reads an array
+        zsd-lex "$buf${(j::)rest[next,-1]}"
+        words[k-1,-1]=("${(@)reply}")
+        word=${words[k-1]}
+    elif [[ $word = ([0-9]|)("<<"|"<<-") && $k -le ${#words} ]]; then
+        # the lexer does not know here-documents: empty their lines, the text is no code
+        delim=${(Q)words[k]}
+        # the text starts after the last line of the command and after the text of an earlier "<<"
+        for ((end=next-1; end<${#rest}; end++ )); do [[ ${rest[end]} = *\\$'\n' ]] || break; done
+        (( end < hdoc_end )) && end=$hdoc_end
+        for ((last=end+1; last<=${#rest}; last++ )); do
+            line=${rest[last]%$'\n'}
+            [[ $line = $delim || ( $word = *- && ${line##$'\t'##} = $delim ) ]] && break
+        done
+        if (( last > ${#rest} )); then
+            # bash writes a[1<<2]=x
+            ZSD_PB_HDOC+=("") ZSD_PB_OPEN+=("$delim")
+        else
+            [[ ${words[k]} = $delim ]] && ZSD_PB_HDOC+=("${(j::)rest[end+1,last-1]}") || ZSD_PB_HDOC+=("")
+            hdoc_end=$last
+            while (( ++ end < last )); do rest[end]=$'\n'; done
+            zsd-lex "$buf${(j::)rest[next,-1]}"
+            words[k-1,-1]=("${(@)reply}")
+        fi
+    fi
+    # not on every word: a long one costs time
+    [[ $word = *" " ]] && word=${word%% ##}
+    ZSD_PB_WORDS[i]=$word
     wordlen=${#word}
-    buf=${buf##(#m)[^$word[1]]#}
-    space=$MATCH
-    while [[ -z $buf && $next -le ${#rest} ]]; do
-        buf=${rest[next++]}
+    # the lexer writes "&>>" as ">>&"
+    while [[ ${buf[1]} != ${word[1]} ]]; do
         buf=${buf##(#m)[^$word[1]]#}
         space+=$MATCH
+        [[ -z $buf && $next -le ${#rest} ]] || break
+        buf=${rest[next++]}
     done
     while [[ ${#buf} -lt $wordlen && $next -le ${#rest} ]]; do
         buf+=${rest[next++]}
@@ -100,14 +128,36 @@ for ((i=1; i<=nwords; i++ )); do
         return 1
     }
 
-    buf=${buf[wordlen+1,-1]}
+    len=$wordlen
+    if [[ $tword != $word && $buf = *\\$'\n'* ]]; then
+        # the lexer drops a backslash-newline inside a word: its text is longer
+        left=$word len=0
+        while [[ -n $left ]]; do
+            [[ $len -lt ${#buf} || $next -gt ${#rest} ]] || buf+=${rest[next++]}
+            line=${${buf[len+1,-1]}%%$'\n'*}
+            if [[ $left = $line$'\n'* ]]; then
+                left=${left#$line$'\n'}
+                len+=${#line}+1
+            elif [[ $line = *\\ && $left = ${line%\\}?* ]]; then
+                left=${left#${line%\\}}
+                len+=${#line}+1
+            elif [[ $line = $left* ]]; then
+                len+=${#left}
+                left=
+            else
+                len=$wordlen
+                break
+            fi
+        done
+    fi
+    buf=${buf[len+1,-1]}
     [[ $ZSD_PB_SELECTED_WORD -eq -1 && $char_count -gt $cursor ]] && ZSD_PB_SELECTED_WORD=$(( i-1 ))
 
-    char_count=char_count+${#word}
+    char_count=char_count+len
     [[ $ZSD_PB_SELECTED_WORD -eq -1 && $char_count -ge $cursor ]] && ZSD_PB_SELECTED_WORD=$i
 done
 
-buf+=${(j::)rest[next,-1]}
+buf=$space$buf${(j::)rest[next,-1]}
 char_count=char_count+${#buf}
 ZSD_PB_SPACES[i]=$buf
 
