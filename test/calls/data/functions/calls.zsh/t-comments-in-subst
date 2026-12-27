@@ -1,0 +1,7 @@
+local x=$(
+    # 1) it's the first step
+    for i in a; do h1; done # all of "them
+    h2 | # ( a )* ; b
+        h3
+)
+h4

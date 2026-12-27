@@ -1,0 +1,3 @@
+s_inner() { export S_INNER=1; eval "$1" }
+function { setopt nullglob }
+print $S_BODY

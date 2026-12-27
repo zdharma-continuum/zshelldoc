@@ -1,5 +1,5 @@
 file fields.zsh parser ''
-entity .body. body fields.zsh 1 150
+entity .body. body fields.zsh 1 177
 entity a.5f.names function a_names 15 18
 entity a.5f.list function a_list 20 20
 entity a.5f.shift function a_shift 21 21
@@ -84,12 +84,32 @@ entity o.5f.assoc function o_assoc 134 134
 entity c.5f.box function c_box 138 138
 entity c.5f.rule function c_rule 140 140
 entity s.5f.heredoc function s_heredoc 141 148
+entity a.5f.orelse function a_orelse 153 153
+entity a.5f.fork function a_fork 154 154
+entity a.5f.fall function a_fall 155 155
+entity a.5f.always function a_always 156 156
+entity a.5f.parens function a_parens 157 157
+entity a.5f.setflag function a_setflag 158 158
+entity a.5f.loopset function a_loopset 159 159
+entity a.5f.caret function a_caret 160 160
+entity a.5f.count function a_count 161 161
+entity r.5f.alwaysret function r_alwaysret 163 163
+entity r.5f.fd function r_fd 164 164
+entity r.5f.store function r_store 165 165
+entity r.5f.named function r_named 166 166
+entity r.5f.maybelocal function r_maybelocal 167 167
+entity o.5f.whole function o_whole 168 168
+entity o.5f.early function o_early 169 169
+entity c.5f.first function c_first 172 172
+entity c.5f.second function c_second 172 172
+entity c.5f.behind function c_behind 175 175
+entity c.5f.underscores function c_underscores 177 177
 sig .body. fields.zsh\ \$1\ \"\$@\"
 row .body. Arguments c:\$1
 row .body. Arguments c:\$@
 row .body. Return t:stdout:\ yes
 row .body. Return t:status:\  t:status\ of\ the\ last\ command
-row .body. Notes t:sets:\  c:GLOB t:\ \(associative\) t:,\  c:quoted_opts t:\ \(array\)
+row .body. Notes t:sets:\  c:GLOB t:\ \(associative\) t:,\  c:quoted_opts t:\ \(array\) t:,\  c:C9 t:\ \(scalar\)
 row .body. Options t:set:\  c:extendedglob
 row .body. Options t:scope:\ changes\ stay\ in\ the\ shell\ that\ sources\ the\ file
 nameref .body. fields.zsh c.5f.reads c_reads
@@ -681,3 +701,129 @@ row s.5f.heredoc Arguments t:none
 row s.5f.heredoc Return t:status:\  t:status\ of\ the\ last\ command
 row s.5f.heredoc Notes t:sets:\  c:S_REAL t:\ \(scalar\)
 row s.5f.heredoc Options t:none
+defsite a.5f.orelse 153 153 ''
+sig a.5f.orelse a_orelse\ \$1\ \$2
+desc a.5f.orelse \#\ What\ stands\ behind\ \"\|\|\",\ \"\|\"\ or\ in\ another\ arm\ does\ not\ see\ the\ shift.
+row a.5f.orelse Arguments c:\$1
+row a.5f.orelse Arguments c:\$2
+row a.5f.orelse Return t:stdout:\ yes
+row a.5f.orelse Return t:status:\  t:status\ of\ the\ last\ command
+row a.5f.orelse Options t:none
+defsite a.5f.fork 154 154 ''
+sig a.5f.fork a_fork\ \$1
+row a.5f.fork Arguments c:\$1
+row a.5f.fork Return t:stdout:\ yes
+row a.5f.fork Return t:status:\  t:status\ of\ the\ last\ command
+row a.5f.fork Options t:none
+defsite a.5f.fall 155 155 ''
+sig a.5f.fall a_fall\ \$1\ \$2\ \$3\ ...
+row a.5f.fall Arguments c:\$1
+row a.5f.fall Arguments c:\$3 t:\ \(also\ read\ after\  c:shift t:\)
+row a.5f.fall Return t:stdout:\ yes
+row a.5f.fall Return t:status:\  t:status\ of\ the\ last\ command
+row a.5f.fall Options t:none
+defsite a.5f.always 156 156 ''
+sig a.5f.always a_always\ \$1\ \$2\ ...
+row a.5f.always Arguments c:\$1 t:\ \(also\ read\ after\  c:shift t:\)
+row a.5f.always Arguments c:\$2
+row a.5f.always Return t:stdout:\ yes
+row a.5f.always Return t:status:\  c:1 t:\;\  t:status\ of\ the\ last\ command t:\ when\ no\ return\ runs
+row a.5f.always Options t:none
+defsite a.5f.parens 157 157 ''
+sig a.5f.parens a_parens\ \$1\ ...
+row a.5f.parens Arguments c:\$1 t:\ \(also\ read\ after\  c:shift t:\)
+row a.5f.parens Return t:stdout:\ yes
+row a.5f.parens Return t:status:\  t:status\ of\ the\ last\ command
+row a.5f.parens Options t:none
+defsite a.5f.setflag 158 158 ''
+sig a.5f.setflag a_setflag\ \"\$@\"
+row a.5f.setflag Arguments c:\$1 t:\ \(after\  c:set\ -- t:\)
+row a.5f.setflag Arguments c:\$@
+row a.5f.setflag Return t:stdout:\ yes
+row a.5f.setflag Return t:status:\  t:status\ of\ the\ last\ command
+row a.5f.setflag Options t:set:\  c:errexit
+row a.5f.setflag Options t:scope:\ not\ scoped\ by\ this\ function:\ changes\ stay\ after\ return\ unless\ the\ caller\ has\  c:localoptions t:\ on
+defsite a.5f.loopset 159 159 ''
+sig a.5f.loopset a_loopset\ \$1\ ...
+row a.5f.loopset Arguments c:\$1
+row a.5f.loopset Return t:status:\  t:status\ of\ the\ last\ command
+row a.5f.loopset Options t:none
+defsite a.5f.caret 160 160 ''
+sig a.5f.caret a_caret\ \$1\ \$2\ \$3\ \$4\ \[\$5\]\ \"\$@\"
+row a.5f.caret Arguments c:\$5 t:\ \(default:\  c:\"\}\" t:\)
+row a.5f.caret Arguments c:\$@
+row a.5f.caret Return t:stdout:\ yes
+row a.5f.caret Return t:status:\  t:status\ of\ the\ last\ command
+row a.5f.caret Options t:none
+defsite a.5f.count 161 161 ''
+sig a.5f.count a_count\ \"\$@\"
+row a.5f.count Arguments c:\$@
+row a.5f.count Return t:stdout:\ yes
+row a.5f.count Return t:status:\  t:status\ of\ the\ last\ command
+row a.5f.count Options t:none
+defsite r.5f.alwaysret 163 163 ''
+sig r.5f.alwaysret r_alwaysret
+row r.5f.alwaysret Arguments t:none
+row r.5f.alwaysret Return t:status:\  t:status\ of\ the\ block\ before\  c:always
+row r.5f.alwaysret Options t:none
+defsite r.5f.fd 164 164 ''
+sig r.5f.fd r_fd
+row r.5f.fd Arguments t:none
+row r.5f.fd Return t:stdout:\ yes
+row r.5f.fd Return t:status:\  t:status\ of\ the\ last\ command
+row r.5f.fd Options t:none
+defsite r.5f.store 165 165 ''
+sig r.5f.store r_store
+row r.5f.store Arguments t:none
+row r.5f.store Return t:status:\  t:status\ of\ the\ last\ command
+row r.5f.store Notes t:sets:\  c:R1 t:\ \(array\) t:,\  c:R2 t:\ \(array\) t:,\  c:R3 t:\ \(float\)
+row r.5f.store Options t:none
+defsite r.5f.named 166 166 ''
+sig r.5f.named r_named\ \$1\ \$2
+row r.5f.named Arguments c:\$1
+row r.5f.named Arguments c:\$2
+row r.5f.named Return t:sets\ the\ parameter\ named\ by:\  c:\$1 t:\ \(scalar t:\)
+row r.5f.named Return t:status:\  t:status\ of\ the\ last\ command
+row r.5f.named Options t:none
+defsite r.5f.maybelocal 167 167 ''
+sig r.5f.maybelocal r_maybelocal
+row r.5f.maybelocal Arguments t:none
+row r.5f.maybelocal Return t:stdout:\ Unknown
+row r.5f.maybelocal Return t:status:\  c:rv t:\ \( c:1 t:,\ or\ a\ value\ set\ elsewhere\)
+row r.5f.maybelocal Notes t:why\ stdout\ is\ Unknown:\  t:external\ or\ undefined\ command t::\  c:x
+row r.5f.maybelocal Options t:none
+defsite o.5f.whole 168 168 ''
+sig o.5f.whole o_whole
+row o.5f.whole Arguments t:none
+row o.5f.whole Return t:status:\  t:status\ of\ the\ last\ command
+row o.5f.whole Notes t:sets:\  c:options t:\ \(associative\)
+row o.5f.whole Options t:set:\  c:nullglob
+row o.5f.whole Options t:scope:\ not\ scoped\ by\ this\ function:\ changes\ stay\ after\ return\ unless\ the\ caller\ has\  c:localoptions t:\ on
+defsite o.5f.early 169 169 ''
+sig o.5f.early o_early\ \$1
+row o.5f.early Arguments c:\$1
+row o.5f.early Return t:status:\  c:0 t:\;\  t:status\ of\ the\ last\ command t:\ when\ no\ return\ runs
+row o.5f.early Options t:set:\  c:nullglob t:,\  c:localoptions
+row o.5f.early Options t:scope:\ local\ to\ the\ function\ \( c:setopt\ localoptions t:\) t:.\ An\ earlier\ return\ keeps\ the\ changes
+defsite c.5f.first 172 172 ''
+sig c.5f.first c_first
+desc c.5f.first \#\ The\ comment\ is\ about\ the\ first\ function\ of\ a\ line.
+row c.5f.first Arguments t:none
+row c.5f.first Return t:status:\  t:status\ of\ the\ last\ command
+row c.5f.first Options t:none
+defsite c.5f.second 172 172 ''
+sig c.5f.second c_second
+row c.5f.second Arguments t:none
+row c.5f.second Return t:status:\  t:status\ of\ the\ last\ command
+row c.5f.second Options t:none
+defsite c.5f.behind 175 175 ''
+sig c.5f.behind c_behind
+row c.5f.behind Arguments t:none
+row c.5f.behind Return t:status:\  t:status\ of\ the\ last\ command
+row c.5f.behind Options t:none
+defsite c.5f.underscores 177 177 ''
+sig c.5f.underscores c_underscores
+desc c.5f.underscores \#\ ___name\ starts\ with\ three\ underscores.
+row c.5f.underscores Arguments t:none
+row c.5f.underscores Return t:status:\  t:status\ of\ the\ last\ command
+row c.5f.underscores Options t:none

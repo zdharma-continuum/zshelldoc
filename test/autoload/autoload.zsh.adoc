@@ -126,6 +126,7 @@ Calls::
 Called by::
 pass:c[autoload.zsh]:
 xref:autoload.zsh.adoc#fn:autoload.2e.zsh:.body.[Script body]
+Uses:: ``pass:c[eval]``
 None:: explicit status, options
 Source:: autoload function (loaded from $fpath, not defined in pass:c[autoload.zsh])[[end:autoload.2e.zsh:af.5f.plain]]
 --

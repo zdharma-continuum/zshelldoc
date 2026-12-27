@@ -12,7 +12,7 @@ The fields state what zsh does with this code. Another shell can differ, for exa
 [cols="5,9,>1",options="header"]
 |===
 |Function |Summary |Line
-|xref:fallback.bash.adoc#fn:fallback.2e.bash:.body.[Script body] | |1
+|xref:fallback.bash.adoc#fn:fallback.2e.bash:.body.[Script body] |pass:c[Input of the fallback test.] |1
 |xref:fallback.bash.adoc#fn:fallback.2e.bash:helper[``pass:c[helper]``] |pass:c[Says hello.] |-
 |xref:fallback.bash.adoc#fn:fallback.2e.bash:main[``pass:c[main]``] |pass:c[Runs the cases.] |-
 |xref:fallback.bash.adoc#fn:fallback.2e.bash:other[``pass:c[other]``] |No header comment. |-
@@ -23,6 +23,12 @@ The fields state what zsh does with this code. Another shell can differ, for exa
 
 [%unbreakable]
 --
+pass:c[Input of the fallback test.]
+
+[%hardbreaks]
+pass:c[# Never run: parsed only.]
+pass:c[# zsh does not parse the case arm that ends in ";;&". The golden output is in fallback/.]
+
 [horizontal]
 Arguments::
 pass:c[Unknown (the file does not parse as zsh)]

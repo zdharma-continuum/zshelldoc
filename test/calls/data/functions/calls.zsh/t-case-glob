@@ -1,4 +1,4 @@
 case $1 in
-    ((
-    (
+    ((#i)*.zip) h1 ;;
+    (#i)*.rar) h2 ;;
 esac

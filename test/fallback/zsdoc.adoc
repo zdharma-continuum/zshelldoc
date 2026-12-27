@@ -6,11 +6,14 @@
 |===
 |File |Functions
 |xref:fallback.bash.adoc#file:fallback.2e.bash[pass:c[fallback.bash]] |3
+|xref:shift.bash.adoc#file:shift.2e.bash[pass:c[shift.bash]] |1
 |===
 
 See also the xref:#index:alphabetical[alphabetical index].
 
 include::fallback.bash.adoc[leveloffset=+1]
+
+include::shift.bash.adoc[leveloffset=+1]
 
 [[index:alphabetical]]
 == Alphabetical index
@@ -18,6 +21,7 @@ include::fallback.bash.adoc[leveloffset=+1]
 [cols="5,4,>1",options="header"]
 |===
 |Function |File |Line
+|xref:shift.bash.adoc#fn:shift.2e.bash:hello[``pass:c[hello]``] |pass:c[shift.bash] |-
 |xref:fallback.bash.adoc#fn:fallback.2e.bash:helper[``pass:c[helper]``] |pass:c[fallback.bash] |-
 |xref:fallback.bash.adoc#fn:fallback.2e.bash:main[``pass:c[main]``] |pass:c[fallback.bash] |-
 |xref:fallback.bash.adoc#fn:fallback.2e.bash:other[``pass:c[other]``] |pass:c[fallback.bash] |-

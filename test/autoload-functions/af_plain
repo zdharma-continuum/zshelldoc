@@ -1,1 +1,2 @@
+af_sub() { eval "$1" }
 helper $1

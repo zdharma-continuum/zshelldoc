@@ -448,6 +448,9 @@ scan() {
                 cmd=
                 if (( ${+KEEP[$t]} )); then :
                 elif (( ${+PRE[$t]} )); then pre=$t
+                elif [[ $t == '('*')' && $t != '(('* ]] && wrapped "$t"; then
+                    # after a case pattern the lexer returns a subshell as one word
+                    scan "${t[2,-2]}" "$cur" $pl $(( pc + 1 )) s; cmdpos=0; evaldone=1
                 elif [[ $t == case ]]; then casepending=1; cmdpos=0
                 elif [[ $t == esac ]]; then (( casedepth-- )); cmdpos=0
                 elif [[ $t == function ]]; then fnkw=1; cmdpos=0
@@ -617,8 +620,8 @@ check-a() {
         fi
         # the Source value is "<file>:<line>", with "(<n> definitions, lines a, b, c)" for several sites
         src=${E_SRC[$e]}
-        if [[ $src == (#b)[^[:blank:]]##:(<->)(|[[:blank:]]*) ]]; then
-            line=$match[1]; lines=${DEFLINES[$key]}
+        if [[ $src == (#b)(|pass:c\[)${E_FILE[$e]}(|\]):(<->)(|[[:blank:]]*) ]]; then
+            line=$match[3]; lines=${DEFLINES[$key]}
             (( line == ${lines%% *} )) || fail a "$key: the entry states line $line, the first definition is at line ${lines%% *}"
             if [[ $src == (#b)*'('(<->)' definitions, lines '([0-9, ]##)')'* ]]; then
                 [[ ${match[2]//,/} == $lines && $match[1] == ${DEFN[$key]} ]] || fail a "$key: the entry states $match[1] definitions at lines ${match[2]}, the source has ${DEFN[$key]} at lines ${lines// /, }"

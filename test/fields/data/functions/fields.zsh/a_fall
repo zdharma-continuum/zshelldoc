@@ -1,0 +1,1 @@
+case $1 in (-q) shift ;| (-v) : ;; (*) print $3 ;; esac

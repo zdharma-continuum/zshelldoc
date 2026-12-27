@@ -1,0 +1,1 @@
+local s_shell=1; print $s_shell $S_SLASH

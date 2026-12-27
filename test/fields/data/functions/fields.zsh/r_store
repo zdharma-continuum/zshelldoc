@@ -1,0 +1,1 @@
+set -A R1 a b; read -rAd: R2; (( R3 = 1.5 ))

@@ -1,0 +1,7 @@
+# ------------------------------------------------------------------
+# Word scanner test
+# ------------------------------------------------------------------
+# Input for Uses, Exports, Environment and Hook. Never run: parsed only.
+# The golden output is in scan/.
+#
+# synopsis {{{scan.zsh}}}

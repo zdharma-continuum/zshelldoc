@@ -148,3 +148,30 @@ END
 }
 'builtin' 'local' '-a' 'quoted_opts'
 quoted_opts=( a )
+
+# What stands behind "||", "|" or in another arm does not see the shift.
+a_orelse() { [[ -n $2 ]] && shift || print "only $1" }
+a_fork() { { shift } 2>/dev/null | cat; print $1 }
+a_fall() { case $1 in (-q) shift ;| (-v) : ;; (*) print $3 ;; esac }
+a_always() { { [[ -n $2 ]] || return 1; shift } always { print $1 } }
+a_parens() { case $1 in ((-q|--quiet)) { shift } ;; esac; print $1 }
+a_setflag() { set -e -- "${@:2}"; print $1 }
+a_loopset() { while [[ -n $1 ]]; do argv[1]=(); done }
+a_caret() { print $^argv.txt ${5:-"}"} }
+a_count() { print ${#@:#-*} }
+
+r_alwaysret() { { true } always { return 3 } }
+r_fd() { { print -u3 x } 3>&1 }
+r_store() { set -A R1 a b; read -rAd: R2; (( R3 = 1.5 )) }
+r_named() { typeset -g $1=$2 }
+r_maybelocal() { if x; then local rv=1; fi; return $rv }
+o_whole() { options=( nullglob on ) }
+o_early() { setopt nullglob; [[ -n $1 ]] || return 0; setopt localoptions }
+
+# The comment is about the first function of a line.
+c_first() { :; }; c_second() { :; }
+C9=1 # a comment behind code
+
+c_behind() { :; }
+# ___name starts with three underscores.
+c_underscores() { :; }

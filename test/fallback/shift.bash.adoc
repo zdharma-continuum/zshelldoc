@@ -1,0 +1,57 @@
+[[file:shift.2e.bash]]
+= pass:c[shift.bash]
+:table-caption!:
+
+Documentation automatically generated with `zshelldoc'
+
+This file does not parse as zsh: pass:c[here-document without a last line 2\]=x]. Facts that need the parser print Unknown.
+
+The fields state what zsh does with this code. Another shell can differ, for example in option scope and pipelines.
+
+.Functions of pass:c[shift.bash]
+[cols="5,9,>1",options="header"]
+|===
+|Function |Summary |Line
+|xref:shift.bash.adoc#fn:shift.2e.bash:.body.[Script body] | |1
+|xref:shift.bash.adoc#fn:shift.2e.bash:hello[``pass:c[hello]``] |pass:c[Says hello.] |-
+|===
+
+[[fn:shift.2e.bash:.body.]]
+== Script body
+
+[%unbreakable]
+--
+[horizontal]
+Arguments::
+pass:c[Unknown (the file does not parse as zsh)]
+Return::
+pass:c[Unknown (the file does not parse as zsh)]
+Options::
+pass:c[Unknown (the file does not parse as zsh)]
+Calls::
+. xref:shift.bash.adoc#fn:shift.2e.bash:hello[``pass:c[hello]``]
+None:: callers
+Source:: pass:c[shift.bash]:1[[end:shift.2e.bash:.body.]]
+--
+
+[[fn:shift.2e.bash:hello]]
+== pass:c[hello]
+
+[%unbreakable]
+--
+pass:c[Says hello.]
+
+[horizontal]
+Arguments::
+pass:c[Unknown (the file does not parse as zsh)]
+Return::
+pass:c[Unknown (the file does not parse as zsh)]
+Options::
+pass:c[Unknown (the file does not parse as zsh)]
+Called by::
+pass:c[shift.bash]:
+xref:shift.bash.adoc#fn:shift.2e.bash:.body.[Script body]
+None:: calls
+Source:: pass:c[shift.bash] (line Unknown)[[end:shift.2e.bash:hello]]
+--
+

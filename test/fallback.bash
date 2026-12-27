@@ -17,5 +17,8 @@ helper() {
     echo hi
 }
 
+# A shift in a subscript starts no here-document.
+flags[1<<2]=x
+
 other() { helper; }
 main "$@"

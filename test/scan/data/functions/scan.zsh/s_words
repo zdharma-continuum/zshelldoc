@@ -1,0 +1,9 @@
+local text=$(
+    for text in a b; do print $text; done # it's in both lines
+) list=(
+    a b
+)
+case $1 {
+    (start) export S_WORD=$text ;;
+    (stop) (cd /; eval "$2") ;;
+}
