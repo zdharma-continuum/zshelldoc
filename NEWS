@@ -12,6 +12,7 @@ Unreleased
   index. The new master document zsdoc.adoc ends with an alphabetical index.
 * In a header comment, the first sentence is the summary. A line "$1 - text"
   documents an argument. A line "$REPLY - text" documents a named output.
+* New option --version.
 * New options --html, --pdf and --title. zsd runs asciidoctor and
   asciidoctor-pdf with the theme and the styles in share/.
 * zsd no longer needs the tree program. --bash no longer changes the output.
