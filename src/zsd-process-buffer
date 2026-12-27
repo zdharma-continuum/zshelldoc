@@ -28,6 +28,30 @@ local MATCH
 local buf=${1:-$BUFFER}
 local cursor=${2:-$CURSOR}
 
+# the lexer does not know here-documents: empty their lines, the text is no code
+if [[ $buf = *'<<'* ]]; then
+    local -a lines before tokens
+    local delim op='([0-9]|)(<<|<<-)'
+    integer l k n end
+    lines=("${(@f)buf}")
+    for ((l=1; l<=${#lines}; l++ )); do
+        [[ ${lines[l]} = *'<<'(-|)[[:blank:]]#[^\<[:blank:]]* ]] || continue
+        # a "<<" in a string, a comment or arithmetic adds no "<<" word
+        before=(${(Z+cn+)${(F)lines[1,l-1]}}) tokens=(${(Z+cn+)${(F)lines[1,l]}})
+        n=${#${(M)before:#${~op}}}+1 end=$l
+        for ((k=${tokens[(in:n:)$op]}; k<${#tokens}; k++ )); do
+            [[ ${tokens[k]} = ${~op} ]] || continue
+            delim=${(Q)tokens[k+1]}
+            while (( ++ end <= ${#lines} )); do
+                [[ ${lines[end]} = $delim || ( ${tokens[k]} = *- && ${lines[end]##$'\t'##} = $delim ) ]] && break
+                lines[end]=
+            done
+        done
+        l=$end
+    done
+    buf=${(F)lines}
+fi
+
 ZSD_PB_WORDS=(${(Z+cn+)buf})
 ZSD_PB_SPACES=()
 ZSD_PB_WORDS_BEGINNINGS=()
@@ -44,15 +68,31 @@ fi
 
 local i word wordlen tword
 integer char_count=0
+# every cut below copies buf: add one line of the text at a time
+local space
+local -a rest
+integer next=1
+rest=("${(@f)buf}")
+rest[1,-2]=("${(@)^rest[1,-2]}"$'\n')
+buf=
 
 for ((i=1; i<=nwords; i++ )); do
     ZSD_PB_WORDS[i]=${ZSD_PB_WORDS[i]%% ##}
     word=${ZSD_PB_WORDS[i]}
     wordlen=${#word}
     buf=${buf##(#m)[^$word[1]]#}
-    char_count=char_count+${#MATCH}
+    space=$MATCH
+    while [[ -z $buf && $next -le ${#rest} ]]; do
+        buf=${rest[next++]}
+        buf=${buf##(#m)[^$word[1]]#}
+        space+=$MATCH
+    done
+    while [[ ${#buf} -lt $wordlen && $next -le ${#rest} ]]; do
+        buf+=${rest[next++]}
+    done
+    char_count=char_count+${#space}
     ZSD_PB_WORDS_BEGINNINGS[i]=$(( char_count + 1 ))
-    ZSD_PB_SPACES[i]=$MATCH
+    ZSD_PB_SPACES[i]=$space
     tword=${buf[1,wordlen]}
 
     [[ $tword != $word && ${#word} != ${#tword} ]] && {
@@ -67,6 +107,7 @@ for ((i=1; i<=nwords; i++ )); do
     [[ $ZSD_PB_SELECTED_WORD -eq -1 && $char_count -ge $cursor ]] && ZSD_PB_SELECTED_WORD=$i
 done
 
+buf+=${(j::)rest[next,-1]}
 char_count=char_count+${#buf}
 ZSD_PB_SPACES[i]=$buf
 
