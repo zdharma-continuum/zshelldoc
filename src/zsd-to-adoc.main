@@ -60,7 +60,7 @@ adoc-txt() {
     done
     s=${s//\]/\\]}
     # in a link label "[...]++x++" is a passthrough with attributes
-    s=${s//(#b)\\\]([+\$])/\\]]pass:c[$match[1]}
+    s=${s//(#b)\\\](\\#[+\$])/\\]]pass:c[$match[1]}
     # the parser reads "[[id" and "anchor:id[" as an anchor before the passthrough counts
     s=${s//(#b)((#s)|\[)\[([[:alpha:]_:])/$match[1][]pass:c[$match[2]}
     s=${s//anchor:/anchor]pass:c[:}
@@ -99,6 +99,9 @@ adoc-load() {
     local -a w
     for f in $ZFILES; do
         adoc-enc $f
+        # "readlink:f[" in the target of a link is a link macro: encode the last letter as well
+        [[ $REPLY = *(link|mailto|image|icon|anchor|pass|stem|math|menu) ]] &&
+            printf -v REPLY '%s.%x.' ${REPLY%?} "'$REPLY[-1]"
         ZFID[$f]=$REPLY
         if [[ ! -r zsdoc/data/analysis/$f.rec ]]; then
             print -u2 -r -- "zsd-to-adoc: no analysis records for $f (zsdoc/data/analysis/$f.rec), run zsd-analyze first"
@@ -151,10 +154,15 @@ adoc-summary() {
     for raw in "${(@f)ZDESC[$key]}"; do
         raw=${raw##[[:blank:]]##}
         text=${${raw##[#]##}# }
-        # rules and boxes: "# -----", "# --- title ---", "# title   #"
+        # rules and boxes: "# -----", "# --- title ---", "# title   #". "___name" is text
         t=${${text%%[[:blank:]]##}%%[[:blank:]]##\##}
-        t=${${t%%([-=#*~_](#c3,))}%%[[:blank:]]##}
-        [[ $t = [[:blank:]]#[-=#*~_](#c3,)* ]] && t=${${t##[[:blank:]]#[-=#*~_]##}##[[:blank:]]##}
+        if [[ $t = [[:blank:]]#[-=#*~_](#c3,)* && $t != [[:blank:]]#[*_]##[^-=#*~_[:blank:]]* ]]; then
+            t=${${t##[[:blank:]]#[-=#*~_]##}##[[:blank:]]##}
+            t=${${t%%([-=#*~_](#c3,))}%%[[:blank:]]##}
+        elif [[ $t != *[^-=#*~_[:blank:]][*_]## ]]; then
+            # three can be text: "the separator is ---"
+            t=${${t%%([-=#*~_](#c4,))}%%[[:blank:]]##}
+        fi
         if [[ $t != ${text%%[[:blank:]]##} ]]; then
             if [[ $t != *[^[:blank:]]* ]]; then
                 # a line of the frame has no text, and ends what stands above it
@@ -294,6 +302,22 @@ adoc-hook() {
     done
 }
 
+# adoc-hooks FILE: the Hook field of a script body, the registered functions that have no entry
+adoc-hooks() {
+    local h g out
+    for h in zsdoc/data/hooks/$1/**/*(DN.); do
+        adoc-enc ${h#zsdoc/data/hooks/$1/}
+        for g in $ZFILES; do
+            (( ${+ZKIND[$g/$REPLY]} )) && continue 2
+        done
+        adoc-code ${h#zsdoc/data/hooks/$1/}
+        out+="${out:+, }$REPLY"
+        adoc-code "$(<$h)"
+        out+=" ($REPLY)"
+    done
+    [[ -n $out ]] && print -r -- "Hook:: $out"
+}
+
 # adoc-legacy FILE NAME ENV-NAME: the fields from the data of pass 1 and pass 2
 adoc-legacy() {
     local f=$1 item out
@@ -307,8 +331,11 @@ adoc-legacy() {
         done
         print -r -- "Uses:: $out"
     fi
-    adoc-hook $f $2
+    [[ $2 = Script_Body_ ]] && adoc-hooks $f || adoc-hook $f $2
+    # a "~" marks a name that differs from another one only in case
     items=( zsdoc/data/exports/$f/$2/*(DN.:t) )
+    # "f" and "F" can share a directory: then a variable of both is here twice
+    items=( ${(u)items%\~} )
     if (( $#items )); then
         out=
         for item in ${(o)items}; do
@@ -317,20 +344,21 @@ adoc-legacy() {
         done
         print -r -- "Exports:: $out"
     fi
-    # <file of the export>/<exporting function>/<variable>
-    items=( zsdoc/data/env-use/$f/$3/*/*/*(DN) )
-    if (( $#items )); then
-        out=
-        for item in ${(o)items#zsdoc/data/env-use/$f/$3/}; do
-            adoc-code ${item:t}
-            out+="${out:+, }$REPLY"
-            if [[ ${item%%/*} != $f ]]; then
-                adoc-txt ${item%%/*}
-                out+=" ($REPLY)"
-            fi
-        done
-        print -r -- "Environment:: $out"
-    fi
+    # <file of the export>/<exporting function>/<variable>, and a function name can hold a "/"
+    items=( zsdoc/data/env-use/$f/$3/**/*(DN.) )
+    items=( ${(u)items%\~} )
+    out=
+    for item in ${(o)items#zsdoc/data/env-use/$f/$3/}; do
+        # the files of a function "$3/name" are below the same directory
+        (( ${ZFILES[(Ie)${item%%/*}]} )) || continue
+        adoc-code ${${item:t}%\~}
+        out+="${out:+, }$REPLY"
+        if [[ ${item%%/*} != $f ]]; then
+            adoc-txt ${item%%/*}
+            out+=" ($REPLY)"
+        fi
+    done
+    [[ -n $out ]] && print -r -- "Environment:: $out"
 }
 
 # adoc-entry FILE ID: one entry
@@ -503,10 +531,10 @@ adoc-file() {
     if [[ -n $OPT_SYNOPSIS ]]; then
         print -- "$OPT_SYNOPSIS"
     else
-        # without this test, (S) retries a missing block at every character
         body=$body_comments
-        [[ $body_comments = (#i)*synopsis*${OPT_BLOCKA:-\{\{\{}*${OPT_BLOCKB:-\}\}\}}* ]] \
-            && body=${(S)body_comments/(#bi)*synopsis*${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}*/${match[1]}}
+        # without this test, (S) retries a missing block at every character
+        [[ $body_comments = (#i)*synopsis[^$nl]#${OPT_BLOCKA:-\{\{\{}*${OPT_BLOCKB:-\}\}\}}* ]] \
+            && body=${(S)body_comments/(#bi)*synopsis[^$nl]#${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}*/${match[1]}}
         if [[ $body_comments != $body ]]; then
             print -r -- "${match[1]//((#s)|$nl)[[:blank:]]#\#[[:blank:]]#/$nl}"
         else
@@ -528,13 +556,17 @@ adoc-file() {
     # PREPARE ENVIRONMENT VARS DESCRIPTIONS
     local work_comments=$body_comments
     local env_desc=$work_comments
-    [[ $work_comments = (#i)*env-vars*${OPT_BLOCKA:-\{\{\{}*${OPT_BLOCKB:-\}\}\}}* ]] \
-        && env_desc=${(S)work_comments/(#bi)*env-vars*${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}/${match[1]}}
+    [[ $work_comments = (#i)*env-vars[^$nl]#${OPT_BLOCKA:-\{\{\{}*${OPT_BLOCKB:-\}\}\}}* ]] \
+        && env_desc=${(S)work_comments/(#bi)*env-vars[^$nl]#${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}/${match[1]}}
     integer fixed_envs_offset=0
     local -a fixed_env_descs
     while [[ $work_comments != $env_desc ]]; do
         local -a sorted
-        sorted=( "${(@s:->:)match[1]}" )
+        local nul=$'\0'
+        # the first arrow of a line ends the name
+        sorted=( "${(@f)match[1]}" )
+        sorted=( "${(@)sorted/->/$nul}" )
+        sorted=( "${(@ps:\0:)${(F)sorted}}" )
         integer sidx ssize=${#sorted}
         for (( sidx=2; sidx <= ssize; ++ sidx )); do
             if [[ ${sorted[sidx-1]} = (#b)*((#s)|$nl)([^$nl]#)(#e) ]]; then
@@ -557,8 +589,8 @@ adoc-file() {
         fixed_envs_offset=${#fixed_env_descs}
         # any following env-vars section?
         work_comments=$env_desc
-        [[ $work_comments = (#i)*env-vars*${OPT_BLOCKA:-\{\{\{}*${OPT_BLOCKB:-\}\}\}}* ]] \
-            && env_desc=${(S)work_comments/(#bi)*env-vars*${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}(*)/${match[1]}}
+        [[ $work_comments = (#i)*env-vars[^$nl]#${OPT_BLOCKA:-\{\{\{}*${OPT_BLOCKB:-\}\}\}}* ]] \
+            && env_desc=${(S)work_comments/(#bi)*env-vars[^$nl]#${OPT_BLOCKA:-\{\{\{}(*)${OPT_BLOCKB:-\}\}\}}(*)/${match[1]}}
     done
 
     if (( ${#fixed_env_descs} > 0 )); then
@@ -722,7 +754,7 @@ done
 adoc-load || return 1
 
 for fname in $ZFILES; do
-    [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f zsd-to-adoc processing %B%F{green}${fname}%f%b - (3rd pass)"
+    [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f zsd-to-adoc processing %B%F{green}${fname//\%/%%}%f%b - (3rd pass)"
     adoc-file $fname >| zsdoc/$fname.adoc && adoc-utf8 zsdoc/$fname.adoc || return 1
 done
 adoc-master >| zsdoc/zsdoc.adoc && adoc-utf8 zsdoc/zsdoc.adoc || return 1
