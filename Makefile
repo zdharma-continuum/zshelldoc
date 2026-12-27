@@ -43,7 +43,10 @@ uninstall:
 	test -z "$(bindir)" || (cd "$(bindir)" && rm -f $(bin_PROGRAMS))
 	rm -rf $(datadir)/zshelldoc
 
-.PHONY: all install uninstall test clean
+docker:
+	docker build -t zsd .
+
+.PHONY: all install uninstall test clean docker
 # a program cut off by a failed build would count as up to date
 .DELETE_ON_ERROR:
 .NOEXPORT:
