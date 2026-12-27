@@ -2,17 +2,17 @@
 = pass:c[zsh-autosuggestions.zsh]
 :table-caption!:
 
-Documentation automatically generated with `zshelldoc'
 
+ifndef::backend-manpage[]
 .Functions of pass:c[zsh-autosuggestions.zsh] in source order
 [cols="5,9,>1",options="header"]
 |===
 |Function |Summary |Line
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body.[Script body] |pass:c[Fish-like fast/unobtrusive autosuggestions for zsh.] |1
-|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.escape.5f.command[``pass:c[_zsh_autosuggest_escape_command]``] |No header comment. |109
-|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.feature.5f.detect.5f.zpty.5f.returns.5f.fd[``pass:c[_zsh_autosuggest_feature_detect_zpty_returns_fd]``] |No header comment. |120
-|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.incr.5f.bind.5f.count[``pass:c[_zsh_autosuggest_incr_bind_count]``] |No header comment. |139
-|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.get.5f.bind.5f.count[``pass:c[_zsh_autosuggest_get_bind_count]``] |No header comment. |149
+|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.escape.5f.command[``pass:c[_zsh_autosuggest_escape_command]``] | |109
+|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.feature.5f.detect.5f.zpty.5f.returns.5f.fd[``pass:c[_zsh_autosuggest_feature_detect_zpty_returns_fd]``] | |120
+|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.incr.5f.bind.5f.count[``pass:c[_zsh_autosuggest_incr_bind_count]``] | |139
+|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.get.5f.bind.5f.count[``pass:c[_zsh_autosuggest_get_bind_count]``] | |149
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.bind.5f.widget[``pass:c[_zsh_autosuggest_bind_widget]``] |pass:c[Bind a single widget to an autosuggest widget, saving a reference to the original widget] |158
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.bind.5f.widget.gen.1[``pass:c[_zsh_autosuggest_orig_${(q)widget}]``] |Generated at run time by eval inside ``pass:c[_zsh_autosuggest_bind_widget]`` |181
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.bind.5f.widget.gen.2[``pass:c[_zsh_autosuggest_bound_${bind_count}_${(q)widget}]``] |Generated at run time by eval inside ``pass:c[_zsh_autosuggest_bind_widget]`` |200
@@ -35,15 +35,16 @@ Documentation automatically generated with `zshelldoc'
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.strategy.5f.match.5f.prev.5f.cmd[``pass:c[_zsh_autosuggest_strategy_match_prev_cmd]``] |pass:c[Suggests the most recent history item that matches the given prefix and whose preceding history item also matches the most recently executed command.] |531
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.server[``pass:c[_zsh_autosuggest_async_server]``] |pass:c[Zpty process is spawned running this function] |567
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:zshexit[``pass:c[zshexit]``] |pass:c[There is a bug in zpty module (fixed in zsh/master) by which a zpty that exits will kill all zpty processes that were forked before it.] |575
-|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.request[``pass:c[_zsh_autosuggest_async_request]``] |No header comment. |604
+|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.request[``pass:c[_zsh_autosuggest_async_request]``] | |604
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.response[``pass:c[_zsh_autosuggest_async_response]``] |pass:c[Called when new data is ready to be read from the pty First arg will be fd ready for reading Second arg will be passed in case of error] |612
-|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.create[``pass:c[_zsh_autosuggest_async_pty_create]``] |No header comment. |621
-|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.destroy[``pass:c[_zsh_autosuggest_async_pty_destroy]``] |No header comment. |646
-|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.recreate[``pass:c[_zsh_autosuggest_async_pty_recreate]``] |No header comment. |656
-|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.start[``pass:c[_zsh_autosuggest_async_start]``] |No header comment. |661
+|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.create[``pass:c[_zsh_autosuggest_async_pty_create]``] | |621
+|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.destroy[``pass:c[_zsh_autosuggest_async_pty_destroy]``] | |646
+|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.recreate[``pass:c[_zsh_autosuggest_async_pty_recreate]``] | |656
+|xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.start[``pass:c[_zsh_autosuggest_async_start]``] | |661
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.start[``pass:c[_zsh_autosuggest_start]``] |pass:c[Start the autosuggestion widgets] |676
 |xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:add-zsh-hook[``pass:c[add-zsh-hook]``] |pass:c[Add to HOOK the given FUNCTION.] |-
 |===
+endif::[]
 
 [[fn:zsh-autosuggestions.2e.zsh:.body.]]
 == Script body
@@ -62,7 +63,7 @@ pass:c[Copyright (c) 2016-2017 Eric Freese]
 Return::
 pass:c[stdout: Unknown]
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:add-zsh-hook[``pass:c[add-zsh-hook]``] (autoload)
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:add-zsh-hook[``pass:c[add-zsh-hook]``] (autoload)
 Uses:: ``pass:c[add-zsh-hook]``, ``pass:c[autoload]``, ``pass:c[eval]``, ``pass:c[zle]``, ``pass:c[zmodload]``
 Notes::
 pass:c[sets: ]``pass:c[ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE]``pass:c[ (scalar), ]``pass:c[ZSH_AUTOSUGGEST_ORIGINAL_WIDGET_PREFIX]``pass:c[ (scalar), ]``pass:c[ZSH_AUTOSUGGEST_STRATEGY]``pass:c[ (scalar), ]``pass:c[ZSH_AUTOSUGGEST_CLEAR_WIDGETS]``pass:c[ (array), ]``pass:c[ZSH_AUTOSUGGEST_ACCEPT_WIDGETS]``pass:c[ (array), ]``pass:c[ZSH_AUTOSUGGEST_EXECUTE_WIDGETS]``pass:c[ (array), ]``pass:c[ZSH_AUTOSUGGEST_PARTIAL_ACCEPT_WIDGETS]``pass:c[ (array), ]``pass:c[ZSH_AUTOSUGGEST_IGNORE_WIDGETS]``pass:c[ (array), ]``pass:c[ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE]``pass:c[ (scalar), ]``pass:c[ZSH_AUTOSUGGEST_ASYNC_PTY_NAME]``pass:c[ (scalar), ]``pass:c[action]``pass:c[ (scalar)] +
@@ -80,8 +81,6 @@ Source:: pass:c[zsh-autosuggestions.zsh]:1[[end:zsh-autosuggestions.2e.zsh:.body
 _zsh_autosuggest_escape_command $1
 ....
 
-No header comment.
-
 [horizontal]
 Arguments::
 ``pass:c[$1]``
@@ -94,7 +93,7 @@ Called by::
 pass:c[zsh-autosuggestions.zsh]:
 xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.strategy.5f.match.5f.prev.5f.cmd[``pass:c[_zsh_autosuggest_strategy_match_prev_cmd]``]
 Uses:: ``pass:c[setopt]``
-None:: explicit status, calls
+None:: header comment, explicit status, calls
 Source:: pass:c[zsh-autosuggestions.zsh]:109[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.escape.5f.command]]
 --
 
@@ -103,12 +102,6 @@ Source:: pass:c[zsh-autosuggestions.zsh]:109[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_feature_detect_zpty_returns_fd
-....
-
-No header comment.
-
 [horizontal]
 Return::
 pass:c[stdout: Unknown]
@@ -119,7 +112,7 @@ Uses:: ``pass:c[zpty]``
 Notes::
 pass:c[sets: ]``pass:c[_ZSH_AUTOSUGGEST_ZPTY_RETURNS_FD]``pass:c[ (scalar)] +
 pass:c[why stdout is Unknown: builtin that can print: ]``pass:c[zpty]``
-None:: arguments, explicit status, options, calls
+None:: header comment, arguments, explicit status, options, calls
 Source:: pass:c[zsh-autosuggestions.zsh]:120[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.feature.5f.detect.5f.zpty.5f.returns.5f.fd]]
 --
 
@@ -132,8 +125,6 @@ Source:: pass:c[zsh-autosuggestions.zsh]:120[[end:zsh-autosuggestions.2e.zsh:.5f
 _zsh_autosuggest_incr_bind_count $1
 ....
 
-No header comment.
-
 [horizontal]
 Arguments::
 ``pass:c[$1]``
@@ -142,7 +133,7 @@ pass:c[zsh-autosuggestions.zsh]:
 xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.bind.5f.widget[``pass:c[_zsh_autosuggest_bind_widget]``]
 Notes::
 pass:c[sets: ]``pass:c[_ZSH_AUTOSUGGEST_BIND_COUNTS]``pass:c[ (associative), ]``pass:c[bind_count]``pass:c[ (scalar)]
-None:: explicit status, options, calls
+None:: header comment, explicit status, options, calls
 Source:: pass:c[zsh-autosuggestions.zsh]:139[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.incr.5f.bind.5f.count]]
 --
 
@@ -155,8 +146,6 @@ Source:: pass:c[zsh-autosuggestions.zsh]:139[[end:zsh-autosuggestions.2e.zsh:.5f
 _zsh_autosuggest_get_bind_count $1
 ....
 
-No header comment.
-
 [horizontal]
 Arguments::
 ``pass:c[$1]``
@@ -165,7 +154,7 @@ pass:c[zsh-autosuggestions.zsh]:
 xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.bind.5f.widget[``pass:c[_zsh_autosuggest_bind_widget]``]
 Notes::
 pass:c[sets: ]``pass:c[bind_count]``pass:c[ (scalar)]
-None:: explicit status, options, calls
+None:: header comment, explicit status, options, calls
 Source:: pass:c[zsh-autosuggestions.zsh]:149[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.get.5f.bind.5f.count]]
 --
 
@@ -188,8 +177,8 @@ pass:c[Unknown (eval runs a string built at run time)]
 Return::
 pass:c[stdout: Unknown]
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.incr.5f.bind.5f.count[``pass:c[_zsh_autosuggest_incr_bind_count]``]
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.get.5f.bind.5f.count[``pass:c[_zsh_autosuggest_get_bind_count]``]
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.incr.5f.bind.5f.count[``pass:c[_zsh_autosuggest_incr_bind_count]``],
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.get.5f.bind.5f.count[``pass:c[_zsh_autosuggest_get_bind_count]``]
 Called by::
 pass:c[zsh-autosuggestions.zsh]:
 xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.bind.5f.widgets[``pass:c[_zsh_autosuggest_bind_widgets]``]
@@ -206,10 +195,6 @@ Source:: pass:c[zsh-autosuggestions.zsh]:158[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_orig_${(q)widget}
-....
-
 Generated at run time by eval inside ``pass:c[_zsh_autosuggest_bind_widget]``
 
 [horizontal]
@@ -250,17 +235,13 @@ Source:: pass:c[zsh-autosuggestions.zsh]:200[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_bind_widgets
-....
-
 pass:c[Map all configured widgets to the right autosuggest widgets]
 
 [horizontal]
 Return::
 pass:c[stdout: Unknown]
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.bind.5f.widget[``pass:c[_zsh_autosuggest_bind_widget]``]
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.bind.5f.widget[``pass:c[_zsh_autosuggest_bind_widget]``]
 Called by::
 pass:c[zsh-autosuggestions.zsh]:
 xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.start[``pass:c[_zsh_autosuggest_start]``]
@@ -311,10 +292,6 @@ Source:: pass:c[zsh-autosuggestions.zsh]:240[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_highlight_reset
-....
-
 pass:c[If there was a highlight, remove it]
 
 [horizontal]
@@ -332,10 +309,6 @@ Source:: pass:c[zsh-autosuggestions.zsh]:258[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_highlight_apply
-....
-
 pass:c[If there's a suggestion, highlight it]
 
 [horizontal]
@@ -353,17 +326,13 @@ Source:: pass:c[zsh-autosuggestions.zsh]:268[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_disable
-....
-
 pass:c[Disable suggestions]
 
 [horizontal]
 Return::
 pass:c[stdout: Unknown]
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.clear[``pass:c[_zsh_autosuggest_clear]``]
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.clear[``pass:c[_zsh_autosuggest_clear]``]
 Called by::
 pass:c[zsh-autosuggestions.zsh]:
 xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.toggle[``pass:c[_zsh_autosuggest_toggle]``]
@@ -379,17 +348,13 @@ Source:: pass:c[zsh-autosuggestions.zsh]:284[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_enable
-....
-
 pass:c[Enable suggestions]
 
 [horizontal]
 Return::
 pass:c[stdout: Unknown]
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.fetch[``pass:c[_zsh_autosuggest_fetch]``]
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.fetch[``pass:c[_zsh_autosuggest_fetch]``]
 Called by::
 pass:c[zsh-autosuggestions.zsh]:
 xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.toggle[``pass:c[_zsh_autosuggest_toggle]``]
@@ -404,18 +369,14 @@ Source:: pass:c[zsh-autosuggestions.zsh]:290[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_toggle
-....
-
 pass:c[Toggle suggestions (enable/disable)]
 
 [horizontal]
 Return::
 pass:c[stdout: Unknown]
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.enable[``pass:c[_zsh_autosuggest_enable]``]
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.disable[``pass:c[_zsh_autosuggest_disable]``]
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.enable[``pass:c[_zsh_autosuggest_enable]``],
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.disable[``pass:c[_zsh_autosuggest_disable]``]
 Referenced by::
 matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``]
 Notes::
@@ -441,7 +402,7 @@ Arguments::
 Return::
 pass:c[stdout: Unknown]
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``]
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``]
 Called by::
 pass:c[zsh-autosuggestions.zsh]:
 xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.disable[``pass:c[_zsh_autosuggest_disable]``]
@@ -469,8 +430,8 @@ Return::
 pass:c[stdout: Unknown] +
 pass:c[status: ]``pass:c[retval]``pass:c[, status of the preceding command]
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``]
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.fetch[``pass:c[_zsh_autosuggest_fetch]``]
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``],
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.fetch[``pass:c[_zsh_autosuggest_fetch]``]
 Referenced by::
 matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``]
 Notes::
@@ -485,20 +446,14 @@ Source:: pass:c[zsh-autosuggestions.zsh]:316[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_fetch
-....
-
 pass:c[Fetch a new suggestion based on what's currently in the buffer]
 
 [horizontal]
 Return::
 pass:c[stdout: Unknown]
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.request[``pass:c[_zsh_autosuggest_async_request]``]
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.suggest[``pass:c[_zsh_autosuggest_suggest]``]
-
-+
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.request[``pass:c[_zsh_autosuggest_async_request]``],
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.suggest[``pass:c[_zsh_autosuggest_suggest]``] +
 Unknown callee: the command word ``pass:c[_zsh_autosuggest_strategy_$ZSH_AUTOSUGGEST_STRATEGY]`` is computed at run time
 Called by::
 pass:c[zsh-autosuggestions.zsh]:
@@ -551,7 +506,7 @@ Arguments::
 Return::
 pass:c[stdout: Unknown]
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``]
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``]
 Referenced by::
 matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``]
 Notes::
@@ -566,17 +521,13 @@ Source:: pass:c[zsh-autosuggestions.zsh]:393[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_execute
-....
-
 pass:c[Accept the entire suggestion and execute it]
 
 [horizontal]
 Return::
 pass:c[stdout: Unknown]
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``]
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``]
 Referenced by::
 matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``]
 Notes::
@@ -604,7 +555,7 @@ Return::
 pass:c[stdout: Unknown] +
 pass:c[status: ]``pass:c[retval]``
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``]
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.invoke.5f.original.5f.widget[``pass:c[_zsh_autosuggest_invoke_original_widget]``]
 Referenced by::
 matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``]
 Notes::
@@ -632,10 +583,8 @@ Return::
 pass:c[stdout: Unknown] +
 pass:c[status: ]``pass:c[retval]``
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.highlight.5f.reset[``pass:c[_zsh_autosuggest_highlight_reset]``]
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.highlight.5f.apply[``pass:c[_zsh_autosuggest_highlight_apply]``]
-
-+
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.highlight.5f.reset[``pass:c[_zsh_autosuggest_highlight_reset]``],
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.highlight.5f.apply[``pass:c[_zsh_autosuggest_highlight_apply]``] +
 Unknown callee: the command word ``pass:c[_zsh_autosuggest_$action]`` is computed at run time
 Notes::
 pass:c[why stdout is Unknown: run-time command word: ]``pass:c[_zsh_autosuggest_$action]``
@@ -704,7 +653,7 @@ pass:c[`HIST_EXPIRE_DUPS_FIRST`.]
 Arguments::
 ``pass:c[$1]``pass:c[ → ]``pass:c[prefix]``
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.escape.5f.command[``pass:c[_zsh_autosuggest_escape_command]``]
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.escape.5f.command[``pass:c[_zsh_autosuggest_escape_command]``]
 Referenced by::
 matches the run-time command word ``pass:c[_zsh_autosuggest_strategy_$ZSH_AUTOSUGGEST_STRATEGY]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.fetch[``pass:c[_zsh_autosuggest_fetch]``] +
 matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``] +
@@ -750,10 +699,6 @@ Source:: pass:c[zsh-autosuggestions.zsh]:567[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-zshexit
-....
-
 pass:c[There is a bug in zpty module (fixed in zsh/master) by which a zpty that exits will kill all zpty processes that were forked before it.]
 
 [%hardbreaks]
@@ -780,8 +725,6 @@ Source:: pass:c[zsh-autosuggestions.zsh]:575[[end:zsh-autosuggestions.2e.zsh:zsh
 _zsh_autosuggest_async_request $1
 ....
 
-No header comment.
-
 [horizontal]
 Arguments::
 ``pass:c[$1]``
@@ -793,7 +736,7 @@ xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autos
 Uses:: ``pass:c[zpty]``
 Notes::
 pass:c[why stdout is Unknown: builtin that can print: ]``pass:c[zpty]``
-None:: explicit status, options, calls
+None:: header comment, explicit status, options, calls
 Source:: pass:c[zsh-autosuggestions.zsh]:604[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.request]]
 --
 
@@ -802,10 +745,6 @@ Source:: pass:c[zsh-autosuggestions.zsh]:604[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_async_response
-....
-
 pass:c[Called when new data is ready to be read from the pty First arg will be fd ready for reading Second arg will be passed in case of error]
 
 [horizontal]
@@ -829,12 +768,6 @@ Source:: pass:c[zsh-autosuggestions.zsh]:612[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_async_pty_create
-....
-
-No header comment.
-
 [horizontal]
 Return::
 pass:c[stdout: Unknown]
@@ -845,7 +778,7 @@ Uses:: ``pass:c[zle]``, ``pass:c[zpty]``
 Notes::
 pass:c[sets: ]``pass:c[_ZSH_AUTOSUGGEST_PTY_FD]``pass:c[ (scalar)] +
 pass:c[why stdout is Unknown: builtin that can print: ]``pass:c[zpty]``pass:c[, ]``pass:c[zle]``
-None:: arguments, explicit status, options, calls
+None:: header comment, arguments, explicit status, options, calls
 Source:: pass:c[zsh-autosuggestions.zsh]:621[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.create]]
 --
 
@@ -854,18 +787,12 @@ Source:: pass:c[zsh-autosuggestions.zsh]:621[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_async_pty_destroy
-....
-
-No header comment.
-
 [horizontal]
 Called by::
 pass:c[zsh-autosuggestions.zsh]:
 xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.recreate[``pass:c[_zsh_autosuggest_async_pty_recreate]``]
 Uses:: ``pass:c[zle]``, ``pass:c[zpty]``
-None:: arguments, explicit status, options, calls
+None:: header comment, arguments, explicit status, options, calls
 Source:: pass:c[zsh-autosuggestions.zsh]:646[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.destroy]]
 --
 
@@ -874,18 +801,12 @@ Source:: pass:c[zsh-autosuggestions.zsh]:646[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_async_pty_recreate
-....
-
-No header comment.
-
 [horizontal]
 Return::
 pass:c[stdout: Unknown]
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.destroy[``pass:c[_zsh_autosuggest_async_pty_destroy]``]
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.create[``pass:c[_zsh_autosuggest_async_pty_create]``]
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.destroy[``pass:c[_zsh_autosuggest_async_pty_destroy]``],
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.create[``pass:c[_zsh_autosuggest_async_pty_create]``]
 Called by::
 pass:c[zsh-autosuggestions.zsh]:
 xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.start[``pass:c[_zsh_autosuggest_async_start]``]
@@ -894,7 +815,7 @@ passed by name in: xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.z
 Hook:: ``pass:c[precmd]``
 Notes::
 pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_autosuggest_async_pty_create]``
-None:: arguments, explicit status, options
+None:: header comment, arguments, explicit status, options
 Source:: pass:c[zsh-autosuggestions.zsh]:656[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.recreate]]
 --
 
@@ -903,19 +824,13 @@ Source:: pass:c[zsh-autosuggestions.zsh]:656[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_async_start
-....
-
-No header comment.
-
 [horizontal]
 Return::
 pass:c[stdout: Unknown]
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.feature.5f.detect.5f.zpty.5f.returns.5f.fd[``pass:c[_zsh_autosuggest_feature_detect_zpty_returns_fd]``]
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.recreate[``pass:c[_zsh_autosuggest_async_pty_recreate]``]
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:add-zsh-hook[``pass:c[add-zsh-hook]``] (autoload)
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.feature.5f.detect.5f.zpty.5f.returns.5f.fd[``pass:c[_zsh_autosuggest_feature_detect_zpty_returns_fd]``],
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.pty.5f.recreate[``pass:c[_zsh_autosuggest_async_pty_recreate]``],
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:add-zsh-hook[``pass:c[add-zsh-hook]``] (autoload)
 Called by::
 pass:c[zsh-autosuggestions.zsh]:
 xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.start[``pass:c[_zsh_autosuggest_start]``]
@@ -923,7 +838,7 @@ Uses:: ``pass:c[add-zsh-hook]``
 Notes::
 pass:c[sets: ]``pass:c[_ZSH_AUTOSUGGEST_PTY_FD]``pass:c[ (scalar)] +
 pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_autosuggest_feature_detect_zpty_returns_fd]``pass:c[, ]``pass:c[_zsh_autosuggest_async_pty_recreate]``pass:c[, ]``pass:c[add-zsh-hook]``
-None:: arguments, explicit status, options
+None:: header comment, arguments, explicit status, options
 Source:: pass:c[zsh-autosuggestions.zsh]:661[[end:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.start]]
 --
 
@@ -932,19 +847,15 @@ Source:: pass:c[zsh-autosuggestions.zsh]:661[[end:zsh-autosuggestions.2e.zsh:.5f
 
 [%unbreakable]
 --
-....
-_zsh_autosuggest_start
-....
-
 pass:c[Start the autosuggestion widgets]
 
 [horizontal]
 Return::
 pass:c[stdout: Unknown]
 Calls::
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:add-zsh-hook[``pass:c[add-zsh-hook]``] (autoload)
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.bind.5f.widgets[``pass:c[_zsh_autosuggest_bind_widgets]``]
-. xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.start[``pass:c[_zsh_autosuggest_async_start]``]
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:add-zsh-hook[``pass:c[add-zsh-hook]``] (autoload),
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.bind.5f.widgets[``pass:c[_zsh_autosuggest_bind_widgets]``],
+xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.async.5f.start[``pass:c[_zsh_autosuggest_async_start]``]
 Referenced by::
 passed by name in: xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body.[Script body], xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.5f.zsh.5f.autosuggest.5f.start[``pass:c[_zsh_autosuggest_start]``] +
 matches the run-time command word ``pass:c[_zsh_autosuggest_$action]`` in xref:zsh-autosuggestions.zsh.adoc#fn:zsh-autosuggestions.2e.zsh:.body..gen.1[``pass:c[_zsh_autosuggest_widget_$action]``]
