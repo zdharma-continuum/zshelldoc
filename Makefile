@@ -33,15 +33,16 @@ test: all
 	$(MAKE) -C test test
 
 install:
-	mkdir -p $(bindir) $(datadir)/zshelldoc
+	mkdir -p $(bindir) $(datadir)/zshelldoc $(datadir)/zsh/site-functions
 	cp $(bin_PROGRAMS) $(bindir)
 # zsd looks for its config, theme and styles in datadir as well
 	sed "s|@datadir@|$$(cd $(datadir) && pwd)|" zsd > $(bindir)/zsd
 	cp zsd.config share/zsd-theme.yml share/docinfo.html $(datadir)/zshelldoc/
+	cp share/_zsd $(datadir)/zsh/site-functions/
 
 uninstall:
 	test -z "$(bindir)" || (cd "$(bindir)" && rm -f $(bin_PROGRAMS))
-	rm -rf $(datadir)/zshelldoc
+	rm -rf $(datadir)/zshelldoc $(datadir)/zsh/site-functions/_zsd
 
 docker:
 	docker build -t zsd .

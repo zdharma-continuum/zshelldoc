@@ -1,0 +1,19 @@
+#compdef zsd
+
+_arguments -s -S \
+    '--html[build HTML pages in zsdoc/html]' \
+    '--man[build man pages in zsdoc/man]' \
+    '--pdf[build zsdoc/zsdoc.pdf]' \
+    '--title=[title of the master document]:title: ' \
+    '--blocka=[string used as block-begin]:block-begin [{{{]: ' \
+    '--blockb=[string used as block-end]:block-end [}}}]: ' \
+    '--cignore=[ignore the comment lines that match]:pattern: ' \
+    '--scomm[strip the comment char # from function comments]' \
+    '--synopsis=[synopsis text of every file document]:synopsis: ' \
+    '(-f --fpath)'{-f+,--fpath=}'[directories with autoload functions]:directories:_dir_list' \
+    '(-n --noansi)'{-n,--noansi}'[no colors]' \
+    '(-q --quiet)'{-q,--quiet}'[print warnings and errors only]' \
+    '(-v --verbose)'{-v,--verbose}'[print every step]' \
+    '(- *)'{-h,--help}'[print the help]' \
+    '(- *)--version[print the version]' \
+    '*:script:_files -g "*.(zsh|bash|sh)(-.)"'

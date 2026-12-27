@@ -205,8 +205,21 @@ make install prefix=$HOME/opt/local
 ```
 
 `make install` copies `zsd`, `zsd-transform`, `zsd-detect`, `zsd-analyze` and `zsd-to-adoc` to `$(prefix)/bin`. It
-copies `zsd.config`, the PDF theme and the HTML styles to `$(prefix)/share/zshelldoc`. The other `make` variables are
-`bindir` and `datadir`. `make uninstall` removes the installed files.
+copies `zsd.config`, the PDF theme and the HTML styles to `$(prefix)/share/zshelldoc`. The completion for Zsh goes to
+`$(prefix)/share/zsh/site-functions`. The other `make` variables are `bindir` and `datadir`. `make uninstall` removes
+the installed files.
+
+### Completion
+
+Zsh completes the options of `zsd` when the directory of `_zsd` is in `$fpath` before `compinit` runs. For the prefix
+`/usr/local`, many Zsh installations have it there. For another prefix, add this line to `~/.zshrc` before `compinit`:
+
+```zsh
+fpath+=($HOME/opt/local/share/zsh/site-functions)
+```
+
+Without an install, add the directory `share` of the clone. The completion also works for the function `zsd` that runs
+the Docker image.
 
 ## Run zsd in Docker
 
