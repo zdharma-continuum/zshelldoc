@@ -252,6 +252,38 @@ same time zone and the same versions of Zsh, Asciidoctor and Asciidoctor PDF.
 `Error: cannot write to /work` means that the container's user has no write access to your directory. Keep the `--user`
 option from the commands above, which runs the container as you.
 
+## GitHub Action
+
+This repository is a GitHub Action. It runs the Docker image on the scripts of your repository:
+
+```yaml
+  - uses: actions/checkout@v7
+  - uses: zdharma-continuum/zshelldoc@v2.0.0
+    with:
+      files: |
+        my-plugin.zsh
+        lib/*.zsh
+      html: true
+      pdf: true
+      output: docs/api
+      options: --scomm --title 'My project'
+```
+
+| Input     | Value                                                         | Default                   |
+| --------- | ------------------------------------------------------------- | ------------------------- |
+| `files`   | Scripts, one path or pattern per line. `**` matches any depth | required                  |
+| `html`    | `true` builds the HTML pages in `html`                        | `false`                   |
+| `pdf`     | `true` builds `zsdoc.pdf`                                     | `false`                   |
+| `output`  | Directory for the documents                                   | `zsdoc`                   |
+| `options` | More [options](#usage) of `zsd`, quoted as in a shell         | none                      |
+| `image`   | Docker image to run                                           | the image of this release |
+
+The action needs a Linux runner. Name a full version, such as `v2.0.0`. A tag `v2` does not exist.
+
+The step fails when `zsd` skips a file. Two scripts cannot have the same file name, also in different directories.
+
+The action only writes the documents. Use another step to upload, publish or commit them.
+
 ## Examples
 
 `Zshelldoc` highly motivates to document code, and `zinit` gained from this. Also, `zinit` documentation demonstrates

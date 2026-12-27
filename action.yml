@@ -1,0 +1,68 @@
+name: Zshelldoc
+description: Build AsciiDoc, HTML and PDF documents from Zsh and Bash scripts
+
+inputs:
+  files:
+    description: Scripts to document, one path or pattern per line, relative to the workspace
+    required: true
+  html:
+    description: Set to true to build HTML pages
+    default: "false"
+  pdf:
+    description: Set to true to build a PDF
+    default: "false"
+  output:
+    description: Directory for the documents
+    default: zsdoc
+  options:
+    description: More options of zsd, quoted as in a shell
+    default: ""
+  image:
+    description: Docker image to run instead of the image of this release
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        FILES: ${{ inputs.files }}
+        HTML: ${{ inputs.html }}
+        PDF: ${{ inputs.pdf }}
+        OUTPUT: ${{ inputs.output }}
+        OPTIONS: ${{ inputs.options }}
+        IMAGE: ${{ inputs.image }}
+      run: |
+        fail() { echo "::error::zshelldoc: $1"; exit 1; }
+        [ "$RUNNER_OS" = Linux ] || fail "the action needs Docker, use a Linux runner"
+        shopt -s nullglob globstar
+
+        files=()
+        while read -r line; do
+          [ -n "$line" ] || continue
+          # an empty IFS expands the pattern but keeps blanks in names
+          IFS= matches=($line)
+          unset IFS
+          [ ${#matches[@]} -gt 0 ] || fail "no file matches $line"
+          files+=("${matches[@]}")
+        done <<< "$FILES"
+        [ ${#files[@]} -gt 0 ] || fail "the input files is empty"
+
+        # xargs reads the quotes and expands nothing
+        words=$(xargs -r printf '%s\n' <<< "$OPTIONS") || fail "cannot read the options: $OPTIONS"
+        args=()
+        [ -z "$words" ] || mapfile -t args <<< "$words"
+        [ "$HTML" != true ] || args+=(--html)
+        [ "$PDF" != true ] || args+=(--pdf)
+
+        # links to the workspace, so that zsd cannot change it or mix in an older zsdoc
+        work=$(mktemp -d "$RUNNER_TEMP/zshelldoc.XXXXXX")
+        shopt -s dotglob
+        ln -s "$PWD"/* "$work/"
+        rm -f "$work/zsdoc"
+        docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:$PWD:ro" -v "$work:/work" \
+          "${IMAGE:-ghcr.io/zdharma-continuum/zshelldoc:$(cat "$GITHUB_ACTION_PATH/VERSION")}" "${args[@]}" "${files[@]}"
+
+        rm -rf "$work/zsdoc/data"
+        mkdir -p "$OUTPUT"
+        cp -R "$work/zsdoc/." "$OUTPUT/"

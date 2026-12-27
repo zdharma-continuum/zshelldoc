@@ -17,6 +17,7 @@
   asciidoctor-pdf with the theme and the styles in share/.
 * New make target docker. It builds an image with zsd, zsh 5.9.3,
   asciidoctor and asciidoctor-pdf.
+* New GitHub Action. It builds the documents in a workflow.
 * zsd no longer needs the tree program. --bash no longer changes the output.
   The documents no longer have the man page layout and the line counts.
 * --quiet no longer hides the warning about a skipped file. The warning now
