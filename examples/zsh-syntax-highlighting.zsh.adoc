@@ -1,203 +1,542 @@
-zsh-syntax-highlighting.zsh(1)
-==============================
-:compat-mode!:
+[[file:zsh-syntax-highlighting.2e.zsh]]
+= pass:c[zsh-syntax-highlighting.zsh]
+:table-caption!:
 
-NAME
-----
-zsh-syntax-highlighting.zsh - a shell script
-
-SYNOPSIS
---------
 Documentation automatically generated with `zshelldoc'
 
-FUNCTIONS
----------
+.Functions of pass:c[zsh-syntax-highlighting.zsh] in source order
+[cols="5,9,>1",options="header"]
+|===
+|Function |Summary |Line
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.body.[Script body] |pass:c[Copyright (c) 2010-2016 zsh-syntax-highlighting contributors] +
+pass:c[All rights reserved.] |1
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight[``pass:c[_zsh_highlight]``] |pass:c[Update ZLE buffer syntax highlighting.] |74
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight[``pass:c[_zsh_highlight_apply_zle_highlight]``] |pass:c[Apply highlighting based on entries in the zle_highlight array.] |188
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.buffer.5f.modified[``pass:c[_zsh_highlight_buffer_modified]``] |pass:c[Whether the command line buffer has been modified or not.] |228
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.cursor.5f.moved[``pass:c[_zsh_highlight_cursor_moved]``] |pass:c[Whether the cursor has moved or not.] |236
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.add.5f.highlight[``pass:c[_zsh_highlight_add_highlight]``] |pass:c[Add a highlight defined by ZSH_HIGHLIGHT_STYLES.] |245
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.call.5f.widget[``pass:c[_zsh_highlight_call_widget]``] |pass:c[Helper for _zsh_highlight_bind_widgets $1 is name of widget to call] |266
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets[``pass:c[_zsh_highlight_bind_widgets]``] |pass:c[Rebind all ZLE widgets to make them invoke _zsh_highlights.] |273
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1[``pass:c[_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}]``] |Generated at run time by eval inside ``pass:c[_zsh_highlight_bind_widgets]`` |313
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2[``pass:c[_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}]``] |Generated at run time by eval inside ``pass:c[_zsh_highlight_bind_widgets]`` |318
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3[``pass:c[_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}]``] |Generated at run time by eval inside ``pass:c[_zsh_highlight_bind_widgets]`` |322
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d.[``pass:c[_zsh_highlight_widget_${cur_widget}]``] |Defined inside ``pass:c[_zsh_highlight_bind_widgets]`` |328
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.load.5f.highlighters[``pass:c[_zsh_highlight_load_highlighters]``] |pass:c[Load highlighters from directory.] |343
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.1[``pass:c[_zsh_highlight_highlighter_${(q)highlighter}_paint]``] |Generated at run time by eval inside ``pass:c[_zsh_highlight_load_highlighters]`` |372
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.2[``pass:c[_zsh_highlight_highlighter_${(q)highlighter}_predicate]``] |Generated at run time by eval inside ``pass:c[_zsh_highlight_load_highlighters]`` |373
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.preexec.5f.hook[``pass:c[_zsh_highlight_preexec_hook]``] |pass:c[Reset scratch variables when commandline is done.] |398
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:add-zsh-hook[``pass:c[add-zsh-hook]``] |pass:c[Add to HOOK the given FUNCTION.] |-
+|xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:is-at-least[``pass:c[is-at-least]``] |pass:c[Test whether $ZSH_VERSION (or some value of your choice, if a second argument is provided) is greater than or equal to x.y.z-r (in argument one).] |-
+|===
 
- _zsh_highlight
- _zsh_highlight_add_highlight
- _zsh_highlight_apply_zle_highlight
- _zsh_highlight_bind_widgets
- _zsh_highlight_buffer_modified
- _zsh_highlight_call_widget
- _zsh_highlight_cursor_moved
- _zsh_highlight_load_highlighters
-AUTOLOAD add-zsh-hook
-AUTOLOAD is-at-least
-PREEXEC-HOOK _zsh_highlight_preexec_hook
+[[fn:zsh-syntax-highlighting.2e.zsh:.body.]]
+== Script body
 
-DETAILS
--------
+[%unbreakable]
+--
+pass:c[Copyright (c) 2010-2016 zsh-syntax-highlighting contributors] +
+pass:c[All rights reserved.]
 
-Script Body
-~~~~~~~~~~~
+[horizontal]
+Arguments::
+pass:c[Unknown (eval runs a string built at run time)]
+Return::
+pass:c[stdout: Unknown] +
+pass:c[status: ]``pass:c[1]``pass:c[; status of the last command when no return runs]
+Calls::
+. xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:is-at-least[``pass:c[is-at-least]``] (autoload)
+. xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets[``pass:c[_zsh_highlight_bind_widgets]``]
+. xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.load.5f.highlighters[``pass:c[_zsh_highlight_load_highlighters]``]
+. xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:add-zsh-hook[``pass:c[add-zsh-hook]``] (autoload)
 
-Has 36 line(s). Calls functions:
++
+Unknown callee: the command word ``pass:c[$zsh_highlight__aliases]`` is computed at run time
+Uses:: ``pass:c[add-zsh-hook]``, ``pass:c[autoload]``, ``pass:c[eval]``, ``pass:c[is-at-least]``, ``pass:c[unalias]``, ``pass:c[zmodload]``
+Notes::
+pass:c[sets: ]``pass:c[zsh_highlight__aliases]``pass:c[ (scalar), ]``pass:c[ZSH_HIGHLIGHT_VERSION]``pass:c[ (scalar), ]``pass:c[ZSH_HIGHLIGHT_REVISION]``pass:c[ (scalar), ]``pass:c[zsh_highlight__pat_static_bug]``pass:c[ (scalar), ]``pass:c[ZSH_HIGHLIGHT_HIGHLIGHTERS]``pass:c[ (array), ]``pass:c[ZSH_HIGHLIGHT_STYLES]``pass:c[ (associative)] +
+pass:c[why stdout is Unknown: code read at run time: ]``pass:c[eval]``pass:c[; callee: ]``pass:c[_zsh_highlight_bind_widgets]``pass:c[, ]``pass:c[_zsh_highlight_load_highlighters]``pass:c[, ]``pass:c[add-zsh-hook]``
+None:: options, callers
+Source:: pass:c[zsh-syntax-highlighting.zsh]:1[[end:zsh-syntax-highlighting.2e.zsh:.body.]]
+--
 
- Script-Body
- |-- _zsh_highlight_bind_widgets
- |-- _zsh_highlight_load_highlighters
- |-- add-zsh-hook
- `-- is-at-least
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight]]
+== pass:c[_zsh_highlight]
 
+[%unbreakable]
+--
+....
 _zsh_highlight
-~~~~~~~~~~~~~~
+....
 
-____
- # Update ZLE buffer syntax highlighting.
- #
- # Invokes each highlighter that needs updating.
- # This function is supposed to be called whenever the ZLE state changes.
-____
+pass:c[Update ZLE buffer syntax highlighting.]
 
-Has 65 line(s). Calls functions:
+[%hardbreaks]
+pass:c[Invokes each highlighter that needs updating.]
+pass:c[This function is supposed to be called whenever the ZLE state changes.]
 
- _zsh_highlight
- `-- _zsh_highlight_apply_zle_highlight
+[horizontal]
+Arguments::
+pass:c[Unknown (eval runs a string built at run time)]
+Return::
+pass:c[stdout: Unknown] +
+pass:c[status: ]``pass:c[ret]``pass:c[ (holds ]``pass:c[$?]``pass:c[ of the preceding command, or a value set elsewhere)]
+Options::
+pass:c[set: ]``pass:c[localoptions]``pass:c[, ]``pass:c[warncreateglobal]`` +
+pass:c[unset: ]``pass:c[ksharrays]`` +
+pass:c[scope: local to the function (]``pass:c[setopt localoptions]``pass:c[)]
+Calls::
+. xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight[``pass:c[_zsh_highlight_apply_zle_highlight]``]
 
-Uses feature(s): _eval_, _type_
++
+Unknown callee: the command words ``pass:c[$zsh_highlight__pat_static_bug]``, ``pass:c["_zsh_highlight_highlighter_${highlighter}_predicate"]``, ``pass:c["_zsh_highlight_highlighter_${highlighter}_paint"]`` are computed at run time
+Called by::
+pass:c[zsh-syntax-highlighting.zsh]:
+xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.call.5f.widget[``pass:c[_zsh_highlight_call_widget]``],
+xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d.[``pass:c[_zsh_highlight_widget_${cur_widget}]``]
+Uses:: ``pass:c[eval]``, ``pass:c[setopt]``, ``pass:c[type]``
+Notes::
+pass:c[sets: ]``pass:c[region_highlight]``pass:c[ (array), ]``pass:c[ZSH_HIGHLIGHT_HIGHLIGHTERS]``pass:c[ (array), ]``pass:c[_ZSH_HIGHLIGHT_PRIOR_BUFFER]``pass:c[ (scalar), ]``pass:c[_ZSH_HIGHLIGHT_PRIOR_CURSOR]``pass:c[ (integer)] +
+pass:c[sets the parameter named by: ]``pass:c[$cache_place]``pass:c[ (array; name Unknown (computed at run time))] +
+pass:c[why stdout is Unknown: run-time command word: ]``pass:c[$zsh_highlight__pat_static_bug]``pass:c[, ]``pass:c["_zsh_highlight_highlighter_${highlighter}_predicate"]``pass:c[, ]``pass:c["_zsh_highlight_highlighter_${highlighter}_paint"]``pass:c[; builtin that can print: ]``pass:c[typeset]``pass:c[; code read at run time: ]``pass:c[eval]``
+Source:: pass:c[zsh-syntax-highlighting.zsh]:74[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight]]
+--
 
-Called by:
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight]]
+== pass:c[_zsh_highlight_apply_zle_highlight]
 
- _zsh_highlight_call_widget
+[%unbreakable]
+--
+....
+_zsh_highlight_apply_zle_highlight $1 $2 $3 $4
+....
 
-_zsh_highlight_add_highlight
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+pass:c[Apply highlighting based on entries in the zle_highlight array.]
 
-____
- # Add a highlight defined by ZSH_HIGHLIGHT_STYLES.
- #
- # Should be used by all highlighters aside from 'pattern' (cf. ZSH_HIGHLIGHT_PATTERN).
- # Overwritten in tests/test-highlighting.zsh when testing.
-____
+[%hardbreaks]
+pass:c[This function takes four arguments:]
+pass:c[1. The exact entry (no patterns) in the zle_highlight array:]
+{nbsp}{nbsp}{nbsp}pass:c[region, paste, isearch, or suffix]
+pass:c[2. The default highlighting that should be applied if the entry is unset]
+pass:c[3. and 4. Two integer values describing the beginning and end of the]
+{nbsp}{nbsp}{nbsp}pass:c[range. The order does not matter.]
 
-Has 11 line(s). Doesn't call other functions.
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ → ]``pass:c[entry]`` +
+``pass:c[$2]``pass:c[ → ]``pass:c[default]`` +
+``pass:c[$3]``pass:c[ → ]``pass:c[first]`` +
+``pass:c[$4]``pass:c[ → ]``pass:c[second]``
+Return::
+pass:c[status: ]``pass:c[0]``pass:c[; status of the last command when no return runs]
+Called by::
+pass:c[zsh-syntax-highlighting.zsh]:
+xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight[``pass:c[_zsh_highlight]``]
+Notes::
+pass:c[sets: ]``pass:c[region_highlight]``pass:c[ (array)]
+None:: options, calls
+Source:: pass:c[zsh-syntax-highlighting.zsh]:188[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.apply.5f.zle.5f.highlight]]
+--
 
-Not called by script or any function, may be a hook or Zle widget, etc.
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.buffer.5f.modified]]
+== pass:c[_zsh_highlight_buffer_modified]
 
-_zsh_highlight_apply_zle_highlight
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-____
- # Apply highlighting based on entries in the zle_highlight array.
- # This function takes four arguments:
- # 1. The exact entry (no patterns) in the zle_highlight array:
- #    region, paste, isearch, or suffix
- # 2. The default highlighting that should be applied if the entry is unset
- # 3. and 4. Two integer values describing the beginning and end of the
- #    range. The order does not matter.
-____
-
-Has 20 line(s). Doesn't call other functions.
-
-Called by:
-
- _zsh_highlight
-
-_zsh_highlight_bind_widgets
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-____
- # Rebind all ZLE widgets to make them invoke _zsh_highlights.
-____
-
-Has 34 line(s). Doesn't call other functions.
-
-Uses feature(s): _eval_, _zle_, _zmodload_
-
-Called by:
-
- Script-Body
-
+[%unbreakable]
+--
+....
 _zsh_highlight_buffer_modified
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+....
 
-____
- # Whether the command line buffer has been modified or not.
- #
- # Returns 0 if the buffer has changed since _zsh_highlight was last called.
-____
+pass:c[Whether the command line buffer has been modified or not.]
 
-Has 1 line(s). Doesn't call other functions.
+[%hardbreaks]
+pass:c[Returns 0 if the buffer has changed since _zsh_highlight was last called.]
 
-Not called by script or any function, may be a hook or Zle widget, etc.
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[zsh-syntax-highlighting.zsh]:228[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.buffer.5f.modified]]
+--
 
-_zsh_highlight_call_widget
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.cursor.5f.moved]]
+== pass:c[_zsh_highlight_cursor_moved]
 
-____
- # Helper for _zsh_highlight_bind_widgets
- # $1 is name of widget to call
-____
-
-Has 2 line(s). Calls functions:
-
- _zsh_highlight_call_widget
- `-- _zsh_highlight
-     `-- _zsh_highlight_apply_zle_highlight
-
-Uses feature(s): _zle_
-
-Not called by script or any function, may be a hook or Zle widget, etc.
-
+[%unbreakable]
+--
+....
 _zsh_highlight_cursor_moved
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+....
 
-____
- # Whether the cursor has moved or not.
- #
- # Returns 0 if the cursor has moved since _zsh_highlight was last called.
-____
+pass:c[Whether the cursor has moved or not.]
 
-Has 1 line(s). Doesn't call other functions.
+[%hardbreaks]
+pass:c[Returns 0 if the cursor has moved since _zsh_highlight was last called.]
 
-Not called by script or any function, may be a hook or Zle widget, etc.
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[zsh-syntax-highlighting.zsh]:236[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.cursor.5f.moved]]
+--
 
-_zsh_highlight_load_highlighters
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.add.5f.highlight]]
+== pass:c[_zsh_highlight_add_highlight]
 
-____
- # Load highlighters from directory.
- #
- # Arguments:
- #   1) Path to the highlighters directory.
-____
+[%unbreakable]
+--
+....
+_zsh_highlight_add_highlight $1 $2 "$@"
+....
 
-Has 25 line(s). Doesn't call other functions.
+pass:c[Add a highlight defined by ZSH_HIGHLIGHT_STYLES.]
 
-Uses feature(s): _eval_, _type_
+[%hardbreaks]
+pass:c[Should be used by all highlighters aside from 'pattern' (cf. ZSH_HIGHLIGHT_PATTERN).]
+pass:c[Overwritten in tests/test-highlighting.zsh when testing.]
 
-Called by:
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ → ]``pass:c[start]`` +
+``pass:c[$2]``pass:c[ → ]``pass:c[end]`` +
+``pass:c[$@]``pass:c[ (after ]``pass:c[shift]``pass:c[)]
+Notes::
+pass:c[sets: ]``pass:c[region_highlight]``pass:c[ (array)]
+None:: explicit status, options, calls, callers
+Source:: pass:c[zsh-syntax-highlighting.zsh]:245[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.add.5f.highlight]]
+--
 
- Script-Body
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.call.5f.widget]]
+== pass:c[_zsh_highlight_call_widget]
 
+[%unbreakable]
+--
+....
+_zsh_highlight_call_widget "$@"
+....
+
+pass:c[Helper for _zsh_highlight_bind_widgets $1 is name of widget to call]
+
+[horizontal]
+Arguments::
+``pass:c[$@]``
+Return::
+pass:c[stdout: Unknown]
+Calls::
+. xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight[``pass:c[_zsh_highlight]``]
+Called by::
+pass:c[zsh-syntax-highlighting.zsh]:
+xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1[``pass:c[_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}]``],
+xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2[``pass:c[_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}]``],
+xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3[``pass:c[_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}]``]
+Uses:: ``pass:c[zle]``
+Notes::
+pass:c[why stdout is Unknown: builtin that can print: ]``pass:c[zle]``pass:c[; callee: ]``pass:c[_zsh_highlight]``
+None:: explicit status, options
+Source:: pass:c[zsh-syntax-highlighting.zsh]:266[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.call.5f.widget]]
+--
+
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets]]
+== pass:c[_zsh_highlight_bind_widgets]
+
+[%unbreakable]
+--
+....
+_zsh_highlight_bind_widgets
+....
+
+pass:c[Rebind all ZLE widgets to make them invoke _zsh_highlights.]
+
+[horizontal]
+Return::
+pass:c[stdout: Unknown] +
+pass:c[status: ]``pass:c[1]``pass:c[; status of the last command when no return runs]
+Options::
+pass:c[set: ]``pass:c[localoptions]`` +
+pass:c[unset: ]``pass:c[ksharrays]`` +
+pass:c[scope: local to the function (]``pass:c[setopt localoptions]``pass:c[)]
+Called by::
+pass:c[zsh-syntax-highlighting.zsh]:
+xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.body.[Script body]
+Uses:: ``pass:c[eval]``, ``pass:c[setopt]``, ``pass:c[zle]``, ``pass:c[zmodload]``
+Notes::
+pass:c[why stdout is Unknown: builtin that can print: ]``pass:c[zle]``pass:c[; code read at run time: ]``pass:c[eval]``
+None:: arguments, calls
+Source:: pass:c[zsh-syntax-highlighting.zsh]:273[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets]]
+--
+
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1]]
+== pass:c[_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}]
+
+[%unbreakable]
+--
+....
+_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget} "$@"
+....
+
+Generated at run time by eval inside ``pass:c[_zsh_highlight_bind_widgets]``
+
+[horizontal]
+Arguments::
+``pass:c[$@]``
+Return::
+pass:c[stdout: Unknown]
+Calls::
+. xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.call.5f.widget[``pass:c[_zsh_highlight_call_widget]``]
+Notes::
+pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_highlight_call_widget]``
+None:: explicit status, options, callers
+Source:: pass:c[zsh-syntax-highlighting.zsh]:313[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.1]]
+--
+
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2]]
+== pass:c[_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}]
+
+[%unbreakable]
+--
+....
+_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget} "$@"
+....
+
+Generated at run time by eval inside ``pass:c[_zsh_highlight_bind_widgets]``
+
+[horizontal]
+Arguments::
+``pass:c[$@]``
+Return::
+pass:c[stdout: Unknown]
+Calls::
+. xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.call.5f.widget[``pass:c[_zsh_highlight_call_widget]``]
+Notes::
+pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_highlight_call_widget]``
+None:: explicit status, options, callers
+Source:: pass:c[zsh-syntax-highlighting.zsh]:318[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.2]]
+--
+
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3]]
+== pass:c[_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget}]
+
+[%unbreakable]
+--
+....
+_zsh_highlight_widget_${(q)prefix}-${(q)cur_widget} "$@"
+....
+
+Generated at run time by eval inside ``pass:c[_zsh_highlight_bind_widgets]``
+
+[horizontal]
+Arguments::
+``pass:c[$@]``
+Return::
+pass:c[stdout: Unknown]
+Calls::
+. xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.call.5f.widget[``pass:c[_zsh_highlight_call_widget]``]
+Notes::
+pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_highlight_call_widget]``
+None:: explicit status, options, callers
+Source:: pass:c[zsh-syntax-highlighting.zsh]:322[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.bind.5f.widgets.gen.3]]
+--
+
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d.]]
+== pass:c[_zsh_highlight_widget_${cur_widget}]
+
+[%unbreakable]
+--
+....
+_zsh_highlight_widget_${cur_widget}
+....
+
+Defined inside ``pass:c[_zsh_highlight_bind_widgets]``
+
+[horizontal]
+Return::
+pass:c[stdout: Unknown]
+Calls::
+. xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight[``pass:c[_zsh_highlight]``]
+Notes::
+pass:c[why stdout is Unknown: callee: ]``pass:c[_zsh_highlight]``
+None:: arguments, explicit status, options, callers
+Source:: pass:c[zsh-syntax-highlighting.zsh]:328[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.widget.5f..24..7b.cur.5f.widget.7d.]]
+--
+
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.load.5f.highlighters]]
+== pass:c[_zsh_highlight_load_highlighters]
+
+[%unbreakable]
+--
+....
+_zsh_highlight_load_highlighters $1
+....
+
+pass:c[Load highlighters from directory.]
+
+[%hardbreaks]
+pass:c[Arguments:]
+{nbsp}{nbsp}pass:c[1) Path to the highlighters directory.]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+Return::
+pass:c[stdout: Unknown] +
+pass:c[status: ]``pass:c[1]``pass:c[; status of the last command when no return runs]
+Options::
+pass:c[set: ]``pass:c[localoptions]`` +
+pass:c[unset: ]``pass:c[ksharrays]`` +
+pass:c[scope: local to the function (]``pass:c[setopt localoptions]``pass:c[)]
+Called by::
+pass:c[zsh-syntax-highlighting.zsh]:
+xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.body.[Script body]
+Uses:: ``pass:c[eval]``, ``pass:c[setopt]``, ``pass:c[type]``
+Notes::
+pass:c[why stdout is Unknown: code read at run time: ]``pass:c[source]``pass:c[, ]``pass:c[eval]``
+None:: calls
+Source:: pass:c[zsh-syntax-highlighting.zsh]:343[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.load.5f.highlighters]]
+--
+
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.1]]
+== pass:c[_zsh_highlight_highlighter_${(q)highlighter}_paint]
+
+[%unbreakable]
+--
+....
+_zsh_highlight_highlighter_${(q)highlighter}_paint "$@"
+....
+
+Generated at run time by eval inside ``pass:c[_zsh_highlight_load_highlighters]``
+
+[horizontal]
+Arguments::
+``pass:c[$@]``
+Return::
+pass:c[stdout: Unknown]
+Calls::
+Unknown callee: the command word ``pass:c[_zsh_highlight_${(q)highlighter}_highlighter]`` is computed at run time
+Notes::
+pass:c[why stdout is Unknown: run-time command word: ]``pass:c[_zsh_highlight_${(q)highlighter}_highlighter]``
+None:: explicit status, options, callers
+Source:: pass:c[zsh-syntax-highlighting.zsh]:372[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.1]]
+--
+
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.2]]
+== pass:c[_zsh_highlight_highlighter_${(q)highlighter}_predicate]
+
+[%unbreakable]
+--
+....
+_zsh_highlight_highlighter_${(q)highlighter}_predicate "$@"
+....
+
+Generated at run time by eval inside ``pass:c[_zsh_highlight_load_highlighters]``
+
+[horizontal]
+Arguments::
+``pass:c[$@]``
+Return::
+pass:c[stdout: Unknown]
+Calls::
+Unknown callee: the command word ``pass:c[_zsh_highlight_${(q)highlighter}_highlighter_predicate]`` is computed at run time
+Notes::
+pass:c[why stdout is Unknown: run-time command word: ]``pass:c[_zsh_highlight_${(q)highlighter}_highlighter_predicate]``
+None:: explicit status, options, callers
+Source:: pass:c[zsh-syntax-highlighting.zsh]:373[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.load.5f.highlighters.gen.2]]
+--
+
+[[fn:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.preexec.5f.hook]]
+== pass:c[_zsh_highlight_preexec_hook]
+
+[%unbreakable]
+--
+....
 _zsh_highlight_preexec_hook
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+....
 
-____
- # Reset scratch variables when commandline is done.
-____
+pass:c[Reset scratch variables when commandline is done.]
 
-Has 2 line(s). *Is a preexec hook*. Doesn't call other functions.
+[horizontal]
+Referenced by::
+passed by name in: xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.body.[Script body]
+Hook:: ``pass:c[preexec]``
+Notes::
+pass:c[sets: ]``pass:c[_ZSH_HIGHLIGHT_PRIOR_BUFFER]``pass:c[ (scalar), ]``pass:c[_ZSH_HIGHLIGHT_PRIOR_CURSOR]``pass:c[ (integer)]
+None:: arguments, explicit status, options, calls, direct callers
+Source:: pass:c[zsh-syntax-highlighting.zsh]:398[[end:zsh-syntax-highlighting.2e.zsh:.5f.zsh.5f.highlight.5f.preexec.5f.hook]]
+--
 
-Not called by script or any function, may be a hook or Zle widget, etc.
+[[fn:zsh-syntax-highlighting.2e.zsh:add-zsh-hook]]
+== pass:c[add-zsh-hook]
 
-add-zsh-hook
-~~~~~~~~~~~~
+[%unbreakable]
+--
+....
+add-zsh-hook "$@"
+....
 
-Has 93 line(s). Doesn't call other functions.
+pass:c[Add to HOOK the given FUNCTION.]
 
-Uses feature(s): _autoload_
+[%hardbreaks]
+pass:c[HOOK is one of chpwd, precmd, preexec, periodic, zshaddhistory,]
+pass:c[zshexit, zsh_directory_name (the _functions subscript is not required).]
 
-Called by:
+[%hardbreaks]
+pass:c[With -d, remove the function from the hook instead; delete the hook]
+pass:c[variable if it is empty.]
 
- Script-Body
+[%hardbreaks]
+pass:c[-D behaves like -d, but pattern characters are active in the]
+pass:c[function name, so any matching function will be deleted from the hook.]
 
-is-at-least
-~~~~~~~~~~~
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ (default: ]``pass:c[${(@j:|:)hooktypes}]``pass:c[) (after ]``pass:c[shift]``pass:c[)] +
+``pass:c[$2]``pass:c[ → ]``pass:c[fn]``pass:c[ (after ]``pass:c[shift]``pass:c[)] +
+``pass:c[$@]`` +
+``pass:c[$#]``pass:c[ (after ]``pass:c[shift]``pass:c[) - the argument count is read]
+Return::
+pass:c[stdout: Unknown] +
+pass:c[status: ]``pass:c[1]``pass:c[, status of the preceding command, ]``pass:c[$(( 1 - help ))]``pass:c[ (expression); status of the last command when no return runs]
+Options::
+pass:c[emulate: ]``pass:c[emulate -L zsh]``pass:c[ (resets only the options that affect portability)] +
+pass:c[scope: local to the function (]``pass:c[emulate -L]``pass:c[)]
+Called by::
+pass:c[zsh-syntax-highlighting.zsh]:
+xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.body.[Script body]
+Uses:: ``pass:c[autoload]``, ``pass:c[getopts]``
+Notes::
+pass:c[sets the parameter named by: ]``pass:c[$hook]``pass:c[ (array; name Unknown (computed at run time))] +
+pass:c[why stdout is Unknown: builtin that can print: ]``pass:c[typeset]``pass:c[, ]``pass:c[autoload]``pass:c[; output to a run-time file descriptor]
+None:: calls
+Source:: autoload function (loaded from $fpath, not defined in pass:c[zsh-syntax-highlighting.zsh])[[end:zsh-syntax-highlighting.2e.zsh:add-zsh-hook]]
+--
 
-Has 56 line(s). Doesn't call other functions.
+[[fn:zsh-syntax-highlighting.2e.zsh:is-at-least]]
+== pass:c[is-at-least]
 
-Called by:
+[%unbreakable]
+--
+....
+is-at-least $1 [$2]
+....
 
- Script-Body
+pass:c[Test whether $ZSH_VERSION (or some value of your choice, if a second argument is provided) is greater than or equal to x.y.z-r (in argument one).]
+
+[%hardbreaks]
+pass:c[In fact,]
+pass:c[it'll accept any dot/dash-separated string of numbers as its second argument]
+pass:c[and compare it to the dot/dash-separated first argument. Leading non-number]
+pass:c[parts of a segment (such as the "zefram" in 3.1.2-zefram4) are not considered]
+pass:c[when the comparison is done; only the numbers matter. Any left-out segments]
+pass:c[in the first argument that are present in the version string compared are]
+pass:c[considered as zeroes, eg 3 == 3.0 == 3.0.0 == 3.0.0.0 and so on.]
+
+[horizontal]
+Arguments::
+``pass:c[$1]`` +
+``pass:c[$2]``pass:c[ (default: ]``pass:c[$ZSH_VERSION]``pass:c[)]
+Return::
+pass:c[status: ]``pass:c[0]``pass:c[, ]``pass:c[1]``pass:c[; status of the last command when no return runs]
+Options::
+pass:c[emulate: ]``pass:c[emulate -L zsh]``pass:c[ (resets only the options that affect portability)] +
+pass:c[scope: local to the function (]``pass:c[emulate -L]``pass:c[)]
+Called by::
+pass:c[zsh-syntax-highlighting.zsh]:
+xref:zsh-syntax-highlighting.zsh.adoc#fn:zsh-syntax-highlighting.2e.zsh:.body.[Script body]
+None:: calls
+Source:: autoload function (loaded from $fpath, not defined in pass:c[zsh-syntax-highlighting.zsh])[[end:zsh-syntax-highlighting.2e.zsh:is-at-least]]
+--
 
