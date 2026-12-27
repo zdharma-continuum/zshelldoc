@@ -251,14 +251,14 @@ if [[ -n $OPT_HTML ]]; then
 fi
 if [[ -n $OPT_MAN ]]; then
     [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f asciidoctor builds the man pages in zsdoc/man"
-    # a quote ends the page header, two quotes print one
+    # a quote ends the page header, two quotes print one. asciidoctor cuts one "@" from the end
     local manual=${${OPT_TITLE:-Code documentation}//\"/\"\"}
     for fname in ${valid:t}; do
         # a man page prints top sections in upper case: +1 keeps the function names as they are.
         # the first three lines are the title of the document. -B: paths are relative to zsdoc
         print -rl -- "= $fname(1)" ":manname: $fname" ':manpurpose: functions of a shell script' ':table-caption!:' '' \
             '== Description' '' "include::$fname.adoc[lines=4..-1,leveloffset=+1]" |
-            $adoc $strict -d manpage -b manpage -B zsdoc -a manmanual="$manual" -o man/$fname.1 - || {
+            $adoc $strict -d manpage -b manpage -B zsdoc -a manmanual="$manual@" -o man/$fname.1 - || {
             print -u2 -P -- "%F{red}Error:%f asciidoctor reported a problem with the man page of $fname, see its messages above."
             return 1
         }
