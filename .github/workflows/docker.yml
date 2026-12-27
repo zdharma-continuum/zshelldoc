@@ -17,9 +17,11 @@ permissions:
   contents: read
   packages: write
 
-# two merges in a row: the older run cannot move "latest" back
+# two merges in a row: the older run cannot move "latest" back.
+# without the queue, a push to main cancels a release that waits
 concurrency:
   group: docker
+  queue: max
 
 env:
   IMAGE: ghcr.io/${{ github.repository }}:${{ inputs.sha || github.sha }}
@@ -69,8 +71,13 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Join both platforms in one image
         run: |
-          docker buildx imagetools create \
-            --tag "$IMAGE" --tag "${IMAGE%:*}:latest" ${VERSION:+--tag "${IMAGE%:*}:$VERSION"} \
-            "$IMAGE-amd64" "$IMAGE-arm64"
+          tags=(--tag "$IMAGE" ${VERSION:+--tag "${IMAGE%:*}:$VERSION"})
+          # an assignment of its own, so that a failed request stops the step
+          [ -z "$VERSION" ] || head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          # a merge after the release commit has a newer image, which keeps "latest"
+          [ -n "$VERSION" ] && [ "$head" != "${IMAGE##*:}" ] ||
+            tags+=(--tag "${IMAGE%:*}:latest")
+          docker buildx imagetools create "${tags[@]}" "$IMAGE-amd64" "$IMAGE-arm64"
         env:
           VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}

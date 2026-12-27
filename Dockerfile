@@ -30,26 +30,38 @@ COPY --from=build /out/usr/local/ /usr/local/
 COPY --chmod=755 <<'EOF' /usr/local/bin/zsd-container
 #!/bin/sh
 dir=$PWD
-[ -w "$dir" ] || {
+# fail before the work: [ -w ] says yes on a read-only mount
+new=$(mktemp -d "$dir/.zsdoc.XXXXXX" 2>/dev/null) || {
     echo "Error: cannot write to $dir, run the container with --user \"\$(id -u):\$(id -g)\"" >&2
     exit 1
 }
+# process 1 ignores a signal without a trap, and sh runs a trap during "wait", not during a command
+trap 'rm -rf "$new"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 tmp=$(mktemp -d) || exit 1
-for f in * .[!.]*; do
+for f in * .[!.]* ..?*; do
     [ "$f" = zsdoc ] || [ ! -e "$f" ] || ln -s "$dir/$f" "$tmp/" || exit 1
 done
 # documents of earlier runs stay
-[ ! -d zsdoc ] || cp -R zsdoc "$tmp/" || exit 1
+[ ! -d zsdoc ] || cp -Rp zsdoc "$tmp/" || exit 1
 cd "$tmp" || exit 1
-zsd "$@"
+zsd "$@" &
+wait $!
 ret=$?
 # above 128: stopped by a signal
 [ -d zsdoc ] && [ $ret -le 128 ] || exit $ret
-new=$(mktemp -d "$dir/.zsdoc.XXXXXX") &&
-    cp -R zsdoc "$new/" &&
-    rm -rf "$dir/zsdoc" &&
-    mv "$new/zsdoc" "$dir/" &&
-    rmdir "$new" || exit 1
+trap '' INT TERM
+cp -Rp zsdoc "$new/" || exit 1
+# rename, then delete: a mount at zsdoc or a file of another user fails here and loses nothing
+if [ -e "$dir/zsdoc" ] && ! mv "$dir/zsdoc" "$new/old"; then
+    echo "Error: cannot replace $dir/zsdoc" >&2
+    exit 1
+fi
+mv "$new/zsdoc" "$dir/" || {
+    [ ! -e "$new/old" ] || mv "$new/old" "$dir/zsdoc"
+    exit 1
+}
 exit $ret
 EOF
 USER 1000:1000
