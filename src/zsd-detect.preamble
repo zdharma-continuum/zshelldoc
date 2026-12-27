@@ -6,7 +6,7 @@ integer ZSD_PB_SELECTED_WORD
 
 local -A colors
 
-local -a ZSD_PB_WORDS ZSD_PB_SPACES ZSD_PB_WORDS_BEGINNINGS
+local -a ZSD_PB_WORDS ZSD_PB_SPACES ZSD_PB_WORDS_BEGINNINGS ZSD_PB_HDOC ZSD_PB_OPEN
 local -a match mbegin mend reply
 
 local MATCH REPLY
