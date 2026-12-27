@@ -1375,6 +1375,7 @@ pass:c[stdout: Unknown]
 Calls::
 . xref:calls.zsh.adoc#fn:calls.2e.zsh:h1[``pass:c[h1]``]
 . xref:calls.zsh.adoc#fn:calls.2e.zsh:h2[``pass:c[h2]``]
+Uses:: ``pass:c[eval]``
 Notes::
 pass:c[why stdout is Unknown: code read at run time: ]``pass:c[eval]``
 None:: arguments, explicit status, options, callers
@@ -1400,6 +1401,7 @@ Return::
 pass:c[stdout: Unknown]
 Calls::
 Unknown callee: the command word ``pass:c[$1]`` is computed at run time
+Uses:: ``pass:c[eval]``
 Notes::
 pass:c[why stdout is Unknown: code read at run time: ]``pass:c[eval]``
 None:: explicit status, options, callers
@@ -1723,6 +1725,7 @@ Return::
 pass:c[stdout: Unknown]
 Calls::
 Unknown callee: the text of ``eval`` does not parse before run time
+Uses:: ``pass:c[eval]``
 Notes::
 pass:c[why stdout is Unknown: code read at run time: ]``pass:c[eval]``
 None:: explicit status, options, callers

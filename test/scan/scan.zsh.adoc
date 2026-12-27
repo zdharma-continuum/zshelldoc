@@ -1,0 +1,253 @@
+[[file:scan.2e.zsh]]
+= pass:c[scan.zsh]
+:table-caption!:
+
+scan.zsh
+
+.Functions of pass:c[scan.zsh] in source order
+[cols="5,9,>1",options="header"]
+|===
+|Function |Summary |Line
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:.body.[Script body] |pass:c[Word scanner test] |1
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.case[``pass:c[s_case]``] |No header comment. |15
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.outer[``pass:c[s_outer]``] |No header comment. |26
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.inner[``pass:c[s_inner]``] |Defined inside ``pass:c[s_outer]`` |27
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.reads[``pass:c[s_reads]``] |No header comment. |31
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.empty[``pass:c[s_empty]``] |No header comment. |37
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.words[``pass:c[s_words]``] |No header comment. |38
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.text[``pass:c[s_text]``] |No header comment. |49
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.shell.2f.env[``pass:c[s_shell/env]``] |No header comment. |54
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.slash[``pass:c[s_slash]``] |No header comment. |55
+|===
+
+[[fn:scan.2e.zsh:.body.]]
+== Script body
+
+[%unbreakable]
+--
+pass:c[Word scanner test]
+
+[%hardbreaks]
+pass:c[# Input for Uses, Exports, Environment and Hook. Never run: parsed only.]
+pass:c[# The golden output is in scan/.]
+
+[horizontal]
+Return::
+pass:c[stdout: Unknown]
+Uses:: ``pass:c[add-zsh-hook]``, ``pass:c[export]``
+Hook:: ``pass:c[s_elsewhere]`` (``pass:c[chpwd]``)
+Exports:: ``pass:c[S_BODY]``
+Notes::
+pass:c[sets: ]``pass:c[S_BODY]``pass:c[ (scalar), ]``pass:c[s_files]``pass:c[ (array)] +
+pass:c[why stdout is Unknown: external or undefined command: ]``pass:c[add-zsh-hook]``
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[scan.zsh]:1[[end:scan.2e.zsh:.body.]]
+--
+
+[[fn:scan.2e.zsh:s.5f.case]]
+== pass:c[s_case]
+
+[%unbreakable]
+--
+....
+s_case $1 $2
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]`` +
+``pass:c[$2]`` +
+pass:c[Unknown (eval runs a string built at run time)]
+Return::
+pass:c[result: ]``pass:c[REPLY]``pass:c[ (scalar)] +
+pass:c[stdout: yes] +
+pass:c[status: ]``pass:c[0]``pass:c[; status of the last command when no return runs]
+Calls::
+Unknown callee: the command word ``pass:c[$2]`` is computed at run time
+Uses:: ``pass:c[eval]``, ``pass:c[export]``, ``pass:c[read]``
+Exports:: ``pass:c[S_ARM]``, ``pass:c[S_LAST]``
+Notes::
+pass:c[sets: ]``pass:c[S_ARM]``pass:c[ (scalar), ]``pass:c[S_LAST]``pass:c[ (scalar)]
+None:: options, callers
+Source:: pass:c[scan.zsh]:15[[end:scan.2e.zsh:s.5f.case]]
+--
+
+[[fn:scan.2e.zsh:s.5f.outer]]
+== pass:c[s_outer]
+
+[%unbreakable]
+--
+....
+s_outer
+....
+
+No header comment.
+
+[horizontal]
+Return::
+pass:c[stdout: yes]
+Options::
+pass:c[in anonymous function: set ]``pass:c[nullglob]``pass:c[; not scoped]
+Uses:: ``pass:c[setopt]``
+Environment:: ``pass:c[S_BODY]``
+None:: arguments, explicit status, calls, callers
+Source:: pass:c[scan.zsh]:26[[end:scan.2e.zsh:s.5f.outer]]
+--
+
+[[fn:scan.2e.zsh:s.5f.inner]]
+== pass:c[s_inner]
+
+[%unbreakable]
+--
+....
+s_inner $1
+....
+
+Defined inside ``pass:c[s_outer]``
+
+[horizontal]
+Arguments::
+``pass:c[$1]`` +
+pass:c[Unknown (eval runs a string built at run time)]
+Return::
+pass:c[stdout: Unknown]
+Calls::
+Unknown callee: the command word ``pass:c[$1]`` is computed at run time
+Uses:: ``pass:c[eval]``, ``pass:c[export]``
+Exports:: ``pass:c[S_INNER]``
+Notes::
+pass:c[sets: ]``pass:c[S_INNER]``pass:c[ (scalar)] +
+pass:c[why stdout is Unknown: code read at run time: ]``pass:c[eval]``
+None:: explicit status, options, callers
+Source:: pass:c[scan.zsh]:27[[end:scan.2e.zsh:s.5f.inner]]
+--
+
+[[fn:scan.2e.zsh:s.5f.reads]]
+== pass:c[s_reads]
+
+[%unbreakable]
+--
+....
+s_reads
+....
+
+No header comment.
+
+[horizontal]
+Return::
+pass:c[stdout: yes]
+Referenced by::
+passed by name in: xref:scan.zsh.adoc#fn:scan.2e.zsh:.body.[Script body]
+Hook:: ``pass:c[precmd]``
+Environment:: ``pass:c[S_ARM]``, ``pass:c[S_INNER]``
+None:: arguments, explicit status, options, calls, direct callers
+Source:: pass:c[scan.zsh]:31[[end:scan.2e.zsh:s.5f.reads]]
+--
+
+[[fn:scan.2e.zsh:s.5f.empty]]
+== pass:c[s_empty]
+
+[%unbreakable]
+--
+....
+s_empty
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[scan.zsh]:37[[end:scan.2e.zsh:s.5f.empty]]
+--
+
+[[fn:scan.2e.zsh:s.5f.words]]
+== pass:c[s_words]
+
+[%unbreakable]
+--
+....
+s_words $1 $2
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]`` +
+``pass:c[$2]`` +
+pass:c[Unknown (eval runs a string built at run time)]
+Return::
+pass:c[stdout: Unknown]
+Calls::
+Unknown callee: the command word ``pass:c[$2]`` is computed at run time
+Uses:: ``pass:c[eval]``, ``pass:c[export]``
+Exports:: ``pass:c[S_WORD]``
+Notes::
+pass:c[sets: ]``pass:c[S_WORD]``pass:c[ (scalar)] +
+pass:c[why stdout is Unknown: builtin that can print: ]``pass:c[cd]``pass:c[; code read at run time: ]``pass:c[eval]``
+None:: explicit status, options, callers
+Source:: pass:c[scan.zsh]:38[[end:scan.2e.zsh:s.5f.words]]
+--
+
+[[fn:scan.2e.zsh:s.5f.text]]
+== pass:c[s_text]
+
+[%unbreakable]
+--
+....
+s_text
+....
+
+No header comment.
+
+[horizontal]
+Return::
+pass:c[stdout: Unknown]
+Environment:: ``pass:c[S_WORD]``
+Notes::
+pass:c[why stdout is Unknown: external or undefined command: ]``pass:c[cat]``
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[scan.zsh]:49[[end:scan.2e.zsh:s.5f.text]]
+--
+
+[[fn:scan.2e.zsh:s.5f.shell.2f.env]]
+== pass:c[s_shell/env]
+
+[%unbreakable]
+--
+....
+s_shell/env
+....
+
+No header comment.
+
+[horizontal]
+Uses:: ``pass:c[export]``
+Exports:: ``pass:c[S_SLASH]``
+Notes::
+pass:c[sets: ]``pass:c[S_SLASH]``pass:c[ (scalar)]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[scan.zsh]:54[[end:scan.2e.zsh:s.5f.shell.2f.env]]
+--
+
+[[fn:scan.2e.zsh:s.5f.slash]]
+== pass:c[s_slash]
+
+[%unbreakable]
+--
+....
+s_slash
+....
+
+No header comment.
+
+[horizontal]
+Return::
+pass:c[stdout: yes]
+Environment:: ``pass:c[S_SLASH]``
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[scan.zsh]:55[[end:scan.2e.zsh:s.5f.slash]]
+--
+

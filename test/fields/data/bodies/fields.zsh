@@ -15,4 +15,5 @@ if [[ -n $x ]]; then
 else
 fi
 'builtin' 'local' '-a' 'quoted_opts'
-quoted_opts=( a )
+quoted_opts=( a );
+C9=1

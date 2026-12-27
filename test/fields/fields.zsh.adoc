@@ -93,6 +93,26 @@ Documentation automatically generated with `zshelldoc'
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.box[``pass:c[c_box]``] |pass:c[Title in a box.] |138
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.rule[``pass:c[c_rule]``] |No header comment. |140
 |xref:fields.zsh.adoc#fn:fields.2e.zsh:s.5f.heredoc[``pass:c[s_heredoc]``] |No header comment. |141
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.orelse[``pass:c[a_orelse]``] |pass:c[What stands behind "\|\|", "\|" or in another arm does not see the shift.] |153
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.fork[``pass:c[a_fork]``] |No header comment. |154
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.fall[``pass:c[a_fall]``] |No header comment. |155
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.always[``pass:c[a_always]``] |No header comment. |156
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.parens[``pass:c[a_parens]``] |No header comment. |157
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.setflag[``pass:c[a_setflag]``] |No header comment. |158
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.loopset[``pass:c[a_loopset]``] |No header comment. |159
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.caret[``pass:c[a_caret]``] |No header comment. |160
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:a.5f.count[``pass:c[a_count]``] |No header comment. |161
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.alwaysret[``pass:c[r_alwaysret]``] |No header comment. |163
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.fd[``pass:c[r_fd]``] |No header comment. |164
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.store[``pass:c[r_store]``] |No header comment. |165
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.named[``pass:c[r_named]``] |No header comment. |166
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:r.5f.maybelocal[``pass:c[r_maybelocal]``] |No header comment. |167
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.whole[``pass:c[o_whole]``] |No header comment. |168
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:o.5f.early[``pass:c[o_early]``] |No header comment. |169
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.first[``pass:c[c_first]``] |pass:c[The comment is about the first function of a line.] |172
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.second[``pass:c[c_second]``] |No header comment. |172
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.behind[``pass:c[c_behind]``] |No header comment. |175
+|xref:fields.zsh.adoc#fn:fields.2e.zsh:c.5f.underscores[``pass:c[c_underscores]``] |pass:c[___name starts with three underscores.] |177
 |===
 
 [[fn:fields.2e.zsh:.body.]]
@@ -115,7 +135,7 @@ pass:c[set: ]``pass:c[extendedglob]`` +
 pass:c[scope: changes stay in the shell that sources the file]
 Uses:: ``pass:c[add-zsh-hook]``, ``pass:c[setopt]``
 Notes::
-pass:c[sets: ]``pass:c[GLOB]``pass:c[ (associative), ]``pass:c[quoted_opts]``pass:c[ (array)]
+pass:c[sets: ]``pass:c[GLOB]``pass:c[ (associative), ]``pass:c[quoted_opts]``pass:c[ (array), ]``pass:c[C9]``pass:c[ (scalar)]
 None:: explicit status, calls, callers
 Source:: pass:c[fields.zsh]:1[[end:fields.2e.zsh:.body.]]
 --
@@ -1863,5 +1883,398 @@ Notes::
 pass:c[sets: ]``pass:c[S_REAL]``pass:c[ (scalar)]
 None:: arguments, explicit status, options, calls, callers
 Source:: pass:c[fields.zsh]:141[[end:fields.2e.zsh:s.5f.heredoc]]
+--
+
+[[fn:fields.2e.zsh:a.5f.orelse]]
+== pass:c[a_orelse]
+
+[%unbreakable]
+--
+....
+a_orelse $1 $2
+....
+
+pass:c[What stands behind "||", "|" or in another arm does not see the shift.]
+
+[horizontal]
+Arguments::
+``pass:c[$1]`` +
+``pass:c[$2]``
+Return::
+pass:c[stdout: yes]
+None:: explicit status, options, calls, callers
+Source:: pass:c[fields.zsh]:153[[end:fields.2e.zsh:a.5f.orelse]]
+--
+
+[[fn:fields.2e.zsh:a.5f.fork]]
+== pass:c[a_fork]
+
+[%unbreakable]
+--
+....
+a_fork $1
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+Return::
+pass:c[stdout: yes]
+None:: explicit status, options, calls, callers
+Source:: pass:c[fields.zsh]:154[[end:fields.2e.zsh:a.5f.fork]]
+--
+
+[[fn:fields.2e.zsh:a.5f.fall]]
+== pass:c[a_fall]
+
+[%unbreakable]
+--
+....
+a_fall $1 $2 $3 ...
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]`` +
+``pass:c[$3]``pass:c[ (also read after ]``pass:c[shift]``pass:c[)]
+Return::
+pass:c[stdout: yes]
+None:: explicit status, options, calls, callers
+Source:: pass:c[fields.zsh]:155[[end:fields.2e.zsh:a.5f.fall]]
+--
+
+[[fn:fields.2e.zsh:a.5f.always]]
+== pass:c[a_always]
+
+[%unbreakable]
+--
+....
+a_always $1 $2 ...
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ (also read after ]``pass:c[shift]``pass:c[)] +
+``pass:c[$2]``
+Return::
+pass:c[stdout: yes] +
+pass:c[status: ]``pass:c[1]``pass:c[; status of the last command when no return runs]
+None:: options, calls, callers
+Source:: pass:c[fields.zsh]:156[[end:fields.2e.zsh:a.5f.always]]
+--
+
+[[fn:fields.2e.zsh:a.5f.parens]]
+== pass:c[a_parens]
+
+[%unbreakable]
+--
+....
+a_parens $1 ...
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ (also read after ]``pass:c[shift]``pass:c[)]
+Return::
+pass:c[stdout: yes]
+None:: explicit status, options, calls, callers
+Source:: pass:c[fields.zsh]:157[[end:fields.2e.zsh:a.5f.parens]]
+--
+
+[[fn:fields.2e.zsh:a.5f.setflag]]
+== pass:c[a_setflag]
+
+[%unbreakable]
+--
+....
+a_setflag "$@"
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ (after ]``pass:c[set --]``pass:c[)] +
+``pass:c[$@]``
+Return::
+pass:c[stdout: yes]
+Options::
+pass:c[set: ]``pass:c[errexit]`` +
+pass:c[scope: not scoped by this function: changes stay after return unless the caller has ]``pass:c[localoptions]``pass:c[ on]
+None:: explicit status, calls, callers
+Source:: pass:c[fields.zsh]:158[[end:fields.2e.zsh:a.5f.setflag]]
+--
+
+[[fn:fields.2e.zsh:a.5f.loopset]]
+== pass:c[a_loopset]
+
+[%unbreakable]
+--
+....
+a_loopset $1 ...
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+None:: explicit status, options, calls, callers
+Source:: pass:c[fields.zsh]:159[[end:fields.2e.zsh:a.5f.loopset]]
+--
+
+[[fn:fields.2e.zsh:a.5f.caret]]
+== pass:c[a_caret]
+
+[%unbreakable]
+--
+....
+a_caret $1 $2 $3 $4 [$5] "$@"
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$5]``pass:c[ (default: ]``pass:c["}"]``pass:c[)] +
+``pass:c[$@]``
+Return::
+pass:c[stdout: yes]
+None:: explicit status, options, calls, callers
+Source:: pass:c[fields.zsh]:160[[end:fields.2e.zsh:a.5f.caret]]
+--
+
+[[fn:fields.2e.zsh:a.5f.count]]
+== pass:c[a_count]
+
+[%unbreakable]
+--
+....
+a_count "$@"
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$@]``
+Return::
+pass:c[stdout: yes]
+None:: explicit status, options, calls, callers
+Source:: pass:c[fields.zsh]:161[[end:fields.2e.zsh:a.5f.count]]
+--
+
+[[fn:fields.2e.zsh:r.5f.alwaysret]]
+== pass:c[r_alwaysret]
+
+[%unbreakable]
+--
+....
+r_alwaysret
+....
+
+No header comment.
+
+[horizontal]
+Return::
+pass:c[status: status of the block before ]``pass:c[always]``
+None:: arguments, options, calls, callers
+Source:: pass:c[fields.zsh]:163[[end:fields.2e.zsh:r.5f.alwaysret]]
+--
+
+[[fn:fields.2e.zsh:r.5f.fd]]
+== pass:c[r_fd]
+
+[%unbreakable]
+--
+....
+r_fd
+....
+
+No header comment.
+
+[horizontal]
+Return::
+pass:c[stdout: yes]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[fields.zsh]:164[[end:fields.2e.zsh:r.5f.fd]]
+--
+
+[[fn:fields.2e.zsh:r.5f.store]]
+== pass:c[r_store]
+
+[%unbreakable]
+--
+....
+r_store
+....
+
+No header comment.
+
+[horizontal]
+Uses:: ``pass:c[read]``
+Notes::
+pass:c[sets: ]``pass:c[R1]``pass:c[ (array), ]``pass:c[R2]``pass:c[ (array), ]``pass:c[R3]``pass:c[ (float)]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[fields.zsh]:165[[end:fields.2e.zsh:r.5f.store]]
+--
+
+[[fn:fields.2e.zsh:r.5f.named]]
+== pass:c[r_named]
+
+[%unbreakable]
+--
+....
+r_named $1 $2
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]`` +
+``pass:c[$2]``
+Return::
+pass:c[sets the parameter named by: ]``pass:c[$1]``pass:c[ (scalar)]
+None:: explicit status, options, calls, callers
+Source:: pass:c[fields.zsh]:166[[end:fields.2e.zsh:r.5f.named]]
+--
+
+[[fn:fields.2e.zsh:r.5f.maybelocal]]
+== pass:c[r_maybelocal]
+
+[%unbreakable]
+--
+....
+r_maybelocal
+....
+
+No header comment.
+
+[horizontal]
+Return::
+pass:c[stdout: Unknown] +
+pass:c[status: ]``pass:c[rv]``pass:c[ (]``pass:c[1]``pass:c[, or a value set elsewhere)]
+Notes::
+pass:c[why stdout is Unknown: external or undefined command: ]``pass:c[x]``
+None:: arguments, options, calls, callers
+Source:: pass:c[fields.zsh]:167[[end:fields.2e.zsh:r.5f.maybelocal]]
+--
+
+[[fn:fields.2e.zsh:o.5f.whole]]
+== pass:c[o_whole]
+
+[%unbreakable]
+--
+....
+o_whole
+....
+
+No header comment.
+
+[horizontal]
+Options::
+pass:c[set: ]``pass:c[nullglob]`` +
+pass:c[scope: not scoped by this function: changes stay after return unless the caller has ]``pass:c[localoptions]``pass:c[ on]
+Notes::
+pass:c[sets: ]``pass:c[options]``pass:c[ (associative)]
+None:: arguments, explicit status, calls, callers
+Source:: pass:c[fields.zsh]:168[[end:fields.2e.zsh:o.5f.whole]]
+--
+
+[[fn:fields.2e.zsh:o.5f.early]]
+== pass:c[o_early]
+
+[%unbreakable]
+--
+....
+o_early $1
+....
+
+No header comment.
+
+[horizontal]
+Arguments::
+``pass:c[$1]``
+Return::
+pass:c[status: ]``pass:c[0]``pass:c[; status of the last command when no return runs]
+Options::
+pass:c[set: ]``pass:c[nullglob]``pass:c[, ]``pass:c[localoptions]`` +
+pass:c[scope: local to the function (]``pass:c[setopt localoptions]``pass:c[). An earlier return keeps the changes]
+Uses:: ``pass:c[setopt]``
+None:: calls, callers
+Source:: pass:c[fields.zsh]:169[[end:fields.2e.zsh:o.5f.early]]
+--
+
+[[fn:fields.2e.zsh:c.5f.first]]
+== pass:c[c_first]
+
+[%unbreakable]
+--
+....
+c_first
+....
+
+pass:c[The comment is about the first function of a line.]
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[fields.zsh]:172[[end:fields.2e.zsh:c.5f.first]]
+--
+
+[[fn:fields.2e.zsh:c.5f.second]]
+== pass:c[c_second]
+
+[%unbreakable]
+--
+....
+c_second
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[fields.zsh]:172[[end:fields.2e.zsh:c.5f.second]]
+--
+
+[[fn:fields.2e.zsh:c.5f.behind]]
+== pass:c[c_behind]
+
+[%unbreakable]
+--
+....
+c_behind
+....
+
+No header comment.
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[fields.zsh]:175[[end:fields.2e.zsh:c.5f.behind]]
+--
+
+[[fn:fields.2e.zsh:c.5f.underscores]]
+== pass:c[c_underscores]
+
+[%unbreakable]
+--
+....
+c_underscores
+....
+
+pass:c[___name starts with three underscores.]
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[fields.zsh]:177[[end:fields.2e.zsh:c.5f.underscores]]
 --
 

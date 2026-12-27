@@ -1,0 +1,11 @@
+file shift.bash fallback here-document\ without\ a\ last\ line\ 2\]=x
+entity .body. body shift.bash 1 8
+entity hello function hello 0 0
+row .body. Arguments t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+row .body. Return t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+row .body. Options t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+call .body. shift.bash hello hello
+desc hello \#\ Says\ hello.
+row hello Arguments t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+row hello Return t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
+row hello Options t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)

@@ -1,0 +1,8 @@
+case $1 in
+    -e) export S_ARM=1 ;;
+    (|function) eval "$2" ;;
+    ((#i)-r) read -r REPLY ;;
+esac
+[[ $1 == function ]] && return
+print "a string in two lines"
+export S_LAST=1

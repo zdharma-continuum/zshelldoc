@@ -1,8 +1,10 @@
 file fallback.bash fallback fallback.bash:9:\ parse\ error\ near\ \`\&\'
-entity .body. body fallback.bash 1 21
+entity .body. body fallback.bash 1 24
 entity helper function helper 0 0
 entity main function main 0 0
 entity other function other 0 0
+desc .body. \#\ Input\ of\ the\ fallback\ test.\ Never\ run:\ parsed\ only.
+desc .body. \#\ zsh\ does\ not\ parse\ the\ case\ arm\ that\ ends\ in\ \"\;\;\&\".\ The\ golden\ output\ is\ in\ fallback/.
 row .body. Arguments t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
 row .body. Return t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)
 row .body. Options t:Unknown\ \(the\ file\ does\ not\ parse\ as\ zsh\)

@@ -12,7 +12,6 @@ af_own
 
 
 # The file defines the function, then calls it.
-
 af_loader() {
 # The file defines the function, then calls it.
 typeset -g AF_LOADED=1
@@ -23,6 +22,7 @@ af_loader "$@"
 
 :
 af_plain() {
+af_sub() { eval "$1" }
 helper $1
 }
 
@@ -30,7 +30,6 @@ helper $1
 # The file holds only the definition.
 #
 # $1 - first word
-
 af_self() {
 # The file holds only the definition.
 #

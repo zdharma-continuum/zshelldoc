@@ -1,0 +1,30 @@
+= pass:c[Code documentation]
+:table-caption!:
+
+.Files
+[cols="4,>1",options="header"]
+|===
+|File |Functions
+|xref:scan.zsh.adoc#file:scan.2e.zsh[pass:c[scan.zsh]] |9
+|===
+
+See also the xref:#index:alphabetical[alphabetical index].
+
+include::scan.zsh.adoc[leveloffset=+1]
+
+[[index:alphabetical]]
+== Alphabetical index
+
+[cols="5,4,>1",options="header"]
+|===
+|Function |File |Line
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.case[``pass:c[s_case]``] |pass:c[scan.zsh] |15
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.empty[``pass:c[s_empty]``] |pass:c[scan.zsh] |37
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.inner[``pass:c[s_inner]``] |pass:c[scan.zsh] |27
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.outer[``pass:c[s_outer]``] |pass:c[scan.zsh] |26
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.reads[``pass:c[s_reads]``] |pass:c[scan.zsh] |31
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.shell.2f.env[``pass:c[s_shell/env]``] |pass:c[scan.zsh] |54
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.slash[``pass:c[s_slash]``] |pass:c[scan.zsh] |55
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.text[``pass:c[s_text]``] |pass:c[scan.zsh] |49
+|xref:scan.zsh.adoc#fn:scan.2e.zsh:s.5f.words[``pass:c[s_words]``] |pass:c[scan.zsh] |38
+|===

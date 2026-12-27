@@ -1,0 +1,1 @@
+[[ -n $2 ]] && shift || print "only $1"

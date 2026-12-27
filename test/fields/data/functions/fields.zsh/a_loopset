@@ -1,0 +1,1 @@
+while [[ -n $1 ]]; do argv[1]=(); done

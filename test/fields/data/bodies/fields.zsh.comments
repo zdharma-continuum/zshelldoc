@@ -26,3 +26,8 @@
 # Title in a box.    #
 # ------------------ #
 # ------
+
+# What stands behind "||", "|" or in another arm does not see the shift.
+
+# The comment is about the first function of a line. # a comment behind code
+# ___name starts with three underscores.

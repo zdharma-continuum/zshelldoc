@@ -3,9 +3,9 @@ PROGRAMS = ../zsd ../zsd-transform ../zsd-detect ../zsd-analyze ../zsd-to-adoc
 # git keeps no empty directory: the golden directories hold none
 PRUNE = find zsdoc -type d -empty -delete
 
-test: selftest nested real-zsyh cross-calls calls fields blocks autoload fallback
+test: selftest nested real-zsyh cross-calls calls fields blocks scan autoload fallback
 
-.PHONY: test selftest nested real-zsyh cross-calls calls fields blocks autoload fallback clean
+.PHONY: test selftest nested real-zsyh cross-calls calls fields blocks scan autoload fallback clean
 # every test writes ./zsdoc
 .NOTPARALLEL:
 
@@ -98,6 +98,15 @@ blocks: $(PROGRAMS) blocks.zsh
 	diff -r zsdoc blocks
 	@echo
 
+# Uses, Exports, Environment and Hook come from a word scanner, not from the parser
+scan: $(PROGRAMS) scan.zsh
+	@echo "=== Testing: scan.zsh ==="
+	rm -rf zsdoc
+	../zsd -q scan.zsh
+	@$(PRUNE)
+	diff -r zsdoc scan
+	@echo
+
 # autoload-functions/colors writes a file into zsdoc when a pass runs it
 autoload: $(PROGRAMS) autoload.zsh
 	@echo "=== Testing: autoload.zsh ==="
@@ -107,10 +116,11 @@ autoload: $(PROGRAMS) autoload.zsh
 	diff -r zsdoc autoload
 	@echo
 
-fallback: $(PROGRAMS) fallback.bash
-	@echo "=== Testing: fallback.bash ==="
+# .bash, not .sh: the lint job of the organization formats every .sh file
+fallback: $(PROGRAMS) fallback.bash shift.bash
+	@echo "=== Testing: fallback.bash, shift.bash ==="
 	rm -rf zsdoc
-	../zsd -q fallback.bash
+	../zsd -q fallback.bash shift.bash
 	@$(PRUNE)
 	diff -r zsdoc fallback
 	@echo

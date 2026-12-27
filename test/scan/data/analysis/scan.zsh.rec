@@ -1,0 +1,90 @@
+file scan.zsh parser ''
+entity .body. body scan.zsh 1 57
+entity s.5f.case function s_case 15 25
+entity s.5f.outer function s_outer 26 30
+entity s.5f.inner nested s_inner 27 27
+entity s.5f.reads function s_reads 31 36
+entity s.5f.empty function s_empty 37 37
+entity s.5f.words function s_words 38 48
+entity s.5f.text function s_text 49 53
+entity s.5f.shell.2f.env function s_shell/env 54 54
+entity s.5f.slash function s_slash 55 55
+desc .body. \#\ Word\ scanner\ test
+desc .body. \#\ ------------------------------------------------------------------
+desc .body. \#\ Input\ for\ Uses,\ Exports,\ Environment\ and\ Hook.\ Never\ run:\ parsed\ only.
+desc .body. \#\ The\ golden\ output\ is\ in\ scan/.
+row .body. Arguments t:none
+row .body. Return t:stdout:\ Unknown
+row .body. Return t:status:\  t:status\ of\ the\ last\ command
+row .body. Notes t:sets:\  c:S_BODY t:\ \(scalar\) t:,\  c:s_files t:\ \(array\)
+row .body. Notes t:why\ stdout\ is\ Unknown:\  t:external\ or\ undefined\ command t::\  c:add-zsh-hook
+row .body. Options t:none
+nameref .body. scan.zsh s.5f.reads s_reads
+defsite s.5f.case 15 25 ''
+sig s.5f.case s_case\ \$1\ \$2
+row s.5f.case Arguments c:\$1
+row s.5f.case Arguments c:\$2
+row s.5f.case Arguments t:Unknown\ \(eval\ runs\ a\ string\ built\ at\ run\ time\)
+row s.5f.case Return t:result:\  c:REPLY t:\ \(scalar\)
+row s.5f.case Return t:stdout:\ yes
+row s.5f.case Return t:status:\  c:0 t:\;\  t:status\ of\ the\ last\ command t:\ when\ no\ return\ runs
+row s.5f.case Notes t:sets:\  c:S_ARM t:\ \(scalar\) t:,\  c:S_LAST t:\ \(scalar\)
+row s.5f.case Options t:none
+dynamic s.5f.case \$2
+defsite s.5f.outer 26 30 ''
+sig s.5f.outer s_outer
+row s.5f.outer Arguments t:none
+row s.5f.outer Return t:stdout:\ yes
+row s.5f.outer Return t:status:\  t:status\ of\ the\ last\ command
+row s.5f.outer Options t:in\ anonymous\ function:\  t:set\  c:nullglob t:\;\  t:not\ scoped
+defsite s.5f.inner 27 27 s.5f.outer
+sig s.5f.inner s_inner\ \$1
+row s.5f.inner Arguments c:\$1
+row s.5f.inner Arguments t:Unknown\ \(eval\ runs\ a\ string\ built\ at\ run\ time\)
+row s.5f.inner Return t:stdout:\ Unknown
+row s.5f.inner Return t:status:\  t:status\ of\ the\ last\ command
+row s.5f.inner Notes t:sets:\  c:S_INNER t:\ \(scalar\)
+row s.5f.inner Notes t:why\ stdout\ is\ Unknown:\  t:code\ read\ at\ run\ time t::\  c:eval
+row s.5f.inner Options t:none
+dynamic s.5f.inner \$1
+defsite s.5f.reads 31 36 ''
+sig s.5f.reads s_reads
+row s.5f.reads Arguments t:none
+row s.5f.reads Return t:stdout:\ yes
+row s.5f.reads Return t:status:\  t:status\ of\ the\ last\ command
+row s.5f.reads Options t:none
+defsite s.5f.empty 37 37 ''
+sig s.5f.empty s_empty
+row s.5f.empty Arguments t:none
+row s.5f.empty Return t:status:\  t:status\ of\ the\ last\ command
+row s.5f.empty Options t:none
+defsite s.5f.words 38 48 ''
+sig s.5f.words s_words\ \$1\ \$2
+row s.5f.words Arguments c:\$1
+row s.5f.words Arguments c:\$2
+row s.5f.words Arguments t:Unknown\ \(eval\ runs\ a\ string\ built\ at\ run\ time\)
+row s.5f.words Return t:stdout:\ Unknown
+row s.5f.words Return t:status:\  t:status\ of\ the\ last\ command
+row s.5f.words Notes t:sets:\  c:S_WORD t:\ \(scalar\)
+row s.5f.words Notes t:why\ stdout\ is\ Unknown:\  t:builtin\ that\ can\ print t::\  c:cd t:\;\  t:code\ read\ at\ run\ time t::\  c:eval
+row s.5f.words Options t:none
+dynamic s.5f.words \$2
+defsite s.5f.text 49 53 ''
+sig s.5f.text s_text
+row s.5f.text Arguments t:none
+row s.5f.text Return t:stdout:\ Unknown
+row s.5f.text Return t:status:\  t:status\ of\ the\ last\ command
+row s.5f.text Notes t:why\ stdout\ is\ Unknown:\  t:external\ or\ undefined\ command t::\  c:cat
+row s.5f.text Options t:none
+defsite s.5f.shell.2f.env 54 54 ''
+sig s.5f.shell.2f.env s_shell/env
+row s.5f.shell.2f.env Arguments t:none
+row s.5f.shell.2f.env Return t:status:\  t:status\ of\ the\ last\ command
+row s.5f.shell.2f.env Notes t:sets:\  c:S_SLASH t:\ \(scalar\)
+row s.5f.shell.2f.env Options t:none
+defsite s.5f.slash 55 55 ''
+sig s.5f.slash s_slash
+row s.5f.slash Arguments t:none
+row s.5f.slash Return t:stdout:\ yes
+row s.5f.slash Return t:status:\  t:status\ of\ the\ last\ command
+row s.5f.slash Options t:none

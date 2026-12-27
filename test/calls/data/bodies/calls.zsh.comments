@@ -1,3 +1,5 @@
 # Input of the call detection test. Never run: parsed only.
 # The golden output is in calls/.
 # the command keeps this comment from becoming the header of h1
+# a computed name with many matches is a reference to the functions without a caller
+# the text of this eval does not parse: the pattern holds a lone quote

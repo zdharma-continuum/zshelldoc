@@ -1,0 +1,2 @@
+exec 3>"$x"
+noglob >$x h1
