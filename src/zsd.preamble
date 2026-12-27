@@ -16,8 +16,8 @@ ZSD_DIR="${ZERO%/*}"
     ZSD_CONFIG="${ZSD_DIR}/zsd.config"
   elif [ -f "${ZSD_DIR}/../share/zshelldoc/zsd.config" ]; then
     ZSD_CONFIG="${ZSD_DIR}/../share/zshelldoc/zsd.config"
-  elif [ -f "@datadir@/zshelldoc/zsd.config" ]; then
-    ZSD_CONFIG="@datadir@/zshelldoc/zsd.config"
+  elif [ -f '/@datadir@/zshelldoc/zsd.config' ]; then
+    ZSD_CONFIG='/@datadir@/zshelldoc/zsd.config'
   elif [ -f /usr/local/share/zshelldoc/zsd.config ]; then
     ZSD_CONFIG="/usr/local/share/zshelldoc/zsd.config"
   elif [ -f /usr/share/zshelldoc/zsd.config ]; then

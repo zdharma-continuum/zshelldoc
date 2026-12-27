@@ -81,7 +81,7 @@ local adoc=${ZSD_ASCIIDOCTOR:-asciidoctor} adocpdf=${ZSD_ASCIIDOCTOR_PDF:-asciid
 local tool var file dir
 local -a tools sharedirs
 local -A sharedir
-sharedirs=( ${ZERO:h}/share ${ZERO:h}/../share/zshelldoc @datadir@/zshelldoc /usr/local/share/zshelldoc /usr/share/zshelldoc /opt/share/zshelldoc )
+sharedirs=( ${ZERO:h}/share ${ZERO:h}/../share/zshelldoc '/@datadir@/zshelldoc' /usr/local/share/zshelldoc /usr/share/zshelldoc /opt/share/zshelldoc )
 [[ -n $OPT_HTML ]] && tools+=( "$adoc" ZSD_ASCIIDOCTOR docinfo.html )
 [[ -n $OPT_PDF ]] && tools+=( "$adocpdf" ZSD_ASCIIDOCTOR_PDF zsd-theme.yml )
 [[ -n $OPT_MAN ]] && tools+=( "$adoc" ZSD_ASCIIDOCTOR '' )
