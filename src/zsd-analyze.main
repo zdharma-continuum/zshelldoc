@@ -1103,12 +1103,11 @@ zsd-an-finish() {
 
     for name in $ZSD_AN_FILES; do
         zsd-an-write $name || return 1
-        [[ -n $OPT_QUIET ]] && continue
-        keys=( ${(ps:\0:)ZSD_AN_OF[$name]} )
-        if [[ ${ZSD_AN_STATUS[$name]} == parser ]]; then
+        if [[ ${ZSD_AN_STATUS[$name]} != parser ]]; then
+            print -u2 -r -- "${yellow}Warning:${off} File $name does not parse as zsh, its document has fewer facts: ${ZSD_AN_REASON[$name]}"
+        elif [[ -z $OPT_QUIET ]]; then
+            keys=( ${(ps:\0:)ZSD_AN_OF[$name]} )
             print -r -- "${blue}==>${off} Parsed ${green}$name${off}: ${#keys} entities"
-        else
-            print -r -- "${blue}==>${off} ${yellow}Fallback${off} for ${green}$name${off}, it does not parse as zsh: ${ZSD_AN_REASON[$name]}"
         fi
     done
     return 0

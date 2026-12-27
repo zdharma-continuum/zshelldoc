@@ -2,7 +2,7 @@
 
 ### Options ###
 
-local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_RQUIET OPT_NOANSI OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_TITLE
+local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_NOANSI OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_TITLE
 local -A opthash
 # --bash changes nothing here, the driver still passes it
 zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet \
@@ -12,7 +12,7 @@ zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet \
 (( ${+opthash[-h]} + ${+opthash[--help]} ))     && OPT_HELP=-h
 (( ${+opthash[-v]} + ${+opthash[--verbose]} ))  && OPT_VERBOSE=-v
 (( ${+opthash[-q]} + ${+opthash[--quiet]} ))    && OPT_QUIET=-q
-(( ${+opthash[-r]} + ${+opthash[--really-quiet]} )) && { OPT_QUIET=-q; OPT_RQUIET=-r; }
+(( ${+opthash[-r]} + ${+opthash[--really-quiet]} )) && OPT_QUIET=-q
 (( ${+opthash[-n]} + ${+opthash[--noansi]} ))   && OPT_NOANSI=-n
 (( ${+opthash[--synopsis]} ))                   && OPT_SYNOPSIS=${opthash[--synopsis]}
 (( ${+opthash[--blocka]} ))                     && OPT_BLOCKA=${opthash[--blocka]}
@@ -724,10 +724,8 @@ adoc-load || return 1
 for fname in $ZFILES; do
     [[ -z $OPT_QUIET ]] && print -P -- "%F{cyan}==>%f zsd-to-adoc processing %B%F{green}${fname}%f%b - (3rd pass)"
     adoc-file $fname >| zsdoc/$fname.adoc && adoc-utf8 zsdoc/$fname.adoc || return 1
-    print -P -- "%F{blue}==>%f created %B%F{green}$fname.adoc%f%b in directory ${PWD}/zsdoc/ "
 done
 adoc-master >| zsdoc/zsdoc.adoc && adoc-utf8 zsdoc/zsdoc.adoc || return 1
-print -P -- "%F{blue}==>%f created %B%F{green}zsdoc.adoc%f%b in directory ${PWD}/zsdoc/ "
 
 return $ret
 

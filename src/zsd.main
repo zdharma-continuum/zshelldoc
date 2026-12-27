@@ -2,19 +2,26 @@
 
 ### Options ###
 
-local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_RQUIET OPT_NOANSI OPT_CIGNORE OPT_FPATH OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_BASH OPT_TITLE OPT_HTML OPT_PDF OPT_MAN OPT_VERSION
+local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_NOANSI OPT_CIGNORE OPT_FPATH OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_BASH OPT_TITLE OPT_HTML OPT_PDF OPT_MAN OPT_VERSION
 local -A opthash
-zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noansi -cignore: f: -fpath: -synopsis: -blocka: -blockb: -scomm -bash -title: -html -pdf -man -version || {
-    print "$fg[red]Error: Improper options given, see help (-h/--help)$reset_color"
+local -a optspec=( h -help v -verbose q -quiet r -really-quiet n -noansi -cignore: f: -fpath: -synopsis: -blocka: -blockb:
+    -scomm -bash -title: -html -pdf -man -version )
+# -F: without it, a misspelled option counts as a file
+zparseopts -D -E -F -A opthash $optspec 2>/dev/null || {
+    print -u2 -r -- "Error: ${$(zparseopts -D -E -F -A opthash $optspec 2>&1)##*zparseopts:<->: }. See zsd --help."
     return 1
 }
+# with -E, zparseopts keeps the "--" that ends the options
+argv[(i)--]=()
+# zparseopts reads --title=T as the value "=T"
+local key
+for key in ${(M)${(k)opthash}:#--*}; do
+    opthash[$key]=${opthash[$key]#=}
+done
 (( ${+opthash[-h]} + ${+opthash[--help]} )) && OPT_HELP=-h
 (( ${+opthash[-v]} + ${+opthash[--verbose]} )) && OPT_VERBOSE=-v
 (( ${+opthash[-q]} + ${+opthash[--quiet]} )) && OPT_QUIET=-q
-(( ${+opthash[-r]} + ${+opthash[--really-quiet]} )) && {
-    OPT_QUIET=-q
-    OPT_RQUIET=-r
-}
+(( ${+opthash[-r]} + ${+opthash[--really-quiet]} )) && OPT_QUIET=-q
 (( ${+opthash[-n]} + ${+opthash[--noansi]} )) && OPT_NOANSI=-n
 (( ${+opthash[--cignore]} )) && OPT_CIGNORE=${opthash[--cignore]}
 (( ${+opthash[-f]} )) && OPT_FPATH=${opthash[-f]}
@@ -29,6 +36,7 @@ zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noans
 (( ${+opthash[--pdf]} )) && OPT_PDF=--pdf
 (( ${+opthash[--man]} )) && OPT_MAN=--man
 (( ${+opthash[--version]} )) && OPT_VERSION=--version
+[[ -n $NO_COLOR || ! -t 1 ]] && OPT_NOANSI=-n
 [[ -n $OPT_NOANSI ]] && {
     colors=()
     fg=()
@@ -64,7 +72,7 @@ if [[ -n $OPT_VERSION ]]; then
 fi
 
 if [[ $# -le 0 || $* = [[:space:]]## ]]; then
-    print -P -- "%F{red}Error:%f Argument needed, see help (-h/--help)"
+    print -u2 -P -- "%F{red}Error:%f No file to document. See zsd --help."
     return 1
 fi
 
@@ -117,6 +125,7 @@ fi
 export LC_COLLATE=C
 
 [[ -n $OPT_VERBOSE ]] && {
+    print -r -- "Reading configuration from: $ZSD_CONFIG"
     print -P -- "%F{blue}==>%f Using Zsh binary %F{green}${zsh_control_bin}%f"
     local -a storage
     storage=(zsdoc/data/functions/**/*(N))
@@ -126,6 +135,8 @@ export LC_COLLATE=C
     print -lP -- "" "%F{cyan}==>%f zshelldoc 1st pass - extract function and script data"
 }
 
+# the other programs print every step with -v only
+local step=${OPT_VERBOSE:--q}
 local fname why
 # AsciiDoc or a browser changes these names in the target of a link
 local -a nolink=(
@@ -144,6 +155,8 @@ for fname; do
     why=
     if [[ -z $fname ]]; then
         why='has no name'
+    elif [[ -d $fname ]]; then
+        why='is a directory'
     elif [[ ! -f $fname ]]; then
         why='not found'
     elif [[ ! -r $fname ]]; then
@@ -161,7 +174,7 @@ for fname; do
     valid+=( $fname )
     # data of an earlier run would print for functions that changed
     command rm -rf zsdoc/data/{functions,autoload,descriptions,features,hooks,exports,env-use}/${fname:t}
-    $zsh_control_bin $TRANSFORM $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $fname || {
+    $zsh_control_bin $TRANSFORM $step $OPT_NOANSI $fname || {
         print -u2 -P -- "%F{red}Error:%f zsd-transform failed with status $? on ${fname//\%/%%}. No documents were written."
         return 1
     }
@@ -181,7 +194,7 @@ for fname in $valid; do
     [[ -n $OPT_CIGNORE ]] && {
         cignore=--cignore ciarg=$OPT_CIGNORE
     }
-    /usr/bin/env $zsh_control_bin $DETECT $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $cignore $ciarg $fname || {
+    /usr/bin/env $zsh_control_bin $DETECT $step $OPT_NOANSI $cignore $ciarg $fname || {
         print -u2 -P -- "%F{red}Error:%f zsd-detect failed with status $? on ${fname//\%/%%}. No documents were written."
         return 1
     }
@@ -191,7 +204,7 @@ done
     print -lP -- "" "%F{cyan}==>%f zshelldoc analysis pass - parse the files with zsh"
 }
 # one run for all files: a call is resolved across files
-$zsh_control_bin $ANALYZE $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $cignore $ciarg $valid || {
+$zsh_control_bin $ANALYZE $step $OPT_NOANSI $cignore $ciarg $valid || {
     print -u2 -P -- "%F{red}Error:%f zsd-analyze failed with status $?. No documents were written."
     return 1
 }
@@ -205,8 +218,8 @@ local -a toadoc_opts
 [[ -n $OPT_BLOCKB ]] && toadoc_opts+=( --blockb $OPT_BLOCKB )
 [[ -n $OPT_TITLE ]] && toadoc_opts+=( --title $OPT_TITLE )
 # one run for all files: Called by needs the records of every file
-$zsh_control_bin $TOADOC $OPT_BASH $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $toadoc_opts $OPT_SCOMM $valid || return 1
-print
+$zsh_control_bin $TOADOC $OPT_BASH $step $OPT_NOANSI $toadoc_opts $OPT_SCOMM $valid || return 1
+[[ -z $OPT_QUIET ]] && print -lP -- "%F{blue}==>%f created %F{green}zsdoc/"${^valid:t}".adoc%f" "%F{blue}==>%f created %F{green}zsdoc/zsdoc.adoc%f"
 
 # -v --failure-level INFO: an unresolved link (INFO) or a missing glyph (WARN) fails the build
 # -S safe: an include:: in a comment block of a script cannot read files outside zsdoc

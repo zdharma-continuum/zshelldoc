@@ -27,7 +27,6 @@ ZSD_DIR="${ZERO%/*}"
   fi
 
   [ "x$ZSD_CONFIG" != "x" ] && {
-    [ "$1" != --version ] && [ "$1" != -q ] && [ "$2" != -q ] && [ "$3" != -q ] && [ "$1" != -r ] && [ "$2" != -r ] && [ "$3" != -r ] && echo "Reading configuration from: $ZSD_CONFIG"
     export ZSD_CONFIG
     [ -f "$ZSD_CONFIG" ] && . "$ZSD_CONFIG"
   }
@@ -51,45 +50,60 @@ autoload colors
 colors
 
 zsd::usage () {
-    local -a usage=(
-        'Usage: zsd [-hnqv] [--cignore pattern] [--noansi] [--verbose] [--html] [--pdf] [--man] file [...]'
-        ' '
-        '   The files will be processed and their documentation will be generated'
-        '   in subdirectory zsdoc (with meta-data in subdirectory data). Each file'
-        '   gets one <file>.adoc. The master document zsdoc.adoc covers all files.'
-        '   Supported are Bash and Zsh scripts' " " 'Options:'
-        '  -f, --fpath      Paths separated by pointing to directories with functions'
-        '  -h, --help       Usage information'
-        '  -n, --noansi     No colors in terminal output'
-        '  -q, --quiet      No status messages'
-        '  -v, --verbose    More verbose operation-status output'
-        '      --bash       Accepted for old command lines, the output no longer differs'
-        '      --blocka     String used as block-begin, default: {{{'
-        '      --blockb     String used as block-end, default: }}}'
-        '      --cignore    Specify which comment lines should be ignored'
-        '      --html       Build HTML pages in zsdoc/html with asciidoctor'
-        '      --man        Build man pages in zsdoc/man with asciidoctor'
-        '      --pdf        Build zsdoc/zsdoc.pdf with asciidoctor-pdf'
-        '      --scomm      Strip comment char # from function comments'
-        '      --synopsis   Synopsis text of every file document. Line break \"... +\n\", paragraph \"...\n\n\"'
-        '      --title      Title of the master document, default: Code documentation'
-        '      --version    Print the version of zsd' " " 'Environment variables:'
-        '  ZSD_ASCIIDOCTOR      Program to run instead of asciidoctor'
-        '  ZSD_ASCIIDOCTOR_PDF  Program to run instead of asciidoctor-pdf' " " 'Example --cignore values:'
-        '  --cignore (\\#*FUNCTION:*{{{*|\\#*FUN:*{{{*)  Ignore comments like:# FUN: usage {{{'
-        '  --cignore \\#*FUNCTION:*{{{*                   Ignore comments like: # FUNCTION: usage {{{'
-        ' '
-        'Synopsis block:'
-        '   # synopsis {{{my synopsis, can be multi-line}}}'
-        ' '
-        'Environment variables block'
-        '   There can be multiple such blocks their content will be merged. The block can'
-        '   consist of multiple variables using the VAR_NAME -> var-description format.'
-        '   It will be rendered as a table in the output AsciiDoc document.'
-        ' '
-        '   Example:' "   # env-vars {{{" "   # PATH -> paths to executables" "   # MANPATH -> paths to manuals" "   # }}}" '
-        ' "Change the default brace block-delimeters with --blocka, --blockb. Block body should be AsciiDoc")
-    print -Prl -- $usage
+    command cat <<'END-OF-USAGE'
+Usage: zsd [option ...] file [...]
+
+Documents Zsh and Bash scripts. Writes zsdoc/<file>.adoc for each file and
+zsdoc/zsdoc.adoc for all files. Calls between the files become links.
+
+  zsd plugin.zsh lib/*.zsh
+  zsd --html --pdf --title 'My project' plugin.zsh
+
+Output:
+      --html       Build HTML pages in zsdoc/html with asciidoctor
+      --man        Build man pages in zsdoc/man with asciidoctor
+      --pdf        Build zsdoc/zsdoc.pdf with asciidoctor-pdf
+      --title      Title of the master document, default: Code documentation
+
+Comments:
+      --blocka     String used as block-begin, default: {{{
+      --blockb     String used as block-end, default: }}}
+      --cignore    Pattern of comment lines to ignore
+      --scomm      Strip comment char # from function comments
+      --synopsis   Synopsis text of every file document, \n starts a new line
+
+Other options:
+  -f, --fpath      Directories with autoload functions, separated by ":"
+  -h, --help       Print this help
+  -n, --noansi     No colors, as in a pipe or with NO_COLOR set
+  -q, --quiet      Print warnings and errors only
+  -v, --verbose    Print every step
+      --bash       Accepted for old command lines, has no effect
+      --version    Print the version of zsd
+
+Options can stand before or after the files. Write a value as --title T or
+--title=T. After -- every word is a file.
+
+Environment variables:
+  ZSD_ASCIIDOCTOR      Program to run instead of asciidoctor
+  ZSD_ASCIIDOCTOR_PDF  Program to run instead of asciidoctor-pdf
+  NO_COLOR             No colors, with any value
+
+Example --cignore values:
+  --cignore '(\#*FUNCTION:*{{{*|\#*FUN:*{{{*)'  Ignore comments like: # FUN: usage {{{
+  --cignore '\#*FUNCTION:*{{{*'                 Ignore comments like: # FUNCTION: usage {{{
+
+Synopsis block in a comment, it can have several lines:
+  # synopsis {{{my synopsis}}}
+
+Environment variables blocks, their content is merged into one table:
+  # env-vars {{{
+  # PATH -> paths to executables
+  # MANPATH -> paths to manuals
+  # }}}
+
+The text of a block is AsciiDoc. --blocka and --blockb change the braces.
+END-OF-USAGE
 }
 
 # vim: set expandtab filetype=zsh shiftwidth=4 softtabstop=4 tabstop=4:

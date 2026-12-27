@@ -19,10 +19,14 @@
   asciidoctor and asciidoctor-pdf.
 * New GitHub Action. It builds the documents in a workflow.
 * New option --man. It builds one man page for each file with asciidoctor.
+* zsd stops on an unknown option. Before, it took the option for a file.
+  --title=T and -- work now.
+* zsd prints one line for each document, and only warnings and errors with
+  --quiet. --verbose prints every step. Output to a file or a pipe has no
+  colors. NO_COLOR turns them off everywhere.
 * zsd no longer needs the tree program. --bash no longer changes the output.
   The documents no longer have the man page layout and the line counts.
-* --quiet no longer hides the warning about a skipped file. The warning now
-  goes to stderr.
+* Warnings and errors go to stderr, also with --quiet.
 * zsdoc/data has the new directories analysis and calls-legacy. It no longer
   has call_tree.zsd, rev_call_tree.zsd and trees.
 * New test/check-docs.zsh checks the documents against the sources.
