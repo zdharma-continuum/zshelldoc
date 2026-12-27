@@ -5,7 +5,7 @@ datadir = $(prefix)/share
 srcdir = .
 
 VERSION = 0.1.0
-bin_PROGRAMS = zsd zsd-transform zsd-detect zsd-to-adoc
+bin_PROGRAMS = zsd zsd-transform zsd-detect zsd-analyze zsd-to-adoc
 
 all: $(bin_PROGRAMS)
 
@@ -45,6 +45,20 @@ zsd-detect: src/zsd-detect.preamble src/zsd-detect.main src/zsd-process-buffer s
 	@cat src/zsd-detect.main >> zsd-detect
 	@chmod +x zsd-detect
 
+# FORCE: a field module that appears or goes away must lead to a new build
+zsd-analyze: src/zsd-analyze.preamble src/zsd-analyze.main FORCE
+	@cat src/zsd-analyze.preamble > zsd-analyze
+	@echo "" >> zsd-analyze
+	@LC_ALL=C; export LC_ALL; for m in src/analyze-*.mod; do \
+		[ -f "$$m" ] || continue; \
+		cat "$$m" >> zsd-analyze; \
+		echo "" >> zsd-analyze; \
+	done
+	@cat src/zsd-analyze.main >> zsd-analyze
+	@chmod +x zsd-analyze
+
+FORCE:
+
 zsd-to-adoc: src/zsd-to-adoc.preamble src/zsd-to-adoc.main src/zsd-trim-indent
 	@cat src/zsd-to-adoc.preamble > zsd-to-adoc
 	@echo "" >> zsd-to-adoc
@@ -74,5 +88,5 @@ uninstall:
 		cd "$(bindir)" && rm -f $$files
 	rm -rf $(datadir)/zshelldoc
 
-.PHONY: all install uninstall test clean
+.PHONY: all install uninstall test clean FORCE
 .NOEXPORT:
